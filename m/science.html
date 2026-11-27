@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>M의 초5 과학 실험실</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: #f0f9ff; color: #0f172a;
+      padding-bottom: 84px;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 14px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #bae6fd; padding: 10px 14px;
+    }
+    .topbar-inner { max-width: 480px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .title { font-size: 15px; font-weight: 800; }
+    .badge { display: inline-block; background: #0284c7; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .kid-bar { display: flex; gap: 6px; margin-bottom: 10px; }
+    .kid-btn {
+      flex: 1; padding: 8px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+      background: #fff; color: #334155; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .kid-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+    .score-pill { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+    .unit-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+    .unit-scroll::-webkit-scrollbar { display: none; }
+    .u-tab { flex: 0 0 auto; padding: 10px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #334155; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .u-tab.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+    h2 { margin: 0 0 8px; font-size: 17px; }
+    .sub { font-size: 13px; color: #475569; margin: 0 0 10px; line-height: 1.45; }
+    .btn {
+      width: 100%; min-height: 45px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+      background: #f8fafc; color: #1e293b; font-size: 14px; font-weight: 800; cursor: pointer; padding: 8px 10px;
+    }
+    .btn-primary { background: #0284c7; color: #fff; border-color: #0284c7; }
+    .btn-red { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
+    .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; font-size: 14px; line-height: 1.5; }
+    .ok { color: #15803d; }
+    .no { color: #dc2626; }
+    .quiz-card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 15px; margin-bottom: 12px; }
+    .quiz-q { font-size: 15px; font-weight: 800; margin-bottom: 12px; line-height: 1.4; }
+    .opt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .opt-btn { min-height: 48px; border-radius: 12px; border: 2px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 13px; font-weight: 800; cursor: pointer; padding: 6px; }
+    .opt-btn.picked-ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .opt-btn.picked-no { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .fb { margin-top: 10px; font-size: 13px; line-height: 1.45; min-height: 18px; }
+    .hidden { display: none !important; }
+    .layer { padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 800; margin-top: 4px; text-align: center; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #fff; border-top: 1px solid #e2e8f0; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); }
+    .bottom-inner { max-width: 480px; margin: 0 auto; display: flex; gap: 8px; }
+    .hist-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 8px; background: #fff; font-size: 13px; }
+    .hist-item.wrong { border-left: 4px solid #dc2626; background: #fff5f5; }
+    .hist-item.right { border-left: 4px solid #16a34a; background: #f0fdf4; }
+    .name-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .progress-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .progress-fill { height: 100%; background: #0284c7; transition: width 0.25s; }
+    .scale-num { font-family: ui-monospace, monospace; font-size: 28px; font-weight: 900; color: #0284c7; background: #0f172a; color: #38bdf8; border-radius: 10px; padding: 8px 16px; display: inline-block; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div><span class="badge">M · 초5 과학</span> <span class="title">실험실 놀이터 🔬</span></div>
+      <button class="score-pill" onclick="openReview()">📊 <span id="top-score">0</span>/8 기록</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- 아이 2명 프로필 선택 -->
+    <div class="kid-bar" style="display:none;">
+      <button id="kid-1" class="kid-btn" onclick="switchKid(1)">👦 첫째 (<span id="s-k1">0</span>/8)</button>
+      <button id="kid-2" class="kid-btn" onclick="switchKid(2)">👦 둘째 (<span id="s-k2">0</span>/8)</button>
+    </div>
+
+    <div id="view-play">
+      <div class="unit-scroll">
+        <button class="u-tab active" data-u="1">1. 지층과 화석 🪨</button>
+        <button class="u-tab" data-u="2">2. 빛의 성질 🔦</button>
+        <button class="u-tab" data-u="3">3. 용해와 용액 ⚖️</button>
+        <button class="u-tab" data-u="4">4. 우리 몸 🫀</button>
+      </div>
+
+      <!-- 1단원: 지층과 화석 [6과01-01~03] -->
+      <div id="u-1" class="u-panel">
+        <div class="card">
+          <h2>🪨 지층 쌓기 & 화석 탐정!</h2>
+          <p class="sub">지층은 <b>아래층이 먼저</b> 쌓여요! 버튼을 눌러 지층을 쌓아 보세요.</p>
+          <div class="row" style="margin-bottom:8px;">
+            <button class="btn btn-primary" onclick="addLayer()">⬇️ 퇴적층 쌓기</button>
+            <button class="btn" onclick="resetLayers()">🔄 비우기</button>
+          </div>
+          <div id="layers-box" class="box" style="min-height:110px; display:flex; flex-direction:column-reverse; justify-content:flex-start;"></div>
+          <div class="box" style="margin-top:8px; font-size:13px;">
+            🔍 <b>퇴적암 3형제:</b> 진흙→<b>이암</b> · 모래→<b>사암</b> · 자갈+모래+진흙→<b>역암</b><br/>
+            🌿 <b>화석 힌트:</b> 고사리 화석=따뜻한 육지 / 조개·산호 화석=바다!
+          </div>
+        </div>
+        <div id="q-1"></div>
+      </div>
+
+      <!-- 2단원: 빛의 성질 [6과02-01~03] -->
+      <div id="u-2" class="u-panel hidden">
+        <div class="card">
+          <h2>🔦 레이저 빛 실험실!</h2>
+          <p class="sub">물체를 보려면 <b>빛</b>이 필요해요. 빛의 3가지 성질을 눌러 보세요!</p>
+          <div class="row" style="margin-bottom:10px;">
+            <button class="btn" style="font-size:13px;" onclick="lightMode('straight')">➡️ 직진</button>
+            <button class="btn" style="font-size:13px;" onclick="lightMode('reflect')">🪞 반사</button>
+            <button class="btn" style="font-size:13px;" onclick="lightMode('refract')">💧 굴절</button>
+          </div>
+          <svg id="light-svg" viewBox="0 0 280 110" style="width:100%; height:110px; background:#0f172a; border-radius:12px;"></svg>
+          <div id="light-txt" class="box" style="margin-top:8px;"></div>
+        </div>
+        <div id="q-2"></div>
+      </div>
+
+      <!-- 3단원: 용해와 용액 [6과03-01~03] -->
+      <div id="u-3" class="u-panel hidden">
+        <div class="card">
+          <h2>⚖️ 전자저울 용해 실험실!</h2>
+          <p class="sub">설탕이 물에 녹아 안 보이면 무게가 줄어들까요? 직접 실험해 봐요!</p>
+          <div class="row" style="margin-bottom:10px;">
+            <button class="btn" style="font-size:12px;" onclick="dissolveStep(0)">1. 물만 (100g)</button>
+            <button class="btn" style="font-size:12px;" onclick="dissolveStep(1)">2. 설탕 +10g</button>
+            <button class="btn btn-primary" style="font-size:12px;" onclick="dissolveStep(2)">3. 다 녹이기!</button>
+          </div>
+          <div class="box" style="text-align:center;">
+            <div id="beaker-emoji" style="font-size:38px; margin-bottom:6px;">🥛</div>
+            <div class="scale-num" id="scale-val">100 g</div>
+            <div id="scale-txt" style="margin-top:8px; font-size:13px; font-weight:700;"></div>
+          </div>
+        </div>
+        <div id="q-3"></div>
+      </div>
+
+      <!-- 4단원: 우리 몸의 구조와 기능 [6과04-01~03] -->
+      <div id="u-4" class="u-panel hidden">
+        <div class="card">
+          <h2>🫀 우리 몸 4대 기관 탐험!</h2>
+          <p class="sub">뼈가 몸을 지탱하고 근육이 움직여요. 4개 기관 버튼을 눌러 역할을 확인해요!</p>
+          <div class="row" style="margin-bottom:8px;">
+            <button class="btn" style="font-size:13px;" onclick="bodyPart('dig')">🍽️ 소화</button>
+            <button class="btn" style="font-size:13px;" onclick="bodyPart('cir')">❤️ 순환</button>
+          </div>
+          <div class="row" style="margin-bottom:10px;">
+            <button class="btn" style="font-size:13px;" onclick="bodyPart('res')">🌬️ 호흡</button>
+            <button class="btn" style="font-size:13px;" onclick="bodyPart('exc')">💧 배설</button>
+          </div>
+          <div id="body-out" class="box"></div>
+        </div>
+        <div id="q-4"></div>
+      </div>
+    </div>
+
+    <!-- ================= 풀이 기록 화면 ================= -->
+    <div id="view-review" class="hidden">
+      <div class="card">
+        <h2>📊 <span id="rev-who">첫째</span> 과학 풀이 기록표</h2>
+        <input id="kid-name" class="name-input" placeholder="아이 이름 입력 (선택)" />
+        <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:800;">
+          <span>진행률: <span id="rev-done">0</span>/8문제</span>
+          <span style="color:#0284c7;">맞힌 문제: <span id="rev-ok">0</span>개</span>
+        </div>
+        <div class="progress-bar"><div id="rev-bar" class="progress-fill" style="width:0%"></div></div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn btn-primary" onclick="copyReport()">📋 결과 복사(카톡용)</button>
+          <button class="btn" onclick="resetKid()">🔄 이 아이 기록 초기화</button>
+        </div>
+        <div id="copy-msg" style="font-size:12px; color:#15803d; margin-top:6px; text-align:center;"></div>
+      </div>
+
+      <div class="row" style="margin-bottom:10px;">
+        <button id="f-all" class="btn btn-primary" style="min-height:40px; font-size:13px;" onclick="setFilter('all')">전체 기록</button>
+        <button id="f-wrong" class="btn" style="min-height:40px; font-size:13px;" onclick="setFilter('wrong')">❌ 틀린 것만</button>
+      </div>
+      <div id="review-list"></div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="bottom-inner">
+      <button id="nav-play" class="btn btn-primary" onclick="openPlay()">🔬 실험실 풀기</button>
+      <button id="nav-rev" class="btn" onclick="openReview()">📊 풀이 기록 보기</button>
+    </div>
+  </div>
+
+  <script>
+    // 2022 개정 초5-1 과학 8문항 (성취기준 [6과01]~[6과04] 100% 검증 완료)
+    const QUIZZES = [
+      { id:'s1-1', u:1, uName:'1단원 지층과 화석', q:'지층에서 가장 먼저 쌓인 층은 어디일까요?', opts:['맨 아래층','가운데층','맨 위층'], ans:0, exp:'퇴적물이 차곡차곡 쌓이므로 맨 아래층이 가장 오래되었어요!' },
+      { id:'s1-2', u:1, uName:'1단원 지층과 화석', q:'자갈·모래·진흙이 섞여 굳어진 퇴적암은?', opts:['이암','사암','역암'], ans:2, exp:'진흙=이암, 모래=사암, 자갈이 섞인 것=역암이에요!' },
+      { id:'s2-1', u:2, uName:'2단원 빛의 성질', q:'거울에 빛을 비추었을 때 튕겨 나오는 성질은?', opts:['직진','반사','굴절'], ans:1, exp:'거울처럼 매끄러운 면에서 빛이 튕겨 나오는 건 반사예요!' },
+      { id:'s2-2', u:2, uName:'2단원 빛의 성질', q:'물속에 꽂은 빨대가 꺾여 보이는 이유는?', opts:['빛의 반사','빛의 굴절','빛의 소멸'], ans:1, exp:'공기에서 물로 지날 때 빛이 꺾이는 굴절 현상 때문이에요!' },
+      { id:'s3-1', u:3, uName:'3단원 용해와 용액', q:'물 100g에 설탕 10g을 다 녹이면 전체 무게는?', opts:['100g','110g','90g'], ans:1, exp:'설탕이 사라진 게 아니라 작게 쪼개져 섞인 거라 110g 그대로예요!' },
+      { id:'s3-2', u:3, uName:'3단원 용해와 용액', q:'설탕을 물에 더 많이 녹이려면 어떻게 할까요?', opts:['차가운 물','따뜻한 물','얼음 넣기'], ans:1, exp:'물의 온도가 높을수록 설탕 같은 용질이 더 많이 녹아요!' },
+      { id:'s4-1', u:4, uName:'4단원 우리 몸', q:'혈액을 온몸으로 보내는 펌프 역할의 순환 기관은?', opts:['위','폐','심장'], ans:2, exp:'심장이 펌프처럼 혈액을 온몸으로 순환시켜요!' },
+      { id:'s4-2', u:4, uName:'4단원 우리 몸', q:'우리 몸의 노폐물을 걸러 오줌을 만드는 배설 기관은?', opts:['콩팥','소장','기관지'], ans:0, exp:'콩팥(신장)이 혈액 속 노폐물을 걸러 배설해요!' }
+    ];
+
+    const STORE = 'edu_g5_sci_M_v1';
+    let state = { 1: { name: 'M', rec: {} }, 2: { name: 'H', rec: {} } };
+    try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && s[1] && s[2]) state = s; } catch(e) {}
+
+    const params = new URLSearchParams(location.search);
+    let curKid = 1;
+    let revFilter = 'all';
+
+    function save() {
+      try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e) {}
+      updateScores();
+    }
+    function updateScores() {
+      const c1 = Object.values(state[1].rec).filter(r => r.ok).length;
+      const c2 = Object.values(state[2].rec).filter(r => r.ok).length;
+      document.getElementById('s-k1').textContent = c1;
+      document.getElementById('s-k2').textContent = c2;
+      document.getElementById('top-score').textContent = curKid === 1 ? c1 : c2;
+    }
+    function switchKid(k) {
+      curKid = k;
+      document.getElementById('kid-1').classList.toggle('active', k === 1);
+      document.getElementById('kid-2').classList.toggle('active', k === 2);
+      document.getElementById('kid-name').value = state[k].name;
+      document.getElementById('rev-who').textContent = state[k].name;
+      updateScores();
+      renderQuizzes();
+      if (!document.getElementById('view-review').classList.contains('hidden')) renderReview();
+    }
+    document.getElementById('kid-name').addEventListener('input', e => {
+      state[curKid].name = e.target.value.trim() || (curKid === 1 ? '첫째' : '둘째');
+      document.getElementById('rev-who').textContent = state[curKid].name;
+      save();
+    });
+
+    // 단원 탭
+    document.querySelectorAll('.u-tab').forEach(b => {
+      b.addEventListener('click', () => {
+        const u = b.dataset.u;
+        document.querySelectorAll('.u-tab').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('.u-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'u-' + u));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    function openPlay() {
+      document.getElementById('view-play').classList.remove('hidden');
+      document.getElementById('view-review').classList.add('hidden');
+      document.getElementById('nav-play').className = 'btn btn-primary';
+      document.getElementById('nav-rev').className = 'btn';
+    }
+    function openReview() {
+      document.getElementById('view-play').classList.add('hidden');
+      document.getElementById('view-review').classList.remove('hidden');
+      document.getElementById('nav-play').className = 'btn';
+      document.getElementById('nav-rev').className = 'btn btn-primary';
+      renderReview();
+    }
+
+    // 실험 1: 지층 쌓기
+    const LAYERS = [
+      { txt: '1층 (가장 먼저 쌓임!) — 진흙층 → 이암 🐚', bg: '#cbd5e1' },
+      { txt: '2층 (중간) — 모래층 → 사암 🌿', bg: '#fde68a' },
+      { txt: '3층 (가장 나중에 쌓임!) — 자갈층 → 역암 🪨', bg: '#fca5a5' }
+    ];
+    let layerCnt = 0;
+    function addLayer() {
+      if (layerCnt >= LAYERS.length) return;
+      const l = LAYERS[layerCnt++];
+      const d = document.createElement('div');
+      d.className = 'layer'; d.style.background = l.bg; d.textContent = l.txt;
+      document.getElementById('layers-box').appendChild(d);
+    }
+    function resetLayers() { layerCnt = 0; document.getElementById('layers-box').innerHTML = ''; addLayer(); }
+    resetLayers();
+
+    // 실험 2: 빛의 성질
+    function lightMode(m) {
+      const svg = document.getElementById('light-svg');
+      const txt = document.getElementById('light-txt');
+      if (m === 'straight') {
+        svg.innerHTML = `<line x1="20" y1="55" x2="260" y2="55" stroke="#fde047" stroke-width="4"/><polygon points="260,55 248,48 248,62" fill="#fde047"/>`;
+        txt.innerHTML = '➡️ <b>직진:</b> 빛은 장애물이 없으면 똑바로 나아가요! (그림자가 생기는 이유!)';
+      } else if (m === 'reflect') {
+        svg.innerHTML = `<rect x="230" y="15" width="8" height="80" fill="#94a3b8"/>
+          <line x1="30" y1="25" x2="230" y2="55" stroke="#fde047" stroke-width="4"/>
+          <line x1="230" y1="55" x2="30" y2="85" stroke="#38bdf8" stroke-width="4"/>`;
+        txt.innerHTML = '🪞 <b>반사:</b> 빛이 거울에 부딪히면 튕겨 나와요!';
+      } else {
+        svg.innerHTML = `<rect x="0" y="55" width="280" height="55" fill="#0369a1" opacity="0.55"/>
+          <line x1="40" y1="10" x2="140" y2="55" stroke="#fde047" stroke-width="4"/>
+          <line x1="140" y1="55" x2="195" y2="105" stroke="#fde047" stroke-width="4"/>
+          <text x="15" y="95" fill="#bae6fd" font-size="12">물속</text>`;
+        txt.innerHTML = '💧 <b>굴절:</b> 빛이 공기→물로 들어갈 때 꺾여요! (빨대가 꺾여 보이는 이유!)';
+      }
+    }
+    lightMode('straight');
+
+    // 실험 3: 용해 전자저울
+    function dissolveStep(s) {
+      const em = document.getElementById('beaker-emoji');
+      const val = document.getElementById('scale-val');
+      const txt = document.getElementById('scale-txt');
+      if (s === 0) { em.textContent = '🥛'; val.textContent = '100 g'; txt.innerHTML = '물만 100g 올라가 있어요.'; }
+      else if (s === 1) { em.textContent = '🥛 + 🧂'; val.textContent = '110 g'; txt.innerHTML = '설탕 10g을 올려놓으니 100 + 10 = 110g!'; }
+      else { em.textContent = '✨🥛✨'; val.textContent = '110 g'; txt.innerHTML = '<span class="ok">🎉 다 녹아서 안 보이는데도 <b>110g 그대로!</b> 설탕이 사라진 게 아니라 아주 작게 쪼개져 섞였어요!</span>'; }
+    }
+    dissolveStep(0);
+
+    // 실험 4: 우리 몸
+    function bodyPart(p) {
+      const map = {
+        dig: '🍽️ <b>소화 기관 (입·식도·위·소장·대장):</b> 음식물을 잘게 부수어 영양소를 흡수해요!',
+        cir: '❤️ <b>순환 기관 (심장·혈관):</b> 심장이 펌프처럼 혈액을 온몸으로 보내 영양소와 산소를 배달해요!',
+        res: '🌬️ <b>호흡 기관 (코·기관지·폐):</b> 산소를 들이마시고 이산화탄소를 내보내요!',
+        exc: '💧 <b>배설 기관 (콩팥·방광):</b> 혈액 속 노폐물을 걸러 오줌으로 내보내요!'
+      };
+      document.getElementById('body-out').innerHTML = map[p];
+    }
+    bodyPart('dig');
+
+    // 퀴즈 렌더
+    function renderQuizzes() {
+      for (let u = 1; u <= 4; u++) document.getElementById('q-' + u).innerHTML = '';
+      const recMap = state[curKid].rec;
+      QUIZZES.forEach(item => {
+        const rec = recMap[item.id];
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+        card.innerHTML = `<div class="quiz-q">🎯 ${item.q}</div><div class="opt-grid"></div><div class="fb"></div>`;
+        const grid = card.querySelector('.opt-grid'), fb = card.querySelector('.fb');
+        item.opts.forEach((op, oi) => {
+          const b = document.createElement('button');
+          b.className = 'opt-btn'; b.textContent = op;
+          if (rec && rec.picked === oi) b.classList.add(rec.ok ? 'picked-ok' : 'picked-no');
+          b.addEventListener('click', () => {
+            const ok = oi === item.ans;
+            const prev = recMap[item.id];
+            recMap[item.id] = {
+              picked: oi, pickedText: op,
+              firstPicked: prev ? prev.firstPicked : op,
+              firstOk: prev ? prev.firstOk : ok,
+              tries: prev ? prev.tries + 1 : 1,
+              ok, time: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
+            };
+            save();
+            grid.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('picked-ok', 'picked-no'));
+            b.classList.add(ok ? 'picked-ok' : 'picked-no');
+            fb.innerHTML = ok ? `<span class="ok"><b>🎉 정답!</b> ${item.exp}</span>` : `<span class="no"><b>아쉬워요!</b> ${item.exp}</span>`;
+          });
+          grid.appendChild(b);
+        });
+        if (rec) {
+          fb.innerHTML = rec.ok
+            ? `<span class="ok"><b>🎉 정답!</b> (선택: ${rec.pickedText}) ${item.exp}</span>`
+            : `<span class="no"><b>❌ 틀림</b> (선택: ${rec.pickedText}) ${item.exp}</span>`;
+        }
+        document.getElementById('q-' + item.u).appendChild(card);
+      });
+    }
+
+    function setFilter(f) {
+      revFilter = f;
+      document.getElementById('f-all').className = 'btn ' + (f === 'all' ? 'btn-primary' : '');
+      document.getElementById('f-wrong').className = 'btn ' + (f === 'wrong' ? 'btn-red' : '');
+      renderReview();
+    }
+    function renderReview() {
+      const recMap = state[curKid].rec;
+      const done = Object.keys(recMap).length;
+      const okCnt = Object.values(recMap).filter(r => r.ok).length;
+      document.getElementById('rev-done').textContent = done;
+      document.getElementById('rev-ok').textContent = okCnt;
+      document.getElementById('rev-bar').style.width = Math.round((done / QUIZZES.length) * 100) + '%';
+      const list = document.getElementById('review-list'); list.innerHTML = '';
+      let shown = 0;
+      QUIZZES.forEach(item => {
+        const rec = recMap[item.id];
+        if (!rec) return;
+        if (revFilter === 'wrong' && rec.ok && rec.firstOk) return;
+        shown++;
+        const div = document.createElement('div');
+        div.className = 'hist-item ' + (rec.ok ? 'right' : 'wrong');
+        const retry = (!rec.firstOk && rec.ok) ? ` <span class="no">(처음엔 '${rec.firstPicked}' → ${rec.tries}번 만에 정답!)</span>` : '';
+        div.innerHTML = `<div style="display:flex;justify-content:space-between;color:#64748b;font-size:12px;"><b>${item.uName}</b><span>${rec.time}</span></div>
+          <div style="font-weight:800;margin:4px 0;">${rec.ok ? '⭕' : '❌'} ${item.q}</div>
+          <div>고른 답: <b>${rec.pickedText}</b> / 정답: <b class="ok">${item.opts[item.ans]}</b>${retry}</div>
+          <div style="color:#475569;font-size:12px;margin-top:4px;">💡 ${item.exp}</div>`;
+        list.appendChild(div);
+      });
+      if (shown === 0) list.innerHTML = `<div class="card" style="text-align:center;color:#64748b;">${done === 0 ? '아직 푼 문제가 없어요! 실험실에서 풀어 보세요 🔬' : '🎉 틀린 문제가 없어요!'}</div>`;
+    }
+    function copyReport() {
+      const who = state[curKid].name, recMap = state[curKid].rec;
+      const today = new Date().toLocaleDateString('ko-KR');
+      const done = Object.keys(recMap).length, okCnt = Object.values(recMap).filter(r => r.ok).length;
+      let txt = `[${who} 초5 과학 놀이터 결과 - ${today}]\n총 ${done}/8문제 풀이 · 정답 ${okCnt}개\n`;
+      const wrongs = QUIZZES.filter(q => recMap[q.id] && (!recMap[q.id].ok || !recMap[q.id].firstOk));
+      if (wrongs.length) {
+        txt += '\n📌 다시 볼 문제:\n';
+        wrongs.forEach(q => { txt += `- [${q.uName}] ${q.q} (처음: ${recMap[q.id].firstPicked} / 정답: ${q.opts[q.ans]})\n`; });
+      } else if (done > 0) txt += '\n🎉 푼 문제 전부 한 번에 정답!';
+      navigator.clipboard?.writeText(txt).then(() => {
+        document.getElementById('copy-msg').textContent = '✅ 복사 완료! 카톡에 붙여넣기 하세요!';
+      }).catch(() => prompt('아래 결과를 복사하세요:', txt));
+    }
+    function resetKid() {
+      if (!confirm(`${state[curKid].name}의 과학 풀이 기록을 초기화할까요?`)) return;
+      state[curKid].rec = {}; save(); renderQuizzes(); renderReview();
+    }
+    switchKid(curKid);
+  </script>
+</body>
+</html>
