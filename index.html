@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="👯 쌍둥이 초5 수학·과학 탐험대 (2022 개정)" />
-  <meta property="og:description" content="M·H 각자 전용 수학 놀이터! 1~2학기 전 12단원 원리 실험실 + 36문제 + EBS·교육청 무료 자료" />
+  <meta property="og:title" content="👯 쌍둥이 초5 수학 원리 탐험대 (2022 개정)" />
+  <meta property="og:description" content="외우지 말고 '왜 그럴까?' 원리부터 이해하는 M·H 전용 수학 탐험대! 1~2학기 전 12단원 원리 실험실 + 말로 설명하기" />
   <meta property="og:url" content="https://taehwan2082-cpu.github.io/g5-math-play/" />
-  <title>👯 쌍둥이 초5 수학·과학 탐험대 (2022 개정)</title>
+  <title>👯 쌍둥이 초5 수학 원리 탐험대 (2022 개정)</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -27,7 +27,7 @@
       display: inline-block; background: #dbeafe; color: #1d4ed8;
       font-size: 11.5px; font-weight: 900; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
     }
-    h1 { margin: 0 0 6px; font-size: 21px; font-weight: 900; letter-spacing: -0.4px; }
+    h1 { margin: 0 0 6px; font-size: 20px; font-weight: 900; letter-spacing: -0.4px; }
     .sub { margin: 0; font-size: 13px; color: #64748b; line-height: 1.5; }
     .kid-card {
       display: block; text-decoration: none; color: #fff;
@@ -38,13 +38,13 @@
     .kid-m { background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%); }
     .kid-h { background: linear-gradient(135deg, #059669 0%, #0d9488 100%); }
     .kid-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .kid-name { font-size: 20px; font-weight: 900; }
+    .kid-name { font-size: 19px; font-weight: 900; }
     .kid-stat {
       background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.38);
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
     }
     .kid-desc { font-size: 13px; opacity: 0.94; line-height: 1.45; }
-    .sci-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .sci-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .sci-btn {
       display: block; text-decoration: none; text-align: center;
       background: #fff; border: 1.5px solid #cbd5e1; color: #1e293b;
@@ -52,32 +52,32 @@
     }
     .info-card {
       background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
-      padding: 14px; font-size: 12.5px; color: #475569; line-height: 1.55;
+      padding: 14px; font-size: 12.5px; color: #475569; line-height: 1.58;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
-      <div class="badge">2022 개정 교육과정 · 1~2학기 전 12단원 팩트체크 완료</div>
-      <h1>👯 쌍둥이 초5 수학 탐험대</h1>
-      <p class="sub">내 이름을 눌러 입장해요! 기록·도장·오답노트가 따로 저장되고<br/>문제 보기 순서도 서로 달라요!</p>
+      <div class="badge">2022 개정 초5 전 12단원 · 원리·개념 이해 중심</div>
+      <h1>👯 쌍둥이 초5 수학 원리 탐험대</h1>
+      <p class="sub">공식 암기 ❌! <b>“왜 그렇게 될까?”</b> 원리를 눈으로 보고<br/>내 말로 설명할 수 있으면 진짜 실력!</p>
     </div>
 
     <a class="kid-card kid-m" href="./m/index.html">
       <div class="kid-top">
-        <span class="kid-name">🚀 M의 수학 탐험대</span>
-        <span class="kid-stat" id="stat-m">⭐ 0 / 36</span>
+        <span class="kid-name">🚀 M의 원리 탐험대</span>
+        <span class="kid-stat" id="stat-m">🧠 0/12 · ⭐ 0/36</span>
       </div>
-      <div class="kid-desc">파란 우주 테마 · 12개 단원 원리 실험실 + 36문제 + M 전용 기록표</div>
+      <div class="kid-desc">파란 우주 테마 · 12단원 원리 실험실 + 말로 설명하기 + M 전용 기록표</div>
     </a>
 
     <a class="kid-card kid-h" href="./h/index.html">
       <div class="kid-top">
-        <span class="kid-name">🌟 H의 수학 탐험대</span>
-        <span class="kid-stat" id="stat-h">⭐ 0 / 36</span>
+        <span class="kid-name">🌟 H의 원리 탐험대</span>
+        <span class="kid-stat" id="stat-h">🧠 0/12 · ⭐ 0/36</span>
       </div>
-      <div class="kid-desc">에메랄드 별빛 테마 · 12개 단원 원리 실험실 + 36문제 + H 전용 기록표</div>
+      <div class="kid-desc">에메랄드 별빛 테마 · 12단원 원리 실험실 + 말로 설명하기 + H 전용 기록표</div>
     </a>
 
     <div class="sci-row">
@@ -92,30 +92,33 @@
     <div id="share-msg" style="text-align:center; font-size:12px; font-weight:800; color:#15803d; margin-bottom:10px;"></div>
 
     <div class="info-card">
-      <b>🛡️ 부모님 안심 3중 검증 안내</b><br/>
-      • <b>교과 검증:</b> 2022 개정 초5 수학 1학기(6단원) + 2학기(6단원) 성취기준 완벽 반영 (초6·중1 초과 내용 제외)<br/>
-      • <b>수학 검산:</b> 전 36문제 Python 자동 검산 100% 통과<br/>
-      • <b>무료 공공 연계:</b> EBS 초등 · EBSMath · 국가기초학력지원포털 · 똑똑! 수학탐험대 · 알지오매스 키즈 · e학습터 · 시도교육청 무료 자료 바로가기 탑재
+      <b>💡 우리 집 수학 공부 원칙</b><br/>
+      • <b>1단계 (원리):</b> “왜 그렇게 되는지” 이야기로 이해하기<br/>
+      • <b>2단계 (약속):</b> 정확한 개념 약속과 흔한 함정 짚기<br/>
+      • <b>3단계 (실험):</b> 손가락으로 직접 만지며 눈으로 확인하기<br/>
+      • <b>4단계 (설명):</b> 내 말로 설명할 수 있으면 🧠 체크 후 가볍게 확인!
     </div>
   </div>
   <script>
-    function showStat(key, elId) {
+    function showStat(qKey, cKey, elId) {
       try {
-        const rec = JSON.parse(localStorage.getItem(key) || '{}');
+        const rec = JSON.parse(localStorage.getItem(qKey) || '{}');
+        const con = JSON.parse(localStorage.getItem(cKey) || '{}');
         const ok = Object.values(rec).filter(r => r.ok).length;
-        document.getElementById(elId).textContent = '⭐ ' + ok + ' / 36';
+        const cc = Object.values(con).filter(Boolean).length;
+        document.getElementById(elId).textContent = '🧠 ' + cc + '/12 · ⭐ ' + ok + '/36';
       } catch(e) {}
     }
-    showStat('g5_math_2026_M', 'stat-m');
-    showStat('g5_math_2026_H', 'stat-h');
+    showStat('g5_math_2026_M', 'g5_concept_2026_M', 'stat-m');
+    showStat('g5_math_2026_H', 'g5_concept_2026_H', 'stat-h');
     function shareLink(kid) {
       const icon = kid === 'M' ? '🚀' : '🌟';
       const url = 'https://taehwan2082-cpu.github.io/g5-math-play/' + kid.toLowerCase() + '/';
-      const text = icon + ' ' + kid + ' 전용 초5 수학 탐험대 (1~2학기 전 12단원!)
-핸드폰으로 눌러서 바로 놀아 봐요!
+      const text = icon + ' ' + kid + ' 전용 초5 수학 원리 탐험대 (1~2학기 전 12단원!)
+외우지 말고 원리부터 이해해 봐요!
 ' + url;
       if (navigator.share) {
-        navigator.share({ title: icon + ' ' + kid + '의 초5 수학 탐험대', text, url })
+        navigator.share({ title: icon + ' ' + kid + '의 초5 수학 원리 탐험대', text, url })
           .then(() => { document.getElementById('share-msg').textContent = '✅ 공유 창을 열었어요! 카카오톡을 선택하세요!'; })
           .catch(() => copyText(text));
       } else {

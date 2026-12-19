@@ -6,10 +6,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#2563eb" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="🚀 M의 초5 수학 탐험대 (2022 개정 전 12단원)" />
-  <meta property="og:description" content="M 전용 우주 수학 탐험대! 1~2학기 12단원 원리 실험실 + 36문제 + 별 도장판 + EBS·교육청 무료 자료" />
+  <meta property="og:title" content="🚀 M의 초5 수학 원리 탐험대 (2022 개정 전 12단원)" />
+  <meta property="og:description" content="외우지 말고 '왜 그럴까?' 원리부터 이해하는 M 전용 수학 탐험대! 1~2학기 12단원 원리 실험실 + 말로 설명하기 + 확인 퀴즈" />
   <meta property="og:url" content="https://taehwan2082-cpu.github.io/g5-math-play/m/" />
-  <title>🚀 M의 초5 수학 탐험대 (2022 개정)</title>
+  <title>🚀 M의 초5 수학 원리 탐험대</title>
   <style>
     :root {
       --acc: #2563eb;
@@ -33,16 +33,21 @@
       box-shadow: 0 3px 12px rgba(15,23,42,0.12);
     }
     .topbar-inner { max-width: 500px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 7px; }
     .kid-chip {
-      background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.42);
       padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800;
     }
-    .title { font-size: 16px; font-weight: 900; letter-spacing: -0.3px; }
+    .title { font-size: 15.5px; font-weight: 900; letter-spacing: -0.3px; }
     .score-pill {
       background: #fff; color: var(--acc-dark); border: none;
-      font-size: 12px; font-weight: 900; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      font-size: 11.5px; font-weight: 900; padding: 6px 10px; border-radius: 999px; cursor: pointer;
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .motto {
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      border-radius: 12px; padding: 8px 12px; font-size: 12.5px; font-weight: 800;
+      margin-bottom: 10px; text-align: center; line-height: 1.45;
     }
     .sem-bar {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
@@ -50,7 +55,7 @@
       border: 1px solid #e2e8f0; margin-bottom: 10px;
     }
     .sem-btn {
-      min-height: 42px; border-radius: 10px; border: none;
+      min-height: 40px; border-radius: 10px; border: none;
       background: transparent; color: #475569; font-size: 13px; font-weight: 800; cursor: pointer;
     }
     .sem-btn.active { background: var(--acc); color: #fff; box-shadow: 0 2px 8px rgba(15,23,42,0.15); }
@@ -62,7 +67,7 @@
     .u-tab {
       flex: 0 0 auto; padding: 9px 13px; border-radius: 12px;
       border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
-      font-size: 13px; font-weight: 800; cursor: pointer; position: relative;
+      font-size: 13px; font-weight: 800; cursor: pointer;
     }
     .u-tab.active { background: var(--acc); color: #fff; border-color: var(--acc); }
     .u-tab .u-star { margin-left: 4px; font-size: 11px; }
@@ -74,23 +79,67 @@
     .std-tag {
       display: inline-block; background: var(--acc-soft); color: var(--acc-dark);
       border: 1px solid var(--acc-border); font-size: 11px; font-weight: 800;
-      padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
+      padding: 3px 8px; border-radius: 999px; margin-bottom: 8px;
     }
-    h2 { margin: 0 0 6px; font-size: 17px; color: #0f172a; line-height: 1.35; }
-    .sub { font-size: 13px; color: #64748b; margin: 0 0 12px; line-height: 1.48; }
+    .step-pill {
+      display: inline-block; font-size: 11.5px; font-weight: 900;
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .pill-why { background: #fef3c7; color: #92400e; }
+    .pill-rule { background: var(--acc-soft); color: var(--acc-dark); }
+    .pill-lab { background: #ede9fe; color: #5b21b6; }
+    .pill-talk { background: #dcfce7; color: #166534; }
+    .why-box {
+      background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 14px;
+      padding: 13px; margin-bottom: 12px; font-size: 13.5px; line-height: 1.62; color: #1e293b;
+    }
+    .rule-box {
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px;
+      padding: 13px; margin-bottom: 12px; font-size: 13px; line-height: 1.62; color: #1e293b;
+    }
+    .warn-line {
+      background: #fff5f5; border: 1px solid #fecaca; color: #991b1b;
+      border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 12.5px; font-weight: 700;
+    }
+    .concept-check-card {
+      border: 2px solid #bbf7d0; background: #f0fdf4;
+    }
+    .concept-check-card.mastered {
+      border-color: #16a34a; background: #dcfce7;
+    }
+    .explain-input {
+      width: 100%; border-radius: 12px; border: 1.5px solid #94a3b8;
+      background: #fff; color: #0f172a; padding: 10px 12px;
+      font-family: inherit; font-size: 13.5px; line-height: 1.5; resize: vertical;
+    }
+    .explain-input:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
+    .re-explain-box {
+      background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px;
+      padding: 12px; font-size: 13px; line-height: 1.6; color: #1e293b;
+    }
+    .pass-explain-box {
+      background: #dcfce7; border: 1.5px solid #16a34a; border-radius: 12px;
+      padding: 12px; font-size: 13px; line-height: 1.55; color: #14532d;
+    }
+    .quiz-section-title {
+      font-size: 13px; font-weight: 900; color: #475569; margin: 14px 4px 8px;
+    }
+    h2 { margin: 0 0 8px; font-size: 17.5px; color: #0f172a; line-height: 1.35; }
+    .sub { font-size: 13px; color: #64748b; margin: 0 0 10px; line-height: 1.5; }
     .btn {
       width: 100%; min-height: 44px; border-radius: 12px; border: 1.5px solid #cbd5e1;
-      background: #f8fafc; color: #1e293b; font-size: 13px; font-weight: 800;
-      cursor: pointer; padding: 8px 10px; transition: transform 0.08s;
+      background: #f8fafc; color: #1e293b; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; padding: 8px 8px; transition: transform 0.08s;
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--acc); color: #fff; border-color: var(--acc); }
     .btn-soft { background: var(--acc-soft); color: var(--acc-dark); border-color: var(--acc-border); }
-    .row { display: flex; gap: 8px; }
+    .btn-green { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .row { display: flex; gap: 7px; }
     .row > * { flex: 1; }
     .box {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
-      padding: 12px; font-size: 13.5px; line-height: 1.5;
+      padding: 11px; font-size: 13px; line-height: 1.55;
     }
     .ok { color: #15803d; }
     .no { color: #dc2626; }
@@ -98,7 +147,7 @@
     input[type="range"] { width: 100%; height: 28px; accent-color: var(--acc); }
     .quiz-card {
       background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px;
-      padding: 15px; margin-bottom: 11px;
+      padding: 14px; margin-bottom: 10px;
     }
     .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .lvl-badge { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: #475569; }
@@ -110,16 +159,16 @@
       background: #fefce8; border: 1px dashed #facc15; color: #854d0e;
       border-radius: 10px; padding: 8px 10px; font-size: 12.5px; margin-bottom: 10px;
     }
-    .quiz-q { font-size: 15.5px; font-weight: 800; margin-bottom: 12px; color: #0f172a; line-height: 1.45; }
+    .quiz-q { font-size: 15px; font-weight: 800; margin-bottom: 11px; color: #0f172a; line-height: 1.45; }
     .opt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .opt-btn {
-      min-height: 48px; border-radius: 12px; border: 2px solid #cbd5e1;
+      min-height: 46px; border-radius: 12px; border: 2px solid #cbd5e1;
       background: #f8fafc; color: #0f172a; font-size: 14px; font-weight: 800; cursor: pointer;
       padding: 6px 4px; word-break: keep-all;
     }
     .opt-btn.picked-ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
     .opt-btn.picked-no { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
-    .fb { margin-top: 10px; font-size: 13px; line-height: 1.45; min-height: 16px; }
+    .fb { margin-top: 9px; font-size: 12.5px; line-height: 1.45; min-height: 14px; }
     .hidden { display: none !important; }
     .cookie-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
     .plate { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 5px 8px; font-size: 12.5px; }
@@ -149,12 +198,12 @@
       width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1;
       font-size: 14px; font-weight: 800; margin-bottom: 8px;
     }
-    .progress-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .progress-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 6px 0 10px; }
     .progress-fill { height: 100%; background: var(--acc); transition: width 0.25s; }
     .stamp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
     .stamp {
       border: 1px solid #e2e8f0; border-radius: 10px; padding: 7px 4px; text-align: center;
-      font-size: 11px; font-weight: 800; background: #f8fafc; color: #64748b;
+      font-size: 11px; font-weight: 800; background: #f8fafc; color: #64748b; cursor: pointer;
     }
     .stamp.done { background: var(--acc-soft); border-color: var(--acc-border); color: var(--acc-dark); }
     .link-card {
@@ -162,15 +211,13 @@
       border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px 14px;
       margin-bottom: 9px; background: #fff;
     }
-    .link-card:active { background: var(--acc-soft); }
-    .link-title { font-size: 14.5px; font-weight: 900; color: var(--acc-dark); margin-bottom: 3px; }
+    .link-title { font-size: 14px; font-weight: 900; color: var(--acc-dark); margin-bottom: 3px; }
     .link-desc { font-size: 12.5px; color: #475569; line-height: 1.45; }
     .pill-mini {
       display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px;
       border-radius: 999px; background: #dcfce7; color: #166534; margin-right: 5px;
     }
-    .pill-reg { background: #fef3c7; color: #92400e; }
-    .avg-bars { display: flex; align-items: flex-end; justify-content: space-around; height: 120px; padding: 10px 8px 0; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; margin: 8px 0; }
+    .avg-bars { display: flex; align-items: flex-end; justify-content: space-around; height: 118px; padding: 10px 8px 0; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; margin: 8px 0; }
     .avg-col { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 48px; }
     .avg-bar { width: 32px; background: var(--acc); border-radius: 8px 8px 0 0; transition: height 0.35s; }
     .avg-val { font-size: 12px; font-weight: 900; }
@@ -181,15 +228,17 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="kid-chip">🚀 M 전용</span>
-        <span class="title">초5 수학 탐험대</span>
+        <span class="title">초5 수학 원리 탐험대</span>
       </div>
-      <button class="score-pill" onclick="switchView('review')">⭐ <span id="top-score">0</span>/36</button>
+      <button class="score-pill" onclick="switchView('review')">🧠 <span id="top-concept">0</span>/12 · ⭐ <span id="top-score">0</span>/36</button>
     </div>
   </div>
 
   <div class="wrap">
-    <!-- ================= 1. 탐험(학습) 화면 ================= -->
+    <!-- ================= 1. 원리·개념 탐험 화면 ================= -->
     <div id="view-play">
+      <div class="motto">💡 공식을 무조건 외우지 말고, <b>“왜 그렇게 될까?” 원리부터 이해하고</b> 말로 설명해 봐요!</div>
+
       <div class="sem-bar">
         <button id="sem-1" class="sem-btn active" onclick="setSem(1)">📘 1학기 (1~6단원)</button>
         <button id="sem-2" class="sem-btn" onclick="setSem(2)">📗 2학기 (7~12단원)</button>
@@ -197,168 +246,481 @@
 
       <div class="unit-scroll" id="unit-tabs"></div>
 
-      <!-- 1단원 -->
+      <!-- ==================== 1단원 ==================== -->
       <div id="u-1" class="u-panel">
         <div class="card">
           <span class="std-tag">5-1 · [6수01-01] 자연수의 혼합 계산</span>
-          <h2>👑 계산 서열 1·2·3등 (절대 헷갈리지 마!)</h2>
-          <div class="row" style="margin-bottom:10px; text-align:center; font-size:12px;">
-            <div class="box" style="background:var(--acc-soft); border-color:var(--acc-border);"><b>👑 1등 (무조건!)</b><br/>( ) 소괄호 안</div>
-            <div class="box"><b>⚔️ 2등 (힘 같음!)</b><br/>× 와 ÷ 앞부터</div>
-            <div class="box"><b>🚶 3등 (힘 같음!)</b><br/>+ 와 - 앞부터</div>
+          <h2>👑 왜 계산하는 순서에 약속이 있을까?</h2>
+
+          <div class="why-box">
+            <span class="step-pill pill-why">💡 Step 1 · 왜 그럴까? (진짜 원리)</span><br/>
+            <b>① ( ) 소괄호</b>는 “여기부터 제일 먼저 묶어서 계산해 줘!”라는 <b>최우선 약속</b>이라 무조건 <b>1등</b>이에요.<br/>
+            <b>② ×(곱하기)와 ÷(나누기)</b>는 둘 다 <b>‘묶음’을 푸는 계산</b>(곱하기=똑같은 묶음 여러 번, 나누기=똑같이 나누기)이라 <b>힘이 똑같은 2등</b>이에요!<br/>
+            <b>③ +(더하기)와 -(빼기)</b>는 하나씩 더하고 빼는 계산이라 <b>힘이 똑같은 3등</b>이에요. 묶음(×·÷)을 먼저 풀지 않으면 안 산 물건까지 2배로 계산되는 엉뚱한 일이 생겨요!
           </div>
-          <p class="sub">버튼을 눌러 <b>1등 괄호 → 2등 ×·÷ 동급 → 3등 +·-</b> 원리를 직접 확인해 봐요!</p>
+
+          <div class="rule-box">
+            <span class="step-pill pill-rule">📖 Step 2 · 절대 헷갈리지 않는 계산 서열표</span>
+            <div class="row" style="margin-top:6px; text-align:center; font-size:12px;">
+              <div class="box" style="background:var(--acc-soft); border-color:var(--acc-border);"><b>👑 1등 (무조건!)</b><br/>( ) 소괄호 안</div>
+              <div class="box"><b>⚔️ 2등 (힘 같음!)</b><br/>× 와 ÷ 앞부터</div>
+              <div class="box"><b>🚶 3등 (힘 같음!)</b><br/>+ 와 - 앞부터</div>
+            </div>
+            <div class="warn-line">⚠️ 함정 주의! ×가 ÷보다 먼저 ❌! +가 -보다 먼저 ❌! 같은 등수끼리는 무조건 <b>왼쪽(앞)에서부터 차례대로</b>!</div>
+          </div>
+
+          <span class="step-pill pill-lab">🧪 Step 3 · 직접 눌러서 눈으로 확인하기</span>
           <div class="row" style="margin-bottom:8px;">
-            <button id="u1-bp" class="btn btn-primary" style="font-size:12px;" onclick="u1('p')">👑 1등: ( ) 괄호</button>
-            <button id="u1-bd" class="btn" style="font-size:12px;" onclick="u1('d')">⚔️ 2등: ×·÷ 동급!</button>
-            <button id="u1-bs" class="btn" style="font-size:12px;" onclick="u1('s')">🏪 왜 ×·÷가 +·-보다?</button>
+            <button id="u1-bp" class="btn btn-primary" style="font-size:11.5px;" onclick="u1('p')">👑 1등 ( ) 괄호</button>
+            <button id="u1-bd" class="btn" style="font-size:11.5px;" onclick="u1('d')">⚔️ 2등 ×·÷ 동급</button>
+            <button id="u1-bs" class="btn" style="font-size:11.5px;" onclick="u1('s')">🚶 3등 +·- 동급</button>
           </div>
           <div id="u1-out" class="box"></div>
         </div>
+        
+        <div class="card concept-check-card" id="cc-1">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="step-pill pill-talk">✍️ Step 4 · 내 말로 설명 써 보기 (제일 중요!)</span>
+            <span id="cc-badge-1" style="font-size:12px; font-weight:900; color:#64748b;">도전 전</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; line-height:1.5; margin-bottom:6px;">
+            Q. ① 제일 먼저 계산하는 1등은 누구이고, ② ×와 ÷가 같이 있으면 왜 앞에서부터 계산할까?
+          </div>
+          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">
+            💡 핸드폰 키보드의 <b>🎤 마이크 버튼</b>으로 말해서 써도 돼요! 틀리면 다시 쉽게 설명해 줄게!
+          </div>
+          <textarea id="ex-in-1" class="explain-input" rows="3" placeholder="예: 괄호가 무조건 1등이고, 곱하기와 나누기는 힘이 똑같아서 앞에서부터 계산해요."></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" onclick="checkExplain(1)">🔍 내 설명 확인하기!</button>
+            <button class="btn" style="flex:0 0 92px;" onclick="clearExplain(1)">지우기</button>
+          </div>
+          <div id="ex-fb-1" style="margin-top:10px;"></div>
+        </div>
+        <div class="quiz-section-title">✏️ 원리를 이해했으면 가볍게 3문제로 확인해 봐요!</div>
         <div id="q-1"></div>
       </div>
 
-      <!-- 2단원 -->
+      <!-- ==================== 2단원 ==================== -->
       <div id="u-2" class="u-panel hidden">
         <div class="card">
           <span class="std-tag">5-1 · [6수01-04~05] 약수와 배수</span>
-          <h2>🍪 쿠키 12개 나눠 주기 (약수 체험)</h2>
-          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:800;">
-            <span>친구 몇 명?</span><span id="u2-cnt" style="color:var(--acc);">4명</span>
+          <h2>🍪 약수는 ‘똑같이 나누기’, 배수는 ‘커지는 묶음’!</h2>
+
+          <div class="why-box">
+            <span class="step-pill pill-why">💡 Step 1 · 왜 그럴까? (진짜 원리)</span><br/>
+            쿠키 12개를 친구들에게 <b>남김없이 똑같이</b> 나눠 줄 수 있는 인원수(1, 2, 3, 4, 6, 12명)가 바로 <b>12의 약수</b>예요!<br/>
+            반대로 버스 한 대가 8분마다 오면 8분, 16분, 24분…처럼 <b>똑같은 간격으로 커지는 수</b>가 <b>8의 배수</b>예요. 약수와 배수는 <b>4 × 3 = 12</b>처럼 서로 거울처럼 짝꿍 관계랍니다!
+          </div>
+
+          <div class="rule-box">
+            <span class="step-pill pill-rule">📖 Step 2 · 핵심 개념 4가지 정리</span><br/>
+            • <b>약수</b>: 어떤 수를 남김없이 나누어떨어지게 하는 수 (1과 자기 자신은 항상 포함!)<br/>
+            • <b>공약수 · 최대공약수</b>: 두 수에 공통으로 들어 있는 약수 중 <b>가장 큰 수</b> (공약수는 모두 최대공약수의 약수!)<br/>
+            • <b>배수</b>: 어떤 수를 1배, 2배, 3배… 곱한 수 (끝없이 계속 나와요!)<br/>
+            • <b>공배수 · 최소공배수</b>: 두 수의 공통 배수 중 <b>가장 작은 수</b> (공배수는 모두 최소공배수의 배수!)
+          </div>
+
+          <span class="step-pill pill-lab">🧪 Step 3 · 쿠키 나눠 주기(약수) & 버스 만나기(최소공배수)</span>
+          <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:800; margin-top:4px;">
+            <span>쿠키 12개 친구 몇 명에게?</span><span id="u2-cnt" style="color:var(--acc);">4명</span>
           </div>
           <input id="u2-sl" type="range" min="1" max="12" value="4" />
           <div id="u2-plates" class="cookie-wrap"></div>
-          <div id="u2-res" class="box"></div>
+          <div id="u2-res" class="box" style="margin-bottom:8px;"></div>
+          <div class="box" style="background:var(--acc-soft); border-color:var(--acc-border); font-size:12.5px;">
+            <b>🚌 8분 A버스 & 12분 B버스 언제 처음 다시 만날까?</b><br/>
+            • A버스(8의 배수): 8 → 16 → <b class="ok">24분!</b> → 32 → 40 → <b class="ok">48분!</b><br/>
+            • B버스(12의 배수): 12 → <b class="ok">24분!</b> → 36 → <b class="ok">48분!</b><br/>
+            → 처음 만나는 <b>24분</b>이 최소공배수! 그다음엔 24의 배수(48분, 72분…)마다 만나요!
+          </div>
         </div>
+        
+        <div class="card concept-check-card" id="cc-2">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="step-pill pill-talk">✍️ Step 4 · 내 말로 설명 써 보기 (제일 중요!)</span>
+            <span id="cc-badge-2" style="font-size:12px; font-weight:900; color:#64748b;">도전 전</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; line-height:1.5; margin-bottom:6px;">
+            Q. 약수와 배수는 서로 어떻게 다를까? (나누기와 곱하기 이야기로 써 봐요!)
+          </div>
+          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">
+            💡 핸드폰 키보드의 <b>🎤 마이크 버튼</b>으로 말해서 써도 돼요! 틀리면 다시 쉽게 설명해 줄게!
+          </div>
+          <textarea id="ex-in-2" class="explain-input" rows="3" placeholder="예: 약수는 남김없이 나누어떨어지게 하는 수이고, 배수는 1배, 2배 곱해서 커지는 수예요."></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" onclick="checkExplain(2)">🔍 내 설명 확인하기!</button>
+            <button class="btn" style="flex:0 0 92px;" onclick="clearExplain(2)">지우기</button>
+          </div>
+          <div id="ex-fb-2" style="margin-top:10px;"></div>
+        </div>
+        <div class="quiz-section-title">✏️ 원리를 이해했으면 가볍게 3문제로 확인해 봐요!</div>
         <div id="q-2"></div>
       </div>
 
-      <!-- 3단원 -->
+      <!-- ==================== 3단원 ==================== -->
       <div id="u-3" class="u-panel hidden">
         <div class="card">
           <span class="std-tag">5-1 · [6수02-01] 규칙과 대응</span>
-          <h2>🎰 마법 자판기 (□와 △ 대응식)</h2>
-          <div class="row" style="margin-bottom:10px;">
-            <button class="btn" style="font-size:12px;" onclick="u3Mode(0)">🚲 바퀴(×2)</button>
-            <button class="btn" style="font-size:12px;" onclick="u3Mode(1)">👦 형(+3)</button>
-            <button class="btn" style="font-size:12px;" onclick="u3Mode(2)">📖 책(100-□)</button>
+          <h2>🎰 하나가 변하면 짝꿍도 따라 변하는 비밀!</h2>
+
+          <div class="why-box">
+            <span class="step-pill pill-why">💡 Step 1 · 왜 그럴까? (진짜 원리)</span><br/>
+            자전거가 1대면 바퀴 2개, 2대면 4개, 3대면 6개… 만약 자전거가 <b>500대</b>라면 1부터 500까지 다 세기 너무 힘들죠?<br/>
+            하지만 <b>“바퀴 수(△)는 언제나 자전거 수(□)의 2배!”</b>라는 <b>대응 규칙(`△ = □ × 2`)</b> 하나만 찾으면, 500대든 1,000대든 1초 만에 맞힐 수 있어요! 이게 중·고등학교 함수의 시작이에요.
           </div>
-          <input id="u3-sl" type="range" min="1" max="20" value="3" />
+
+          <div class="rule-box">
+            <span class="step-pill pill-rule">📖 Step 2 · 규칙 찾는 2단계 약속</span><br/>
+            • <b>① 표에서 짝꿍 비교하기</b>: □가 1, 2, 3 커질 때 △가 <b>몇씩 더해지는지, 몇 배가 되는지, 100에서 줄어드는지</b> 관찰!<br/>
+            • <b>② □, △ 기호로 식 쓰고 검산하기</b>: 만든 식에 숫자를 2~3번 넣어 보고 모두 맞으면 성공!
+          </div>
+
+          <span class="step-pill pill-lab">🧪 Step 3 · 마법 자판기 실험실</span>
+          <div class="row" style="margin:4px 0 6px;">
+            <button class="btn" style="font-size:11.5px;" onclick="u3Mode(0)">🚲 바퀴(×2)</button>
+            <button class="btn" style="font-size:11.5px;" onclick="u3Mode(1)">👦 형(+3)</button>
+          </div>
+          <div class="row" style="margin-bottom:8px;">
+            <button class="btn" style="font-size:11.5px;" onclick="u3Mode(2)">📖 책(100-□)</button>
+            <button class="btn btn-soft" style="font-size:11.5px;" onclick="u3Mode(3)">🔥 성냥(×3+1)</button>
+          </div>
+          <input id="u3-sl" type="range" min="1" max="12" value="3" />
           <div class="row" style="text-align:center; align-items:center; margin-top:6px;">
             <div class="box">넣는 수 □<div id="u3-a" class="mono" style="font-size:22px;">3</div></div>
             <div id="u3-mid" style="font-size:13px; font-weight:900; color:var(--acc);">→ ×2 →</div>
             <div class="box">결과 △<div id="u3-b" class="mono ok" style="font-size:22px;">6</div></div>
           </div>
-          <div id="u3-eq" style="text-align:center; margin-top:8px; font-size:13px;" class="mono"></div>
+          <div id="u3-eq" style="text-align:center; margin-top:8px; font-size:12.5px;" class="mono"></div>
         </div>
+        
+        <div class="card concept-check-card" id="cc-3">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="step-pill pill-talk">✍️ Step 4 · 내 말로 설명 써 보기 (제일 중요!)</span>
+            <span id="cc-badge-3" style="font-size:12px; font-weight:900; color:#64748b;">도전 전</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; line-height:1.5; margin-bottom:6px;">
+            Q. 표에서 □와 △의 대응 규칙을 식으로 만들어 두면 어떤 점이 좋을까?
+          </div>
+          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">
+            💡 핸드폰 키보드의 <b>🎤 마이크 버튼</b>으로 말해서 써도 돼요! 틀리면 다시 쉽게 설명해 줄게!
+          </div>
+          <textarea id="ex-in-3" class="explain-input" rows="3" placeholder="예: 변하는 규칙을 알면 아주 큰 수가 나와도 다 세지 않고 바로 구할 수 있어요."></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" onclick="checkExplain(3)">🔍 내 설명 확인하기!</button>
+            <button class="btn" style="flex:0 0 92px;" onclick="clearExplain(3)">지우기</button>
+          </div>
+          <div id="ex-fb-3" style="margin-top:10px;"></div>
+        </div>
+        <div class="quiz-section-title">✏️ 원리를 이해했으면 가볍게 3문제로 확인해 봐요!</div>
         <div id="q-3"></div>
       </div>
 
-      <!-- 4단원 -->
+      <!-- ==================== 4단원 ==================== -->
       <div id="u-4" class="u-panel hidden">
         <div class="card">
           <span class="std-tag">5-1 · [6수01-06~07] 약분과 통분</span>
-          <h2>🍕 피자를 쪼개도 양은 똑같아요!</h2>
-          <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800;">
-            <span>조각 쪼개기</span><span id="u4-f" class="mono" style="color:var(--acc);">1 / 2</span>
+          <h2>🍕 칼질을 더 해도 피자 양은 똑같다!</h2>
+
+          <div class="why-box">
+            <span class="step-pill pill-why">💡 Step 1 · 왜 그럴까? (진짜 원리)</span><br/>
+            피자 반 판(`1/2`)을 칼로 한 번 더 자르면 `2/4`, 또 자르면 `4/8`이 돼요. 조각 수(분모)가 2배 늘어나면 내가 가진 조각(분자)도 똑같이 2배 늘어나니까 <b>실제 먹는 양은 털끝만큼도 변하지 않아요!</b><br/>
+            이 원리 덕분에 복잡한 분수는 간단히 줄이고(<b>약분</b>), 크기 비교가 어려운 분수는 조각 크기를 똑같이 맞출 수 있어요(<b>통분</b>)!
+          </div>
+
+          <div class="rule-box">
+            <span class="step-pill pill-rule">📖 Step 2 · 핵심 개념 3가지</span><br/>
+            • <b>✂️ 약분</b>: 분모와 분자를 <b>공약수로 나누어</b> 간단한 분수로 만들기 (예: `18/24` → 6으로 나누면 `3/4`)<br/>
+            • <b>💎 기약분수</b>: 분모·분자의 공약수가 1뿐이라 <b>더 이상 약분 안 되는 끝판왕 분수!</b><br/>
+            • <b>🤝 통분</b>: 다른 두 분모를 <b>공배수로 똑같이 맞추기</b> (예: `5/8`과 `7/12` → `15/24` vs `14/24`)
+            <div class="warn-line">⚠️ 주의! 분모와 분자에 <b>0은 곱하거나 나누면 절대 안 돼요!</b></div>
+          </div>
+
+          <span class="step-pill pill-lab">🧪 Step 3 · 피자 조각 쪼개 보기</span>
+          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:800; margin-top:4px;">
+            <span>칼질 횟수 늘리기</span><span id="u4-f" class="mono" style="color:var(--acc);">1 / 2</span>
           </div>
           <input id="u4-sl" type="range" min="1" max="4" value="1" />
-          <div style="text-align:center; margin:8px 0;">
-            <svg id="u4-svg" width="146" height="146" viewBox="0 0 150 150"></svg>
+          <div style="text-align:center; margin:6px 0;">
+            <svg id="u4-svg" width="142" height="142" viewBox="0 0 150 150"></svg>
           </div>
           <div id="u4-txt" class="box"></div>
         </div>
+        
+        <div class="card concept-check-card" id="cc-4">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="step-pill pill-talk">✍️ Step 4 · 내 말로 설명 써 보기 (제일 중요!)</span>
+            <span id="cc-badge-4" style="font-size:12px; font-weight:900; color:#64748b;">도전 전</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; line-height:1.5; margin-bottom:6px;">
+            Q. 왜 분모와 분자에 0이 아닌 같은 수를 곱하거나 나눠도 분수의 크기가 그대로일까?
+          </div>
+          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">
+            💡 핸드폰 키보드의 <b>🎤 마이크 버튼</b>으로 말해서 써도 돼요! 틀리면 다시 쉽게 설명해 줄게!
+          </div>
+          <textarea id="ex-in-4" class="explain-input" rows="3" placeholder="예: 피자를 더 잘게 쪼개도 전체 조각과 내가 가진 조각이 같이 늘어나서 먹는 양은 똑같아요."></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" onclick="checkExplain(4)">🔍 내 설명 확인하기!</button>
+            <button class="btn" style="flex:0 0 92px;" onclick="clearExplain(4)">지우기</button>
+          </div>
+          <div id="ex-fb-4" style="margin-top:10px;"></div>
+        </div>
+        <div class="quiz-section-title">✏️ 원리를 이해했으면 가볍게 3문제로 확인해 봐요!</div>
         <div id="q-4"></div>
       </div>
 
-      <!-- 5단원 -->
+      <!-- ==================== 5단원 ==================== -->
       <div id="u-5" class="u-panel hidden">
         <div class="card">
           <span class="std-tag">5-1 · [6수01-08] 분수의 덧셈과 뺄셈</span>
-          <h2>🍰 1/2 + 1/3 통분 합체기</h2>
-          <div class="row" style="margin-bottom:10px;">
-            <button class="btn" onclick="u5(false)">통분 전</button>
-            <button class="btn btn-primary" onclick="u5(true)">✨ 6조각 합체!</button>
+          <h2>🍰 왜 분모끼리 더하면 절대 안 될까?</h2>
+
+          <div class="why-box">
+            <span class="step-pill pill-why">💡 Step 1 · 왜 그럴까? (진짜 원리)</span><br/>
+            케이크 반 조각(`1/2`)과 세 등분 중 한 조각(`1/3`)을 합쳐 볼까요? <b>큰 조각 1개 + 작은 조각 1개</b>는 조각 크기가 달라서 `2/5`라고 쓰면 <b>오히려 반 판(`1/2`)보다 작아지는 말도 안 되는 일</b>이 생겨요!<br/>
+            그래서 먼저 <b>통분해서 조각 크기를 똑같이(6등분!)</b> 맞춘 뒤에, <b>조각 개수(분자)끼리만</b> 더하고 빼야 정확한 양이 나와요!
+          </div>
+
+          <div class="rule-box">
+            <span class="step-pill pill-rule">📖 Step 2 · 실수 제로 계산 약속</span><br/>
+            • <b>① 분모가 다르면 무조건 통분 먼저!</b> (최소공배수를 공통분모로 쓰면 숫자가 제일 작아요)<br/>
+            • <b>② 분모는 그대로 두고, 분자끼리만</b> 더하거나 빼기!<br/>
+            • <b>③ 대분수 뺄셈</b>에서 앞 분자가 작으면, <b>가분수로 통째로 변신</b>해서 통분해 빼면 실수 0!
+            <div class="warn-line">⚠️ 절대 금지! `1/4 + 2/5 = 3/9` ❌! 분모는 '조각 크기 이름표'라 절대 더하지 않아요!</div>
+          </div>
+
+          <span class="step-pill pill-lab">🧪 Step 3 · 1/2 + 1/3 통분 합체 실험실</span>
+          <div class="row" style="margin:6px 0 8px;">
+            <button class="btn" onclick="u5(false)">통분 전 (조각 다름 ❌)</button>
+            <button class="btn btn-primary" onclick="u5(true)">✨ 6조각으로 통분 합체!</button>
           </div>
           <div id="u5-out" class="box"></div>
         </div>
+        
+        <div class="card concept-check-card" id="cc-5">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="step-pill pill-talk">✍️ Step 4 · 내 말로 설명 써 보기 (제일 중요!)</span>
+            <span id="cc-badge-5" style="font-size:12px; font-weight:900; color:#64748b;">도전 전</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; line-height:1.5; margin-bottom:6px;">
+            Q. 왜 분수의 덧셈·뺄셈에서 분모끼리 더하면 안 되고 먼저 통분해야 할까?
+          </div>
+          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">
+            💡 핸드폰 키보드의 <b>🎤 마이크 버튼</b>으로 말해서 써도 돼요! 틀리면 다시 쉽게 설명해 줄게!
+          </div>
+          <textarea id="ex-in-5" class="explain-input" rows="3" placeholder="예: 1/2과 1/3은 조각 크기가 달라서 먼저 통분해 크기를 같게 만든 뒤 분자끼리만 더해야 해요."></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" onclick="checkExplain(5)">🔍 내 설명 확인하기!</button>
+            <button class="btn" style="flex:0 0 92px;" onclick="clearExplain(5)">지우기</button>
+          </div>
+          <div id="ex-fb-5" style="margin-top:10px;"></div>
+        </div>
+        <div class="quiz-section-title">✏️ 원리를 이해했으면 가볍게 3문제로 확인해 봐요!</div>
         <div id="q-5"></div>
       </div>
 
-      <!-- 6단원 -->
+      <!-- ==================== 6단원 ==================== -->
       <div id="u-6" class="u-panel hidden">
         <div class="card">
           <span class="std-tag">5-1 · [6수03-11~14] 다각형의 둘레와 넓이</span>
-          <h2>✂️ 잘라 붙이면 다 직사각형!</h2>
-          <div class="box" style="margin-bottom:10px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <b>① 평행사변형 (7×4)</b>
-              <button id="u6-pb" class="hint-btn" onclick="u6P()">✂️ 잘라 붙이기</button>
-            </div>
-            <svg id="u6-psvg" viewBox="0 0 220 88" style="width:100%; height:88px;"></svg>
-            <div id="u6-pt" style="font-size:13px; color:#475569;"></div>
+          <h2>✂️ 공식 외우지 마! 다 직사각형에서 나왔어!</h2>
+
+          <div class="why-box">
+            <span class="step-pill pill-why">💡 Step 1 · 왜 그럴까? (진짜 원리)</span><br/>
+            <b>넓이</b>는 도형 안에 <b>가로 1 cm, 세로 1 cm짜리 정사각형(`1 cm²`)이 몇 개 들어가는지</b> 세는 거예요!<br/>
+            • <b>평행사변형</b>: 삐져나온 삼각형을 잘라 반대쪽에 붙이면 <b>직사각형</b> → `밑변 × 높이`!<br/>
+            • <b>삼각형·마름모·사다리꼴</b>: 똑같은 걸 뒤집어 붙이거나 직사각형으로 감싸면 <b>딱 절반</b>이 되니까 모두 <b>`÷ 2`</b>가 들어가는 거예요!<br/>
+            • <b>`1 m²`가 왜 `10,000 cm²`?</b> 가로 100칸 × 세로 100칸 = <b>10,000칸</b>이 들어가기 때문이에요!
+          </div>
+
+          <div class="rule-box">
+            <span class="step-pill pill-rule">📖 Step 2 · 둘레 vs 넓이 & 4대 도형 원리</span><br/>
+            • <b>둘레</b> = 테두리 한 바퀴 길이(`cm`) / <b>넓이</b> = 안쪽 크기(`cm²`, `m²`, `km²`)<br/>
+            • <b>평행사변형</b> = `밑변 × 높이` &nbsp;|&nbsp; <b>삼각형</b> = `밑변 × 높이 ÷ 2`<br/>
+            • <b>마름모</b> = `한 대각선 × 다른 대각선 ÷ 2` *(감싼 직사각형의 딱 절반!)*<br/>
+            • <b>사다리꼴</b> = `(윗변 + 아랫변) × 높이 ÷ 2` *(2개 붙인 평행사변형의 딱 절반!)*
+          </div>
+
+          <span class="step-pill pill-lab">🧪 Step 3 · 도형 변신 실험실 (직접 눌러 보기!)</span>
+          <div class="row" style="margin:6px 0 8px;">
+            <button id="u6-b1" class="btn btn-primary" style="font-size:11px;" onclick="u6Tab('para')">평행사변형</button>
+            <button id="u6-b2" class="btn" style="font-size:11px;" onclick="u6Tab('tri')">삼각형(÷2)</button>
+            <button id="u6-b3" class="btn" style="font-size:11px;" onclick="u6Tab('rhom')">마름모(÷2)</button>
+            <button id="u6-b4" class="btn" style="font-size:11px;" onclick="u6Tab('trap')">사다리꼴(÷2)</button>
           </div>
           <div class="box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <b>② 삼각형 (8×5÷2)</b>
-              <button id="u6-tb" class="hint-btn" onclick="u6T()">➕ 하나 더!</button>
+              <b id="u6-title">평행사변형 (7×4)</b>
+              <button id="u6-act" class="hint-btn" onclick="u6Toggle()">✂️ 변신 시키기!</button>
             </div>
-            <svg id="u6-tsvg" viewBox="0 0 220 88" style="width:100%; height:88px;"></svg>
-            <div id="u6-tt" style="font-size:13px; color:#475569;"></div>
+            <svg id="u6-svg" viewBox="0 0 240 94" style="width:100%; height:94px; background:#fff; border-radius:10px; border:1px solid #e2e8f0;"></svg>
+            <div id="u6-desc" style="font-size:12.5px; color:#334155; margin-top:6px;"></div>
           </div>
         </div>
+        
+        <div class="card concept-check-card" id="cc-6">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="step-pill pill-talk">✍️ Step 4 · 내 말로 설명 써 보기 (제일 중요!)</span>
+            <span id="cc-badge-6" style="font-size:12px; font-weight:900; color:#64748b;">도전 전</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; line-height:1.5; margin-bottom:6px;">
+            Q. ① 삼각형·마름모·사다리꼴 넓이에 왜 ÷2가 들어갈까? ② 1 m²는 왜 10,000 cm²일까?
+          </div>
+          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">
+            💡 핸드폰 키보드의 <b>🎤 마이크 버튼</b>으로 말해서 써도 돼요! 틀리면 다시 쉽게 설명해 줄게!
+          </div>
+          <textarea id="ex-in-6" class="explain-input" rows="3" placeholder="예: 2개를 붙이거나 직사각형으로 감싼 넓이의 딱 절반이라 ÷2를 하고, 1m²는 가로 100×세로 100이라 10,000cm²예요."></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" onclick="checkExplain(6)">🔍 내 설명 확인하기!</button>
+            <button class="btn" style="flex:0 0 92px;" onclick="clearExplain(6)">지우기</button>
+          </div>
+          <div id="ex-fb-6" style="margin-top:10px;"></div>
+        </div>
+        <div class="quiz-section-title">✏️ 원리를 이해했으면 가볍게 3문제로 확인해 봐요!</div>
         <div id="q-6"></div>
       </div>
 
-      <!-- 7단원 (5-2 1단원) -->
+      <!-- ==================== 7단원 (5-2 1단원) ==================== -->
       <div id="u-7" class="u-panel hidden">
         <div class="card">
           <span class="std-tag">5-2 · [6수01-02~03] 수의 범위와 어림하기</span>
-          <h2>🎢 롤러코스터 키 130 cm 수직선 실험</h2>
-          <p class="sub">버튼을 눌러 <b>130 cm인 친구</b>가 탈 수 있는지 확인해 봐요!</p>
-          <div class="row" style="margin-bottom:8px;">
-            <button class="btn btn-primary" style="font-size:12px;" onclick="u7Range('ge')">이상 ●→</button>
-            <button class="btn" style="font-size:12px;" onclick="u7Range('gt')">초과 ○→</button>
-            <button class="btn" style="font-size:12px;" onclick="u7Range('le')">←● 이하</button>
-            <button class="btn" style="font-size:12px;" onclick="u7Range('lt')">←○ 미만</button>
+          <h2>🎢 ‘딱 130 cm’는 탈 수 있을까? 어림은 언제 쓸까?</h2>
+
+          <div class="why-box">
+            <span class="step-pill pill-why">💡 Step 1 · 왜 그럴까? (진짜 원리)</span><br/>
+            놀이기구 안내판에 “130 cm 이상”이라고 적혀 있으면 <b>경계 숫자 130을 넣어야 할지 빼야 할지</b> 정확히 약속해야 싸움이 안 나요!<br/>
+            또 일상에서는 정확한 숫자 대신 <b>어림수</b>가 필요할 때가 많아요: 친구 사탕이 모자라면 안 될 땐 <b>올림</b>, 지폐로 바꿀 때 남는 동전은 못 쓰니 <b>버림</b>, 가장 가까운 깔끔한 수를 찾을 땐 <b>반올림</b>을 써요!
+          </div>
+
+          <div class="rule-box">
+            <span class="step-pill pill-rule">📖 Step 2 · 경계 포함 약속 & 어림 3총사</span><br/>
+            • <b>이상 · 이하</b>: 기준 숫자 <b>포함 O!</b> (수직선에 까만 점 <b>●</b>)<br/>
+            • <b>초과 · 미만</b>: 기준 숫자 <b>제외 X!</b> (수직선에 빈 동그라미 <b>○</b>)<br/>
+            • <b>반올림 핵심</b>: 바로 아래 자리가 <b>0, 1, 2, 3, 4면 버림 / 5, 6, 7, 8, 9면 올림!</b>
+          </div>
+
+          <span class="step-pill pill-lab">🧪 Step 3 · 수직선 & 어림 체험실</span>
+          <div class="row" style="margin:6px 0 8px;">
+            <button class="btn btn-primary" style="font-size:11.5px;" onclick="u7Range('ge')">이상 ●→</button>
+            <button class="btn" style="font-size:11.5px;" onclick="u7Range('gt')">초과 ○→</button>
+            <button class="btn" style="font-size:11.5px;" onclick="u7Range('le')">←● 이하</button>
+            <button class="btn" style="font-size:11.5px;" onclick="u7Range('lt')">←○ 미만</button>
           </div>
           <svg id="u7-svg" viewBox="0 0 300 66" style="width:100%; height:66px; background:#fff; border-radius:10px; border:1px solid #e2e8f0;"></svg>
-          <div id="u7-out" class="box" style="margin-top:8px;"></div>
+          <div id="u7-out" class="box" style="margin:8px 0 10px;"></div>
+
+          <div style="font-size:13px; font-weight:800; margin-bottom:6px;">🎯 1,654를 백의 자리까지 어림해 보기:</div>
+          <div class="row" style="margin-bottom:8px;">
+            <button id="u7-ru" class="btn btn-soft" style="font-size:12px;" onclick="u7Round('up')">⬆️ 올림</button>
+            <button id="u7-rd" class="btn btn-soft" style="font-size:12px;" onclick="u7Round('down')">⬇️ 버림</button>
+            <button id="u7-rh" class="btn btn-primary" style="font-size:12px;" onclick="u7Round('half')">🎯 반올림</button>
+          </div>
+          <div id="u7-rout" class="box"></div>
         </div>
+        
+        <div class="card concept-check-card" id="cc-7">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="step-pill pill-talk">✍️ Step 4 · 내 말로 설명 써 보기 (제일 중요!)</span>
+            <span id="cc-badge-7" style="font-size:12px; font-weight:900; color:#64748b;">도전 전</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; line-height:1.5; margin-bottom:6px;">
+            Q. ① 이상·이하와 초과·미만의 결정적 차이는? ② 반올림은 숫자 몇부터 올릴까?
+          </div>
+          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">
+            💡 핸드폰 키보드의 <b>🎤 마이크 버튼</b>으로 말해서 써도 돼요! 틀리면 다시 쉽게 설명해 줄게!
+          </div>
+          <textarea id="ex-in-7" class="explain-input" rows="3" placeholder="예: 이상·이하는 기준 숫자를 포함하고 초과·미만은 제외해요. 반올림은 5부터 올려요."></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" onclick="checkExplain(7)">🔍 내 설명 확인하기!</button>
+            <button class="btn" style="flex:0 0 92px;" onclick="clearExplain(7)">지우기</button>
+          </div>
+          <div id="ex-fb-7" style="margin-top:10px;"></div>
+        </div>
+        <div class="quiz-section-title">✏️ 원리를 이해했으면 가볍게 3문제로 확인해 봐요!</div>
         <div id="q-7"></div>
       </div>
 
-      <!-- 8단원 (5-2 2단원) -->
+      <!-- ==================== 8단원 (5-2 2단원) ==================== -->
       <div id="u-8" class="u-panel hidden">
         <div class="card">
           <span class="std-tag">5-2 · [6수01-09] 분수의 곱셈</span>
-          <h2>🍫 초콜릿 격자 곱셈 실험실</h2>
-          <p class="sub">가로 분수와 세로 분수가 <b>겹치는 진한 칸</b>이 바로 정답!</p>
-          <div class="row" style="margin-bottom:8px;">
+          <h2>🍫 왜 분수 곱셈은 통분을 안 해도 될까?</h2>
+
+          <div class="why-box">
+            <span class="step-pill pill-why">💡 Step 1 · 왜 그럴까? (진짜 원리)</span><br/>
+            `2/3 × 3/4`의 진짜 뜻은 <b>“초콜릿 `2/3`를 떼어 놓고, 그걸 다시 4등분해서 3조각을 먹는다!”</b>예요.<br/>
+            가로로 3등분하고 세로로 4등분하면 전체는 저절로 <b>`3 × 4 = 12`칸</b>이 되고, 내가 먹는 진한 칸은 <b>`2 × 3 = 6`칸</b>이 돼요! 그래서 덧셈처럼 통분할 필요 없이 <b>분모는 분모끼리, 분자는 분자끼리</b> 바로 곱하는 거랍니다!
+          </div>
+
+          <div class="rule-box">
+            <span class="step-pill pill-rule">📖 Step 2 · 핵심 개념 & 실수 방지</span><br/>
+            • <b>① 분모 × 분모, 분자 × 분자</b> (자연수는 분모가 1인 분수라 분자에만 곱해요!)<br/>
+            • <b>② 곱하기 전에 대각선 약분!</b> 먼저 줄여 놓으면 숫자가 커지지 않아요!<br/>
+            • <b>③ 대분수 × 대분수</b>는 자연수끼리·분수끼리 따로 곱하면 ❌! <b>무조건 가분수로 통째로 변신</b> 후 곱해요!
+          </div>
+
+          <span class="step-pill pill-lab">🧪 Step 3 · 초콜릿 격자 눈으로 확인하기</span>
+          <div class="row" style="margin:6px 0 8px;">
             <button class="btn btn-primary" onclick="u8Show(2,3,3,4)">2/3 × 3/4</button>
             <button class="btn" onclick="u8Show(1,2,2,3)">1/2 × 2/3</button>
             <button class="btn" onclick="u8Show(2,3,3,5)">2/3 × 3/5</button>
           </div>
           <div style="text-align:center;">
-            <svg id="u8-svg" viewBox="0 0 220 120" style="width:100%; max-width:260px; height:120px;"></svg>
+            <svg id="u8-svg" viewBox="0 0 220 116" style="width:100%; max-width:260px; height:116px;"></svg>
           </div>
           <div id="u8-out" class="box"></div>
         </div>
+        
+        <div class="card concept-check-card" id="cc-8">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="step-pill pill-talk">✍️ Step 4 · 내 말로 설명 써 보기 (제일 중요!)</span>
+            <span id="cc-badge-8" style="font-size:12px; font-weight:900; color:#64748b;">도전 전</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; line-height:1.5; margin-bottom:6px;">
+            Q. 왜 분수의 곱셈은 통분 없이 분모×분모, 분자×분자로 바로 계산해도 될까?
+          </div>
+          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">
+            💡 핸드폰 키보드의 <b>🎤 마이크 버튼</b>으로 말해서 써도 돼요! 틀리면 다시 쉽게 설명해 줄게!
+          </div>
+          <textarea id="ex-in-8" class="explain-input" rows="3" placeholder="예: 가로로 나누고 다시 세로로 나누면 전체 칸이 분모×분모, 겹치는 칸이 분자×분자가 되기 때문이에요."></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" onclick="checkExplain(8)">🔍 내 설명 확인하기!</button>
+            <button class="btn" style="flex:0 0 92px;" onclick="clearExplain(8)">지우기</button>
+          </div>
+          <div id="ex-fb-8" style="margin-top:10px;"></div>
+        </div>
+        <div class="quiz-section-title">✏️ 원리를 이해했으면 가볍게 3문제로 확인해 봐요!</div>
         <div id="q-8"></div>
       </div>
 
-      <!-- 9단원 (5-2 3단원) -->
+      <!-- ==================== 9단원 (5-2 3단원) ==================== -->
       <div id="u-9" class="u-panel hidden">
         <div class="card">
           <span class="std-tag">5-2 · [6수03-01~02] 합동과 대칭</span>
-          <h2>🦋 선대칭(접기) vs 점대칭(180° 회전)</h2>
-          <div class="row" style="margin-bottom:8px;">
+          <h2>🦋 접어서 겹치면 선대칭, 180° 돌리면 점대칭!</h2>
+
+          <div class="why-box">
+            <span class="step-pill pill-why">💡 Step 1 · 왜 그럴까? (진짜 원리)</span><br/>
+            • <b>합동</b>은 쿠키 틀로 찍어낸 것처럼 모양과 크기가 완전히 같아 포개면 한 몸이 되는 두 도형이에요.<br/>
+            • <b>선대칭</b>은 종이 가운데 거울(대칭축)을 두고 <b>접는 원리</b>라, 대칭축에서 양쪽 점까지 거리가 똑같고 직각(90°)으로 만나요.<br/>
+            • <b>점대칭</b>은 가운데 핀을 꽂고 <b>180° 반 바퀴 돌리는 원리</b>예요! 평행사변형은 비스듬한 꼭짓점이 서로 반대쪽에 있어서 접으면 어긋나지만, 180° 돌리면 딱 겹쳐요!
+          </div>
+
+          <div class="rule-box">
+            <span class="step-pill pill-rule">📖 Step 2 · 핵심 개념 정리</span><br/>
+            • <b>합동의 성질</b>: 대응변의 길이 같음 · 대응각의 크기 같음<br/>
+            • <b>선대칭 성질</b>: 두 대응점 사이 거리 = `(한 대응점~대칭축 거리) × 2`<br/>
+            • <b>대칭축 개수</b>: 정삼각형 <b>3개</b> · 정사각형 <b>4개</b> · 정육각형 <b>6개</b>
+            <div class="warn-line">⚠️ 최고 함정! 평행사변형 = <b>점대칭 O, 선대칭 X</b> / 정삼각형 = <b>선대칭 O, 점대칭 X</b>!</div>
+          </div>
+
+          <span class="step-pill pill-lab">🧪 Step 3 · 직접 접어 보고 180° 돌려 보기!</span>
+          <div class="row" style="margin:6px 0 8px;">
             <button class="btn btn-primary" style="font-size:12px;" onclick="u9Set('tri')">▲ 정삼각형</button>
             <button class="btn" style="font-size:12px;" onclick="u9Set('para')">▱ 평행사변형</button>
             <button class="btn" style="font-size:12px;" onclick="u9Set('sq')">■ 정사각형</button>
           </div>
           <div style="text-align:center; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:6px;">
-            <svg id="u9-svg" viewBox="0 0 220 110" style="width:100%; max-width:240px; height:110px;"></svg>
+            <svg id="u9-svg" viewBox="0 0 220 108" style="width:100%; max-width:240px; height:108px;"></svg>
           </div>
           <div class="row" style="margin:8px 0;">
             <button class="btn btn-soft" onclick="u9Flip()">📄 접어 보기 (선대칭)</button>
@@ -366,62 +728,186 @@
           </div>
           <div id="u9-out" class="box"></div>
         </div>
+        
+        <div class="card concept-check-card" id="cc-9">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="step-pill pill-talk">✍️ Step 4 · 내 말로 설명 써 보기 (제일 중요!)</span>
+            <span id="cc-badge-9" style="font-size:12px; font-weight:900; color:#64748b;">도전 전</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; line-height:1.5; margin-bottom:6px;">
+            Q. 선대칭도형과 점대칭도형은 어떻게 다르고, 평행사변형은 왜 점대칭도형만 될까?
+          </div>
+          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">
+            💡 핸드폰 키보드의 <b>🎤 마이크 버튼</b>으로 말해서 써도 돼요! 틀리면 다시 쉽게 설명해 줄게!
+          </div>
+          <textarea id="ex-in-9" class="explain-input" rows="3" placeholder="예: 선대칭은 접으면 겹치고 점대칭은 180도 돌리면 겹쳐요. 평행사변형은 접으면 엇갈리고 180도 돌리면 겹쳐요."></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" onclick="checkExplain(9)">🔍 내 설명 확인하기!</button>
+            <button class="btn" style="flex:0 0 92px;" onclick="clearExplain(9)">지우기</button>
+          </div>
+          <div id="ex-fb-9" style="margin-top:10px;"></div>
+        </div>
+        <div class="quiz-section-title">✏️ 원리를 이해했으면 가볍게 3문제로 확인해 봐요!</div>
         <div id="q-9"></div>
       </div>
 
-      <!-- 10단원 (5-2 4단원) -->
+      <!-- ==================== 10단원 (5-2 4단원) ==================== -->
       <div id="u-10" class="u-panel hidden">
         <div class="card">
           <span class="std-tag">5-2 · [6수01-13] 소수의 곱셈</span>
-          <h2>🔬 100칸 모눈종이 소수점 점프!</h2>
-          <div class="row" style="font-size:13px; font-weight:800;">
+          <h2>🔬 곱했는데 왜 원래 수보다 작아질까?</h2>
+
+          <div class="why-box">
+            <span class="step-pill pill-why">💡 Step 1 · 왜 그럴까? (진짜 원리)</span><br/>
+            소수는 사실 <b>분모가 10, 100인 분수</b>예요! 그래서 `0.4 × 0.3`은 `4/10 × 3/10 = 12/100 = 0.12`가 돼요. 100칸 모눈종이 중 12칸이죠!<br/>
+            그리고 어떤 수에 <b>1을 곱하면 그대로</b>, <b>1보다 작은 수(예: `0.5` = 절반)를 곱하면 일부만 가져가는 뜻</b>이라 원래 수보다 <b>작아지는 게 당연</b>해요!
+          </div>
+
+          <div class="rule-box">
+            <span class="step-pill pill-rule">📖 Step 2 · 소수점 점프 약속</span><br/>
+            • <b>① 자연수처럼 곱한 뒤</b>, 두 수의 소수점 아래 자릿수 합만큼 <b>왼쪽으로 점프!</b><br/>
+            • <b>② 소수 맨 끝자리 `0`은 생략!</b> (`1.25 × 0.4 = 0.500 → 0.5`)<br/>
+            • <b>③ 크기 감각</b>: `× 1보다 큰 수` → 커짐 / `× 1보다 작은 수` → 작아짐!
+          </div>
+
+          <span class="step-pill pill-lab">🧪 Step 3 · 100칸 모눈종이로 소수 곱셈 눈으로 보기</span>
+          <div class="row" style="font-size:13px; font-weight:800; margin-top:4px;">
             <div>가로: <span id="u10-av" style="color:var(--acc);">0.4</span><input id="u10-a" type="range" min="1" max="9" value="4" /></div>
             <div>세로: <span id="u10-bv" style="color:#16a34a;">0.3</span><input id="u10-b" type="range" min="1" max="9" value="3" /></div>
           </div>
           <div style="text-align:center; margin:4px 0;">
-            <svg id="u10-svg" width="160" height="160" viewBox="0 0 100 100" style="border:1.5px solid #94a3b8; border-radius:6px;"></svg>
+            <svg id="u10-svg" width="154" height="154" viewBox="0 0 100 100" style="border:1.5px solid #94a3b8; border-radius:6px;"></svg>
           </div>
           <div id="u10-out" class="box"></div>
         </div>
+        
+        <div class="card concept-check-card" id="cc-10">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="step-pill pill-talk">✍️ Step 4 · 내 말로 설명 써 보기 (제일 중요!)</span>
+            <span id="cc-badge-10" style="font-size:12px; font-weight:900; color:#64748b;">도전 전</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; line-height:1.5; margin-bottom:6px;">
+            Q. 1.6 × 0.5 = 0.8처럼 소수를 곱했는데 왜 원래 수보다 작아질까?
+          </div>
+          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">
+            💡 핸드폰 키보드의 <b>🎤 마이크 버튼</b>으로 말해서 써도 돼요! 틀리면 다시 쉽게 설명해 줄게!
+          </div>
+          <textarea id="ex-in-10" class="explain-input" rows="3" placeholder="예: 1을 곱하면 그대로인데 0.5처럼 1보다 작은 수는 절반(일부)만 가져가는 뜻이라 원래 수보다 작아져요."></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" onclick="checkExplain(10)">🔍 내 설명 확인하기!</button>
+            <button class="btn" style="flex:0 0 92px;" onclick="clearExplain(10)">지우기</button>
+          </div>
+          <div id="ex-fb-10" style="margin-top:10px;"></div>
+        </div>
+        <div class="quiz-section-title">✏️ 원리를 이해했으면 가볍게 3문제로 확인해 봐요!</div>
         <div id="q-10"></div>
       </div>
 
-      <!-- 11단원 (5-2 5단원) -->
+      <!-- ==================== 11단원 (5-2 5단원) ==================== -->
       <div id="u-11" class="u-panel hidden">
         <div class="card">
           <span class="std-tag">5-2 · [6수03-03~04] 직육면체</span>
-          <h2>📦 택배 상자 겨냥도 ↔ 전개도 변신!</h2>
-          <div class="row" style="margin-bottom:8px;">
+          <h2>📦 상자를 해부하면 6·12·8의 원리가 보여요!</h2>
+
+          <div class="why-box">
+            <span class="step-pill pill-why">💡 Step 1 · 왜 그럴까? (진짜 원리)</span><br/>
+            택배 상자는 <b>위·아래, 앞·뒤, 왼·오른쪽 합동인 직사각형 3쌍 = 총 6면</b>으로 이루어져 있어요!<br/>
+            모서리는 <b>가로 4개, 세로 4개, 높이 4개</b>가 똑같이 있어서 총 <b>12개</b>! 그래서 모든 모서리 길이의 합이 저절로 <b>`(가로 + 세로 + 높이) × 4`</b>가 되고, 뾰족한 꼭짓점은 위 4개 + 아래 4개 = <b>8개</b>예요!
+          </div>
+
+          <div class="rule-box">
+            <span class="step-pill pill-rule">📖 Step 2 · 핵심 성질 정리</span><br/>
+            • <b>정육면체</b>: 6면이 모두 합동인 정사각형! (모서리 12개 길이가 모두 같음 → `한 모서리 × 12`)<br/>
+            • <b>한 면과 만나는 관계</b>: 마주 보며 절대 안 만나는 <b>평행한 면 1개</b> / 직각으로 만나는 <b>수직인 면 4개</b><br/>
+            • <b>겨냥도 약속</b>: 보이는 모서리는 <b>실선 9개</b>, 뒤에 가려진 모서리는 <b>점선 3개</b>!
+          </div>
+
+          <span class="step-pill pill-lab">🧪 Step 3 · 겨냥도 ↔ 전개도 변신 실험실</span>
+          <div class="row" style="margin:6px 0 8px;">
             <button class="btn btn-primary" onclick="u11Mode(false)">📦 겨냥도 (실선9·점선3)</button>
             <button class="btn" onclick="u11Mode(true)">✂️ 전개도 펼치기 (6면)</button>
           </div>
           <div style="text-align:center; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:6px;">
-            <svg id="u11-svg" viewBox="0 0 240 120" style="width:100%; max-width:260px; height:120px;"></svg>
+            <svg id="u11-svg" viewBox="0 0 240 116" style="width:100%; max-width:260px; height:116px;"></svg>
           </div>
           <div id="u11-out" class="box" style="margin-top:8px;"></div>
         </div>
+        
+        <div class="card concept-check-card" id="cc-11">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="step-pill pill-talk">✍️ Step 4 · 내 말로 설명 써 보기 (제일 중요!)</span>
+            <span id="cc-badge-11" style="font-size:12px; font-weight:900; color:#64748b;">도전 전</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; line-height:1.5; margin-bottom:6px;">
+            Q. 직육면체의 모든 모서리 길이 합이 왜 (가로 + 세로 + 높이) × 4일까?
+          </div>
+          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">
+            💡 핸드폰 키보드의 <b>🎤 마이크 버튼</b>으로 말해서 써도 돼요! 틀리면 다시 쉽게 설명해 줄게!
+          </div>
+          <textarea id="ex-in-11" class="explain-input" rows="3" placeholder="예: 직육면체에는 가로, 세로, 높이 모서리가 각각 4개씩(총 12개) 있기 때문이에요."></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" onclick="checkExplain(11)">🔍 내 설명 확인하기!</button>
+            <button class="btn" style="flex:0 0 92px;" onclick="clearExplain(11)">지우기</button>
+          </div>
+          <div id="ex-fb-11" style="margin-top:10px;"></div>
+        </div>
+        <div class="quiz-section-title">✏️ 원리를 이해했으면 가볍게 3문제로 확인해 봐요!</div>
         <div id="q-11"></div>
       </div>
 
-      <!-- 12단원 (5-2 6단원) -->
+      <!-- ==================== 12단원 (5-2 6단원) ==================== -->
       <div id="u-12" class="u-panel hidden">
         <div class="card">
           <span class="std-tag">5-2 · [6수04-01, 04~06] 평균과 가능성</span>
-          <h2>🎲 평균 평평하게 고르기 & 회전판 실험!</h2>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <b style="font-size:13.5px;">① 4일 풀이 수 [6, 10, 8, 12]</b>
+          <h2>🎲 평균은 ‘공평하게 나누기’, 가능성은 ‘일어날 정도’!</h2>
+
+          <div class="why-box">
+            <span class="step-pill pill-why">💡 Step 1 · 왜 그럴까? (진짜 원리)</span><br/>
+            • <b>평균</b>은 들쭉날쭉한 블록들을 <b>모두 똑같은 높이로 평평하게 골랐을 때 한 칸의 높이</b>예요! 그래서 전부 합쳐서 개수로 나누면 공평한 대표 값이 나오고, 반대로 <b>`평균 × 개수 = 전체 합`</b>이 돼요!<br/>
+            • <b>가능성</b>은 어떤 일이 일어날 정도를 숫자로 나타낸 거예요: 절대 안 일어나면 <b>0</b>, 반반이면 <b>1/2</b>, 무조건 일어나면 <b>1</b>! 실험 자료를 근거로 어느 선택이 유리한지 판단하는 힘이 중요해요!
+          </div>
+
+          <div class="rule-box">
+            <span class="step-pill pill-rule">📖 Step 2 · 핵심 개념 정리</span><br/>
+            • <b>평균</b> = `자료의 총합 ÷ 자료의 수` &nbsp;|&nbsp; <b>거꾸로 전체 합</b> = `평균 × 자료의 수`<br/>
+            • <b>가능성 눈금</b>: 불가능하다(<b>0</b>) — 아닐 것 같다 — 반반이다(<b>1/2</b>) — 일 것 같다 — 확실하다(<b>1</b>)
+          </div>
+
+          <span class="step-pill pill-lab">🧪 Step 3 · 평평하게 고르기 & 회전판 10번 실험!</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+            <b style="font-size:13px;">① 4일 풀이 수 [6, 10, 8, 12]</b>
             <button id="u12-ab" class="hint-btn" onclick="u12Avg()">✨ 평평하게 고르기!</button>
           </div>
           <div id="u12-bars" class="avg-bars"></div>
           <div id="u12-aout" class="box" style="margin-bottom:10px;"></div>
 
-          <b style="font-size:13.5px;">② 2022 개정 가능성 실험 (10번 돌리기!)</b>
-          <div class="row" style="margin:8px 0;">
+          <b style="font-size:13px;">② 어느 회전판이 유리할까? (직접 10번 실험!)</b>
+          <div class="row" style="margin:6px 0 8px;">
             <button class="btn" onclick="u12Spin('A')">🎡 A판 (당첨 1/4)</button>
             <button class="btn btn-primary" onclick="u12Spin('B')">🎡 B판 (당첨 1/2)</button>
           </div>
-          <div id="u12-sout" class="box">어느 회전판이 더 잘 당첨될까? 직접 10번 돌려 확인해 봐요!</div>
+          <div id="u12-sout" class="box">직접 10번 돌려 자료를 모아 보고 어느 판이 더 유리한지 판단해 봐요!</div>
         </div>
+        
+        <div class="card concept-check-card" id="cc-12">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="step-pill pill-talk">✍️ Step 4 · 내 말로 설명 써 보기 (제일 중요!)</span>
+            <span id="cc-badge-12" style="font-size:12px; font-weight:900; color:#64748b;">도전 전</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; line-height:1.5; margin-bottom:6px;">
+            Q. ① 평균이란 무엇이고, ② 가능성 0 · 1/2 · 1은 각각 어떤 뜻일까?
+          </div>
+          <div style="font-size:11.5px; color:#475569; margin-bottom:8px;">
+            💡 핸드폰 키보드의 <b>🎤 마이크 버튼</b>으로 말해서 써도 돼요! 틀리면 다시 쉽게 설명해 줄게!
+          </div>
+          <textarea id="ex-in-12" class="explain-input" rows="3" placeholder="예: 평균은 모두 똑같이 공평하게 평평히 고른 값이고, 가능성 0은 불가능, 1/2은 반반, 1은 확실하다는 뜻이에요."></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" onclick="checkExplain(12)">🔍 내 설명 확인하기!</button>
+            <button class="btn" style="flex:0 0 92px;" onclick="clearExplain(12)">지우기</button>
+          </div>
+          <div id="ex-fb-12" style="margin-top:10px;"></div>
+        </div>
+        <div class="quiz-section-title">✏️ 원리를 이해했으면 가볍게 3문제로 확인해 봐요!</div>
         <div id="q-12"></div>
       </div>
     </div>
@@ -429,12 +915,14 @@
     <!-- ================= 2. 내 기록 & 도장판 화면 ================= -->
     <div id="view-review" class="hidden">
       <div class="card">
-        <h2>🚀 M의 초5 수학 기록표</h2>
+        <h2>🚀 M의 초5 수학 원리·기록표</h2>
         <input id="kid-name" class="name-input" value="M" placeholder="이름 입력" />
-        <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:800;">
-          <span>도전: <span id="rev-done">0</span>/36문제</span>
-          <span style="color:var(--acc);">정답: <span id="rev-ok">0</span>개 ⭐</span>
+        <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:800;">
+          <span>🧠 원리 이해(설명 가능): <span id="rev-concept" style="color:#15803d;">0</span>/12단원</span>
+          <span>⭐ 확인 퀴즈: <span id="rev-ok" style="color:var(--acc);">0</span>/36</span>
         </div>
+        <div class="progress-bar"><div id="rev-cbar" class="progress-fill" style="width:0%; background:#16a34a;"></div></div>
+        <div style="font-size:12px; color:#64748b; margin-bottom:4px;">확인 퀴즈 진행: <span id="rev-done">0</span>/36문제</div>
         <div class="progress-bar"><div id="rev-bar" class="progress-fill" style="width:0%"></div></div>
         <div id="stamp-grid" class="stamp-grid"></div>
         <div class="row" style="margin-top:12px;">
@@ -449,7 +937,7 @@
 
       <div class="row" style="margin-bottom:10px;">
         <button id="f-all" class="btn btn-primary" style="min-height:40px;" onclick="setFilter('all')">전체 기록</button>
-        <button id="f-wrong" class="btn" style="min-height:40px;" onclick="setFilter('wrong')">❌ 틀린 문제만</button>
+        <button id="f-wrong" class="btn" style="min-height:40px;" onclick="setFilter('wrong')">❌ 다시 볼 문제만</button>
       </div>
       <div id="review-list"></div>
     </div>
@@ -459,10 +947,10 @@
       <div class="card">
         <span class="std-tag">2026년 12월 팩트체크 완료</span>
         <h2>🌐 EBS · 전국 국공립 초5 무료 수학</h2>
-        <p class="sub">돈 안 내고 바로 공부할 수 있는 국가·시도교육청 공식 사이트만 엄선했어요!</p>
+        <p class="sub">돈 안 내고 바로 원리 영상·디지털 교구·학습지를 쓸 수 있는 공식 사이트만 엄선했어요!</p>
 
         <a class="link-card" href="https://www.ebsmath.co.kr" target="_blank" rel="noopener">
-          <div class="link-title"><span class="pill-mini">바로체험</span> EBSMath (초5 수학 개념 영상·웹툰·게임)</div>
+          <div class="link-title"><span class="pill-mini">원리영상</span> EBSMath (초5 수학 개념 영상·웹툰·게임)</div>
           <div class="link-desc">초5 1·2학기 전 단원 원리를 애니메이션·게임으로 쉽고 재밌게!</div>
         </a>
         <a class="link-card" href="https://primary.ebs.co.kr" target="_blank" rel="noopener">
@@ -507,8 +995,8 @@
 
   <div class="bottom-nav">
     <div class="bottom-inner">
-      <button id="nav-play" class="nav-btn active" onclick="switchView('play')">🎮 놀이터</button>
-      <button id="nav-review" class="nav-btn" onclick="switchView('review')">📊 기록·도장</button>
+      <button id="nav-play" class="nav-btn active" onclick="switchView('play')">💡 원리·탐험</button>
+      <button id="nav-review" class="nav-btn" onclick="switchView('review')">🧠 이해·기록</button>
       <button id="nav-links" class="nav-btn" onclick="switchView('links')">🌐 무료자료</button>
     </div>
   </div>
@@ -516,9 +1004,12 @@
   <script>
     const KID_ID = "M";
     const STORE_KEY = "g5_math_2026_M";
-    const QUIZZES = [{"id": "1-1", "sem": 1, "u": 1, "uName": "1. 혼합계산", "lvl": "기본", "q": "32 - 14 + 7 = ?", "opts": ["11", "25", "21"], "ans": 1, "hint": "덧셈과 뺄셈은 힘이 같아요! 무조건 앞에서부터 차례대로!", "exp": "32 - 14 = 18 → 18 + 7 = 25"}, {"id": "1-2", "sem": 1, "u": 1, "uName": "1. 혼합계산", "lvl": "기본", "q": "36 ÷ 9 × 3 = ?", "opts": ["4", "12", "9"], "ans": 1, "hint": "×와 ÷는 힘이 똑같아요! 곱셈 먼저 ❌, 무조건 앞에서부터!", "exp": "×와 ÷는 동급이라 앞에서부터! 36 ÷ 9 = 4 → 4 × 3 = 12 (곱셈 먼저 하면 4로 오답!)"}, {"id": "1-3", "sem": 1, "u": 1, "uName": "1. 혼합계산", "lvl": "응용", "q": "50 - (4 + 5) × 4 + 12 ÷ 3 = ?", "opts": ["18", "26", "10"], "ans": 0, "hint": "👑 1등 ( ) 소괄호 → ⚔️ 2등 ×·÷(앞에서부터) → 🚶 3등 +·-(앞에서부터)!", "exp": "① 1등 괄호 4+5=9 ② 2등 ×·÷ 앞부터 9×4=36, 12÷3=4 ③ 3등 +·- 앞부터 50-36+4 = 18"}, {"id": "2-1", "sem": 1, "u": 2, "uName": "2. 약수·배수", "lvl": "기본", "q": "16의 약수는 모두 몇 개일까요?", "opts": ["5개", "4개", "6개"], "ans": 0, "hint": "16을 나누어떨어지게 하는 수를 짝지어 찾아봐요! (1×16, 2×8, 4×4)", "exp": "16의 약수는 1, 2, 4, 8, 16으로 모두 5개!"}, {"id": "2-2", "sem": 1, "u": 2, "uName": "2. 약수·배수", "lvl": "핵심", "q": "24와 36의 최대공약수는?", "opts": ["12", "18", "6"], "ans": 0, "hint": "24와 36을 둘 다 나누어떨어지게 하는 가장 큰 수를 찾아요!", "exp": "공약수는 1, 2, 3, 4, 6, 12 → 최대공약수는 12!"}, {"id": "2-3", "sem": 1, "u": 2, "uName": "2. 약수·배수", "lvl": "실생활", "q": "8분마다 A버스, 12분마다 B버스! 동시 출발 후 첫 재만남은?", "opts": ["24분 뒤", "16분 뒤", "36분 뒤"], "ans": 0, "hint": "8의 배수(8, 16, 24...)와 12의 배수(12, 24...) 중 처음 겹치는 수!", "exp": "8과 12의 최소공배수 = 24분 뒤!"}, {"id": "3-1", "sem": 1, "u": 3, "uName": "3. 규칙·대응", "lvl": "기본", "q": "문어 1마리 다리 8개! 문어 7마리의 다리는 모두 몇 개?", "opts": ["64개", "48개", "56개"], "ans": 2, "hint": "대응식: △(다리 수) = □(문어 수) × 8", "exp": "7 × 8 = 56개!"}, {"id": "3-2", "sem": 1, "u": 3, "uName": "3. 규칙·대응", "lvl": "실생활", "q": "100쪽 책에서 37쪽 읽으면 남은 쪽수는? (△ = 100 - □)", "opts": ["63쪽", "73쪽", "53쪽"], "ans": 0, "hint": "읽은 쪽수 + 남은 쪽수 = 100쪽이에요!", "exp": "100 - 37 = 63쪽!"}, {"id": "3-3", "sem": 1, "u": 3, "uName": "3. 규칙·대응", "lvl": "사고력", "q": "사각형 1개(성냥 4개), 2개(7개), 3개(10개)... 6개면 성냥은?", "opts": ["24개", "18개", "19개"], "ans": 2, "hint": "사각형이 1개 늘 때마다 3개씩 늘어나요! △ = □ × 3 + 1", "exp": "6 × 3 + 1 = 19개!"}, {"id": "4-1", "sem": 1, "u": 4, "uName": "4. 약분·통분", "lvl": "기본", "q": "18/24을 기약분수로 약분하면?", "opts": ["4/5", "2/3", "3/4"], "ans": 2, "hint": "분자 18과 분모 24의 최대공약수 6으로 나눠 보세요!", "exp": "18÷6 = 3, 24÷6 = 4 → 기약분수는 3/4!"}, {"id": "4-2", "sem": 1, "u": 4, "uName": "4. 약분·통분", "lvl": "핵심", "q": "3/5와 크기가 같고 분모가 20인 분수는?", "opts": ["15/20", "9/20", "12/20"], "ans": 2, "hint": "분모 5가 20이 되려면 ×4! 분자 3에도 똑같이 ×4!", "exp": "(3×4)/(5×4) = 12/20!"}, {"id": "4-3", "sem": 1, "u": 4, "uName": "4. 약분·통분", "lvl": "실생활", "q": "민수는 피자 5/8, 지수는 7/12을 먹었어요. 더 많이 먹은 사람은?", "opts": ["지수 (7/12)", "똑같다", "민수 (5/8)"], "ans": 2, "hint": "분모 8과 12의 최소공배수 24로 통분해서 비교해요!", "exp": "5/8 = 15/24, 7/12 = 14/24 → 15/24가 크므로 민수!"}, {"id": "5-1", "sem": 1, "u": 5, "uName": "5. 분수 덧·뺄", "lvl": "기본", "q": "1/4 + 2/5 = ?", "opts": ["13/20", "11/20", "3/9"], "ans": 0, "hint": "분모끼리 더하면 안 돼요! 먼저 20으로 통분!", "exp": "5/20 + 8/20 = 13/20!"}, {"id": "5-2", "sem": 1, "u": 5, "uName": "5. 분수 덧·뺄", "lvl": "기본", "q": "5/6 - 1/4 = ?", "opts": ["4/2", "7/12", "5/12"], "ans": 1, "hint": "6과 4의 최소공배수 12로 통분해 보세요!", "exp": "10/12 - 3/12 = 7/12!"}, {"id": "5-3", "sem": 1, "u": 5, "uName": "5. 분수 덧·뺄", "lvl": "실생활", "q": "우유 1과 1/2 L 중 아침에 2/3 L를 마셨어요. 남은 우유는?", "opts": ["5/6 L", "2/3 L", "1과 1/6 L"], "ans": 0, "hint": "1과 1/2 = 3/2 = 9/6, 2/3 = 4/6로 통분해 빼 보세요!", "exp": "9/6 - 4/6 = 5/6 L!"}, {"id": "6-1", "sem": 1, "u": 6, "uName": "6. 다각형 넓이", "lvl": "기본", "q": "밑변 10 cm, 높이 7 cm인 삼각형의 넓이는?", "opts": ["17 cm²", "70 cm²", "35 cm²"], "ans": 2, "hint": "삼각형은 평행사변형의 딱 절반! (밑변 × 높이 ÷ 2)", "exp": "10 × 7 ÷ 2 = 35 cm²!"}, {"id": "6-2", "sem": 1, "u": 6, "uName": "6. 다각형 넓이", "lvl": "핵심", "q": "윗변 5 cm, 아랫변 9 cm, 높이 6 cm 사다리꼴 넓이는?", "opts": ["42 cm²", "28 cm²", "84 cm²"], "ans": 0, "hint": "사다리꼴 넓이 = (윗변 + 아랫변) × 높이 ÷ 2", "exp": "(5 + 9) × 6 ÷ 2 = 14 × 6 ÷ 2 = 42 cm²!"}, {"id": "6-3", "sem": 1, "u": 6, "uName": "6. 다각형 넓이", "lvl": "단위", "q": "3 m²는 몇 cm²일까요?", "opts": ["300 cm²", "3,000 cm²", "30,000 cm²"], "ans": 2, "hint": "1 m = 100 cm이므로 1 m² = 100 × 100 = 10,000 cm²!", "exp": "3 × 10,000 = 30,000 cm²!"}, {"id": "7-1", "sem": 2, "u": 7, "uName": "7. 수의 범위·어림", "lvl": "기본", "q": "25 이상 30 미만인 자연수는 모두 몇 개일까요?", "opts": ["5개", "6개", "4개"], "ans": 0, "hint": "이상은 포함(●), 미만은 제외(○)예요! 25부터 세어 봐요.", "exp": "25, 26, 27, 28, 29로 모두 5개!"}, {"id": "7-2", "sem": 2, "u": 7, "uName": "7. 수의 범위·어림", "lvl": "핵심", "q": "1,654를 반올림하여 백의 자리까지 나타내면?", "opts": ["1,650", "1,600", "1,700"], "ans": 2, "hint": "백의 자리 바로 아래(십의 자리) 숫자가 5이면 올릴까, 버릴까?", "exp": "십의 자리가 5(5 이상)이므로 올려서 1,700!"}, {"id": "7-3", "sem": 2, "u": 7, "uName": "7. 수의 범위·어림", "lvl": "실생활", "q": "사탕 1봉지에 10개! 친구 34명에게 1개씩 주려면 최소 몇 봉지?", "opts": ["5봉지 (50개)", "3봉지 (30개)", "4봉지 (40개)"], "ans": 2, "hint": "3봉지만 사면 4명이 못 먹어요! 올림을 써야 해요!", "exp": "34를 십의 자리까지 올림하면 40개 → 최소 4봉지!"}, {"id": "8-1", "sem": 2, "u": 8, "uName": "8. 분수의 곱셈", "lvl": "기본", "q": "2/3 × 3/5 = ?", "opts": ["2/5", "1/3", "5/8"], "ans": 0, "hint": "곱하기 전에 분자의 3과 분모의 3을 대각선 약분 쓱싹!", "exp": "3끼리 약분하면 바로 2/5!"}, {"id": "8-2", "sem": 2, "u": 8, "uName": "8. 분수의 곱셈", "lvl": "핵심", "q": "1과 1/2 × 2와 2/3 = ?", "opts": ["4", "3", "2와 1/3"], "ans": 0, "hint": "대분수는 먼저 가분수로 변신! (3/2 × 8/3)", "exp": "3/2 × 8/3 → 3끼리 약분, 8÷2 = 4!"}, {"id": "8-3", "sem": 2, "u": 8, "uName": "8. 분수의 곱셈", "lvl": "실생활", "q": "주스 2와 1/4 L 중 2/3를 마셨어요. 마신 주스는 몇 L?", "opts": ["1과 1/2 L", "3/4 L", "1과 1/4 L"], "ans": 0, "hint": "2와 1/4 = 9/4로 고치고 2/3를 곱해 보세요!", "exp": "9/4 × 2/3 = 3/2 = 1과 1/2 L!"}, {"id": "9-1", "sem": 2, "u": 9, "uName": "9. 합동과 대칭", "lvl": "기본", "q": "정사각형의 대칭축은 모두 몇 개일까요?", "opts": ["2개", "8개", "4개"], "ans": 2, "hint": "가로, 세로, 그리고 대각선 두 줄까지 접어 보세요!", "exp": "가로 1 + 세로 1 + 대각선 2 = 총 4개!"}, {"id": "9-2", "sem": 2, "u": 9, "uName": "9. 합동과 대칭", "lvl": "핵심", "q": "선대칭도형에서 한 대응점~대칭축이 6 cm이면 두 대응점 사이는?", "opts": ["18 cm", "12 cm", "6 cm"], "ans": 1, "hint": "대칭축을 중심으로 양쪽 거리가 똑같아요!", "exp": "6 cm + 6 cm = 12 cm!"}, {"id": "9-3", "sem": 2, "u": 9, "uName": "9. 합동과 대칭", "lvl": "함정", "q": "점대칭도형이지만 선대칭도형은 아닌 도형은?", "opts": ["정사각형", "평행사변형", "정삼각형"], "ans": 1, "hint": "접으면 엇갈리지만, 180° 빙글 돌리면 딱 겹치는 도형!", "exp": "평행사변형은 점대칭 O, 선대칭 X! (정삼각형은 반대!)"}, {"id": "10-1", "sem": 2, "u": 10, "uName": "10. 소수의 곱셈", "lvl": "기본", "q": "0.4 × 0.8 = ?", "opts": ["0.032", "3.2", "0.32"], "ans": 2, "hint": "4×8=32에서 소수점 아래 자릿수(1+1=2칸) 왼쪽 점프!", "exp": "32에서 왼쪽 2칸 → 0.32!"}, {"id": "10-2", "sem": 2, "u": 10, "uName": "10. 소수의 곱셈", "lvl": "핵심", "q": "1.25 × 0.4 = ?", "opts": ["0.5", "0.05", "5"], "ans": 0, "hint": "125×4=500, 소수점 3칸 점프 후 끝의 0은 생략!", "exp": "0.500에서 끝 0을 지우면 0.5!"}, {"id": "10-3", "sem": 2, "u": 10, "uName": "10. 소수의 곱셈", "lvl": "실생활", "q": "1 m 무게가 1.6 kg인 쇠막대 0.5 m의 무게는?", "opts": ["3.2 kg", "0.8 kg", "0.08 kg"], "ans": 1, "hint": "0.5는 딱 절반이에요! 1.6 × 0.5 = ?", "exp": "1.6 × 0.5 = 0.80 → 0.8 kg!"}, {"id": "11-1", "sem": 2, "u": 11, "uName": "11. 직육면체", "lvl": "기본", "q": "직육면체의 면 + 모서리 + 꼭짓점 개수의 합은?", "opts": ["28", "24", "26"], "ans": 2, "hint": "면 6개, 모서리 12개, 꼭짓점 8개를 모두 더해 봐요!", "exp": "6 + 12 + 8 = 26!"}, {"id": "11-2", "sem": 2, "u": 11, "uName": "11. 직육면체", "lvl": "핵심", "q": "정육면체 모든 모서리 길이 합이 72 cm! 한 모서리는?", "opts": ["8 cm", "6 cm", "12 cm"], "ans": 1, "hint": "정육면체는 길이가 같은 모서리가 12개 있어요!", "exp": "72 ÷ 12 = 6 cm!"}, {"id": "11-3", "sem": 2, "u": 11, "uName": "11. 직육면체", "lvl": "응용", "q": "가로 8 cm, 세로 5 cm, 높이 4 cm 직육면체의 모든 모서리 합은?", "opts": ["160 cm", "34 cm", "68 cm"], "ans": 2, "hint": "가로·세로·높이가 각각 4개씩! (8 + 5 + 4) × 4", "exp": "17 × 4 = 68 cm!"}, {"id": "12-1", "sem": 2, "u": 12, "uName": "12. 평균·가능성", "lvl": "기본", "q": "국어 85, 수학 95, 과학 90, 사회 90점의 평균은?", "opts": ["92점", "90점", "88점"], "ans": 1, "hint": "4과목 점수를 모두 더해서 4로 나누어 보세요!", "exp": "(85+95+90+90) ÷ 4 = 360 ÷ 4 = 90점!"}, {"id": "12-2", "sem": 2, "u": 12, "uName": "12. 평균·가능성", "lvl": "핵심", "q": "4명 평균 키 145 cm! 3명이 142, 148, 144 cm면 나머지 1명은?", "opts": ["144 cm", "146 cm", "145 cm"], "ans": 1, "hint": "4명 키의 총합 = 145 × 4 = 580 cm에서 3명 합을 빼요!", "exp": "580 - (142+148+144) = 580 - 434 = 146 cm!"}, {"id": "12-3", "sem": 2, "u": 12, "uName": "12. 평균·가능성", "lvl": "판단", "q": "빨간 공 3개, 파란 공 3개 주머니에서 빨간 공이 나올 가능성은?", "opts": ["0", "1", "1/2"], "ans": 2, "hint": "빨강과 파랑 개수가 똑같으면 '반반이다' → 수로 얼마?", "exp": "반반이므로 수로 1/2!"}];
+    const CONCEPT_KEY = "g5_concept_2026_M";
+    const EXPLAIN_TEXT_KEY = "g5_concept_2026_M_text";
+    const QUIZZES = [{"id": "1-1", "sem": 1, "u": 1, "uName": "1. 혼합계산", "lvl": "기본", "q": "32 - 14 + 7 = ?", "opts": ["11", "25", "21"], "ans": 1, "hint": "+와 -는 힘이 똑같은 3등! 무조건 앞에서부터 차례대로!", "exp": "+와 -는 동급이라 앞에서부터! 32 - 14 = 18 → 18 + 7 = 25"}, {"id": "1-2", "sem": 1, "u": 1, "uName": "1. 혼합계산", "lvl": "기본", "q": "36 ÷ 9 × 3 = ?", "opts": ["4", "12", "9"], "ans": 1, "hint": "×와 ÷는 힘이 똑같은 2등! 곱셈 먼저 ❌, 앞에서부터 차례대로!", "exp": "×와 ÷는 동급이라 앞에서부터! 36 ÷ 9 = 4 → 4 × 3 = 12 (곱셈 먼저 하면 4로 오답!)"}, {"id": "1-3", "sem": 1, "u": 1, "uName": "1. 혼합계산", "lvl": "응용", "q": "50 - (4 + 5) × 4 + 12 ÷ 3 = ?", "opts": ["18", "26", "10"], "ans": 0, "hint": "👑 1등 ( ) 소괄호 → ⚔️ 2등 ×·÷(앞에서부터) → 🚶 3등 +·-(앞에서부터)!", "exp": "① 1등 괄호 4+5=9 ② 2등 ×·÷ 앞부터 9×4=36, 12÷3=4 ③ 3등 +·- 앞부터 50-36+4 = 18"}, {"id": "2-1", "sem": 1, "u": 2, "uName": "2. 약수·배수", "lvl": "기본", "q": "16의 약수는 모두 몇 개일까요?", "opts": ["5개", "4개", "6개"], "ans": 0, "hint": "16을 나누어떨어지게 하는 수를 곱셈 짝꿍으로 찾아요! (1×16, 2×8, 4×4)", "exp": "16의 약수는 1, 2, 4, 8, 16으로 모두 5개!"}, {"id": "2-2", "sem": 1, "u": 2, "uName": "2. 약수·배수", "lvl": "핵심", "q": "24와 36의 최대공약수는?", "opts": ["12", "18", "6"], "ans": 0, "hint": "24와 36을 둘 다 남김없이 나누어떨어지게 하는 가장 큰 수!", "exp": "공약수는 1, 2, 3, 4, 6, 12 → 가장 큰 최대공약수는 12!"}, {"id": "2-3", "sem": 1, "u": 2, "uName": "2. 약수·배수", "lvl": "실생활", "q": "8분마다 A버스, 12분마다 B버스! 동시 출발 후 첫 재만남은?", "opts": ["24분 뒤", "16분 뒤", "36분 뒤"], "ans": 0, "hint": "8의 배수(8, 16, 24...)와 12의 배수(12, 24...)가 처음 만나는 시간!", "exp": "8과 12의 최소공배수 = 24분 뒤!"}, {"id": "3-1", "sem": 1, "u": 3, "uName": "3. 규칙·대응", "lvl": "기본", "q": "문어 1마리 다리 8개! 문어 7마리의 다리는 모두 몇 개?", "opts": ["64개", "48개", "56개"], "ans": 2, "hint": "대응식: △(다리 수) = □(문어 수) × 8", "exp": "7 × 8 = 56개!"}, {"id": "3-2", "sem": 1, "u": 3, "uName": "3. 규칙·대응", "lvl": "실생활", "q": "100쪽 책에서 37쪽 읽으면 남은 쪽수는? (△ = 100 - □)", "opts": ["63쪽", "73쪽", "53쪽"], "ans": 0, "hint": "읽은 쪽수 + 남은 쪽수 = 항상 100쪽!", "exp": "100 - 37 = 63쪽!"}, {"id": "3-3", "sem": 1, "u": 3, "uName": "3. 규칙·대응", "lvl": "사고력", "q": "사각형 1개(성냥 4개), 2개(7개), 3개(10개)... 6개면 성냥은?", "opts": ["24개", "18개", "19개"], "ans": 2, "hint": "사각형 1개 늘 때마다 벽 1개를 공유해서 3개씩 늘어나요! △ = □ × 3 + 1", "exp": "6 × 3 + 1 = 19개!"}, {"id": "4-1", "sem": 1, "u": 4, "uName": "4. 약분·통분", "lvl": "기본", "q": "18/24을 기약분수로 약분하면?", "opts": ["4/5", "2/3", "3/4"], "ans": 2, "hint": "분자 18과 분모 24를 최대공약수 6으로 똑같이 나누면 끝!", "exp": "18÷6 = 3, 24÷6 = 4 → 더 이상 나눌 수 없는 기약분수 3/4!"}, {"id": "4-2", "sem": 1, "u": 4, "uName": "4. 약분·통분", "lvl": "핵심", "q": "3/5와 크기가 같고 분모가 20인 분수는?", "opts": ["15/20", "9/20", "12/20"], "ans": 2, "hint": "분모 5가 20으로 4배 쪼개졌으니, 분자 3도 똑같이 4배!", "exp": "(3×4)/(5×4) = 12/20!"}, {"id": "4-3", "sem": 1, "u": 4, "uName": "4. 약분·통분", "lvl": "실생활", "q": "민수는 피자 5/8, 지수는 7/12을 먹었어요. 더 많이 먹은 사람은?", "opts": ["지수 (7/12)", "똑같다", "민수 (5/8)"], "ans": 2, "hint": "조각 크기가 다르니 분모 8과 12의 공배수 24로 통분해서 비교!", "exp": "5/8 = 15/24, 7/12 = 14/24 → 15/24가 크므로 민수!"}, {"id": "5-1", "sem": 1, "u": 5, "uName": "5. 분수 덧·뺄", "lvl": "기본", "q": "1/4 + 2/5 = ?", "opts": ["13/20", "11/20", "3/9"], "ans": 0, "hint": "분모끼리 더하면 ❌! 먼저 조각 크기를 20으로 통분!", "exp": "5/20 + 8/20 = 13/20!"}, {"id": "5-2", "sem": 1, "u": 5, "uName": "5. 분수 덧·뺄", "lvl": "기본", "q": "5/6 - 1/4 = ?", "opts": ["4/2", "7/12", "5/12"], "ans": 1, "hint": "6과 4의 최소공배수 12로 조각 크기를 맞춰 보세요!", "exp": "10/12 - 3/12 = 7/12!"}, {"id": "5-3", "sem": 1, "u": 5, "uName": "5. 분수 덧·뺄", "lvl": "실생활", "q": "우유 1과 1/2 L 중 아침에 2/3 L를 마셨어요. 남은 우유는?", "opts": ["5/6 L", "2/3 L", "1과 1/6 L"], "ans": 0, "hint": "1과 1/2 = 3/2 = 9/6, 2/3 = 4/6로 조각 크기를 같게 만든 뒤 빼요!", "exp": "9/6 - 4/6 = 5/6 L!"}, {"id": "6-1", "sem": 1, "u": 6, "uName": "6. 다각형 넓이", "lvl": "기본", "q": "밑변 10 cm, 높이 7 cm인 삼각형의 넓이는?", "opts": ["17 cm²", "70 cm²", "35 cm²"], "ans": 2, "hint": "똑같은 삼각형 2개를 붙이면 평행사변형! 그래서 절반(÷2)!", "exp": "10 × 7 ÷ 2 = 35 cm²!"}, {"id": "6-2", "sem": 1, "u": 6, "uName": "6. 다각형 넓이", "lvl": "핵심", "q": "윗변 5 cm, 아랫변 9 cm, 높이 6 cm 사다리꼴 넓이는?", "opts": ["42 cm²", "28 cm²", "84 cm²"], "ans": 0, "hint": "사다리꼴 2개를 뒤집어 붙이면 밑변이 (5+9)인 평행사변형! 그 절반!", "exp": "(5 + 9) × 6 ÷ 2 = 14 × 6 ÷ 2 = 42 cm²!"}, {"id": "6-3", "sem": 1, "u": 6, "uName": "6. 다각형 넓이", "lvl": "단위", "q": "3 m²는 몇 cm²일까요?", "opts": ["300 cm²", "3,000 cm²", "30,000 cm²"], "ans": 2, "hint": "가로 100 cm × 세로 100 cm = 1 m²는 10,000 cm²!", "exp": "3 × 10,000 = 30,000 cm²!"}, {"id": "7-1", "sem": 2, "u": 7, "uName": "7. 수의 범위·어림", "lvl": "기본", "q": "25 이상 30 미만인 자연수는 모두 몇 개일까요?", "opts": ["5개", "6개", "4개"], "ans": 0, "hint": "이상은 25 포함(●), 미만은 30 제외(○)! 직접 세어 봐요.", "exp": "25, 26, 27, 28, 29로 모두 5개!"}, {"id": "7-2", "sem": 2, "u": 7, "uName": "7. 수의 범위·어림", "lvl": "핵심", "q": "1,654를 반올림하여 백의 자리까지 나타내면?", "opts": ["1,650", "1,600", "1,700"], "ans": 2, "hint": "백의 자리 바로 아래(십의 자리)가 5! 5~9는 올림!", "exp": "십의 자리가 5(5 이상)이므로 올려서 1,700!"}, {"id": "7-3", "sem": 2, "u": 7, "uName": "7. 수의 범위·어림", "lvl": "실생활", "q": "사탕 1봉지에 10개! 친구 34명에게 1개씩 주려면 최소 몇 봉지?", "opts": ["5봉지 (50개)", "3봉지 (30개)", "4봉지 (40개)"], "ans": 2, "hint": "모자라면 친구가 못 먹어요! 이럴 때 쓰는 어림 방법이 올림!", "exp": "34를 십의 자리까지 올림하면 40개 → 최소 4봉지!"}, {"id": "8-1", "sem": 2, "u": 8, "uName": "8. 분수의 곱셈", "lvl": "기본", "q": "2/3 × 3/5 = ?", "opts": ["2/5", "1/3", "5/8"], "ans": 0, "hint": "가로 3칸·세로 5칸 중 2×3칸! 곱하기 전 3끼리 약분하면 1초!", "exp": "3끼리 약분하면 바로 2/5!"}, {"id": "8-2", "sem": 2, "u": 8, "uName": "8. 분수의 곱셈", "lvl": "핵심", "q": "1과 1/2 × 2와 2/3 = ?", "opts": ["4", "3", "2와 1/3"], "ans": 0, "hint": "대분수는 자연수와 분수를 통째로 묶어 가분수(3/2 × 8/3)로 변신!", "exp": "3/2 × 8/3 → 3끼리 약분, 8÷2 = 4!"}, {"id": "8-3", "sem": 2, "u": 8, "uName": "8. 분수의 곱셈", "lvl": "실생활", "q": "주스 2와 1/4 L 중 2/3를 마셨어요. 마신 주스는 몇 L?", "opts": ["1과 1/2 L", "3/4 L", "1과 1/4 L"], "ans": 0, "hint": "'~의 2/3'는 곱셈! 2와 1/4 = 9/4에 2/3를 곱해요!", "exp": "9/4 × 2/3 = 3/2 = 1과 1/2 L!"}, {"id": "9-1", "sem": 2, "u": 9, "uName": "9. 합동과 대칭", "lvl": "기본", "q": "정사각형의 대칭축은 모두 몇 개일까요?", "opts": ["2개", "8개", "4개"], "ans": 2, "hint": "반으로 접었을 때 완전히 겹치는 선: 가로, 세로, 대각선 2개!", "exp": "가로 1 + 세로 1 + 대각선 2 = 총 4개!"}, {"id": "9-2", "sem": 2, "u": 9, "uName": "9. 합동과 대칭", "lvl": "핵심", "q": "선대칭도형에서 한 대응점~대칭축이 6 cm이면 두 대응점 사이는?", "opts": ["18 cm", "12 cm", "6 cm"], "ans": 1, "hint": "거울(대칭축)을 사이에 두고 양쪽 거리가 6 cm씩 똑같아요!", "exp": "6 cm + 6 cm = 12 cm!"}, {"id": "9-3", "sem": 2, "u": 9, "uName": "9. 합동과 대칭", "lvl": "함정", "q": "점대칭도형이지만 선대칭도형은 아닌 도형은?", "opts": ["정사각형", "평행사변형", "정삼각형"], "ans": 1, "hint": "비스듬한 꼭짓점 때문에 접으면 엇갈리지만, 180° 돌리면 딱 겹쳐요!", "exp": "평행사변형은 점대칭 O, 선대칭 X! (정삼각형은 반대!)"}, {"id": "10-1", "sem": 2, "u": 10, "uName": "10. 소수의 곱셈", "lvl": "기본", "q": "0.4 × 0.8 = ?", "opts": ["0.032", "3.2", "0.32"], "ans": 2, "hint": "4/10 × 8/10 = 32/100! 100칸 중 32칸 = 소수 2자리!", "exp": "4×8=32에서 왼쪽 2칸 점프 → 0.32!"}, {"id": "10-2", "sem": 2, "u": 10, "uName": "10. 소수의 곱셈", "lvl": "핵심", "q": "1.25 × 0.4 = ?", "opts": ["0.5", "0.05", "5"], "ans": 0, "hint": "125×4=500, 소수점 3칸 점프하면 0.500! 끝자리 0은 생략!", "exp": "0.500에서 끝 0을 지우면 0.5!"}, {"id": "10-3", "sem": 2, "u": 10, "uName": "10. 소수의 곱셈", "lvl": "실생활", "q": "1 m 무게가 1.6 kg인 쇠막대 0.5 m의 무게는?", "opts": ["3.2 kg", "0.8 kg", "0.08 kg"], "ans": 1, "hint": "0.5 m는 1 m의 딱 절반! 1보다 작은 수를 곱하면 작아져요!", "exp": "1.6 × 0.5 = 0.80 → 0.8 kg!"}, {"id": "11-1", "sem": 2, "u": 11, "uName": "11. 직육면체", "lvl": "기본", "q": "직육면체의 면 + 모서리 + 꼭짓점 개수의 합은?", "opts": ["28", "24", "26"], "ans": 2, "hint": "상자를 떠올려 봐요! 면 6개, 모서리 12개, 꼭짓점 8개!", "exp": "6 + 12 + 8 = 26!"}, {"id": "11-2", "sem": 2, "u": 11, "uName": "11. 직육면체", "lvl": "핵심", "q": "정육면체 모든 모서리 길이 합이 72 cm! 한 모서리는?", "opts": ["8 cm", "6 cm", "12 cm"], "ans": 1, "hint": "정육면체는 길이가 모두 같은 모서리가 12개 있어요!", "exp": "72 ÷ 12 = 6 cm!"}, {"id": "11-3", "sem": 2, "u": 11, "uName": "11. 직육면체", "lvl": "응용", "q": "가로 8 cm, 세로 5 cm, 높이 4 cm 직육면체의 모든 모서리 합은?", "opts": ["160 cm", "34 cm", "68 cm"], "ans": 2, "hint": "가로 4개 + 세로 4개 + 높이 4개 = (8 + 5 + 4) × 4!", "exp": "17 × 4 = 68 cm!"}, {"id": "12-1", "sem": 2, "u": 12, "uName": "12. 평균·가능성", "lvl": "기본", "q": "국어 85, 수학 95, 과학 90, 사회 90점의 평균은?", "opts": ["92점", "90점", "88점"], "ans": 1, "hint": "4과목 점수를 평평하게 똑같이 나누면 몇 점씩일까?", "exp": "(85+95+90+90) ÷ 4 = 360 ÷ 4 = 90점!"}, {"id": "12-2", "sem": 2, "u": 12, "uName": "12. 평균·가능성", "lvl": "핵심", "q": "4명 평균 키 145 cm! 3명이 142, 148, 144 cm면 나머지 1명은?", "opts": ["144 cm", "146 cm", "145 cm"], "ans": 1, "hint": "4명이 공평하게 145 cm씩이라면 4명 키 총합은 145 × 4 = 580 cm!", "exp": "580 - (142+148+144) = 580 - 434 = 146 cm!"}, {"id": "12-3", "sem": 2, "u": 12, "uName": "12. 평균·가능성", "lvl": "판단", "q": "빨간 공 3개, 파란 공 3개 주머니에서 빨간 공이 나올 가능성은?", "opts": ["0", "1", "1/2"], "ans": 2, "hint": "빨강과 파랑 개수가 똑같으면 '반반이다' → 수로 얼마?", "exp": "절반(반반)이므로 수로 1/2!"}];
+    const EXPLAIN_RULES = {"1": {"q": "① 제일 먼저 계산하는 1등은 누구이고, ② ×와 ÷가 같이 있으면 왜 앞에서부터 계산할까?", "placeholder": "예: 괄호가 무조건 1등이고, 곱하기와 나누기는 힘이 똑같아서 앞에서부터 계산해요.", "groups": [{"label": "1등: ( ) 소괄호", "kws": ["괄호", "()"]}, {"label": "2등: ×·÷는 힘이 같아서 앞에서부터", "kws": ["앞", "왼쪽", "차례", "같", "동급", "순서대로"]}], "traps": [{"must": ["곱", "먼저"], "unless": ["앞", "왼쪽", "차례", "같", "동급", "아니", "아님", "안", "x", "X", "❌"], "msg": "앗! ‘곱셈이 나눗셈보다 먼저’라고 헷갈릴 수 있어! ❌ ×와 ÷는 힘이 똑같아서 곱셈이 먼저가 아니라 무조건 앞에서부터야! 그리고 ( ) 괄호가 무조건 1등!"}], "reExplain": "👑 <b>1등은 무조건 ( ) 소괄호 안!</b><br/>⚔️ <b>2등은 ×와 ÷</b>인데 둘은 힘이 똑같아서(같은 묶음 계산!) 곱셈 먼저 ❌, 무조건 <b>왼쪽(앞)에서부터 차례대로</b>!<br/>🚶 <b>3등 +와 -</b>도 힘이 똑같아서 앞에서부터! (예: 24 ÷ 6 × 2 = 4 × 2 = <b>8</b>)"}, "2": {"q": "약수와 배수는 서로 어떻게 다를까? (나누기와 곱하기 이야기로 써 봐요!)", "placeholder": "예: 약수는 남김없이 나누어떨어지게 하는 수이고, 배수는 1배, 2배 곱해서 커지는 수예요.", "groups": [{"label": "약수(남김없이 나누어떨어지는 수)", "kws": ["나누", "나눠", "떨어", "남김없이", "똑같이"]}, {"label": "배수(1배, 2배… 곱해서 커지는 수)", "kws": ["곱", "배", "커지", "늘어"]}], "traps": [], "reExplain": "🍪 <b>약수</b>는 쿠키 12개를 남김없이 <b>똑같이 나누어떨어지게</b> 하는 수(1, 2, 3, 4, 6, 12)예요!<br/>🚌 <b>배수</b>는 8분 버스처럼 1배, 2배, 3배… <b>곱해서 커지는 수</b>(8, 16, 24…)예요!"}, "3": {"q": "표에서 □와 △의 대응 규칙을 식으로 만들어 두면 어떤 점이 좋을까?", "placeholder": "예: 변하는 규칙을 알면 아주 큰 수가 나와도 다 세지 않고 바로 구할 수 있어요.", "groups": [{"label": "두 수의 변하는 규칙·관계", "kws": ["규칙", "관계", "변하", "변해", "짝", "대응", "따라", "식"]}, {"label": "큰 수도 쉽고 빠르게 구함", "kws": ["쉽", "쉬워", "빨", "바로", "금방", "큰", "많", "구할", "알 수", "계산", "안 세", "편"]}], "traps": [], "reExplain": "🎰 자전거가 500대일 때 1부터 다 세면 너무 힘들죠? 하지만 <b>△ = □ × 2</b>처럼 두 수 사이의 <b>규칙을 식</b>으로 찾아 두면, 아무리 <b>큰 수가 나와도 1초 만에 쉽게</b> 구할 수 있어요!"}, "4": {"q": "왜 분모와 분자에 0이 아닌 같은 수를 곱하거나 나눠도 분수의 크기가 그대로일까?", "placeholder": "예: 피자를 더 잘게 쪼개도 전체 조각과 내가 가진 조각이 같이 늘어나서 먹는 양은 똑같아요.", "groups": [{"label": "분모·분자(전체와 내 조각)가 똑같이 쪼개지거나 합쳐짐", "kws": ["조각", "피자", "쪼개", "자르", "잘라", "합치", "함께", "둘 다", "똑같이", "같이", "배"]}, {"label": "실제 양·크기·넓이는 그대로", "kws": ["양", "크기", "넓이", "똑같", "그대로", "같", "변하지", "안 변"]}], "traps": [{"must": ["0을 곱"], "unless": ["안", "아닌", "제외", "못"], "msg": "잠깐! 0은 곱하거나 나누면 분모가 0이 돼서 절대 안 돼요! 꼭 ‘0이 아닌 같은 수’여야 해요!"}], "reExplain": "🍕 피자 반 판(1/2)을 칼로 더 잘게 자르면(2/4, 4/8) 전체 조각 수(분모)와 내 조각 수(분자)가 <b>똑같이 늘어나서 실제로 먹는 피자 양(크기)은 그대로</b>예요! (단, 0은 제외!)"}, "5": {"q": "왜 분수의 덧셈·뺄셈에서 분모끼리 더하면 안 되고 먼저 통분해야 할까?", "placeholder": "예: 1/2과 1/3은 조각 크기가 달라서 먼저 통분해 크기를 같게 만든 뒤 분자끼리만 더해야 해요.", "groups": [{"label": "조각 크기(분모)가 서로 달라서", "kws": ["조각", "크기", "분모", "달라", "다르"]}, {"label": "통분해서 같게 맞춘 뒤 분자끼리 계산", "kws": ["통분", "같게", "똑같이", "맞추", "맞춰", "분자"]}], "traps": [{"must": ["분모끼리 더"], "unless": ["안", "못", "아니", "금지", "틀", "절대"], "msg": "앗! 분모끼리 더하면 1/2 + 1/3 = 2/5가 되어 오히려 1/2보다 작아져 버려요! 분모는 절대 더하지 않아요!"}], "reExplain": "🍰 1/2(큰 조각)과 1/3(작은 조각)은 <b>조각 크기가 달라서</b> 바로 더할 수 없어요! 먼저 <b>통분</b>으로 조각 크기(분모)를 똑같이 6조각으로 맞춘 뒤, <b>분자끼리만</b> 더하고 빼야 해요!"}, "6": {"q": "① 삼각형·마름모·사다리꼴 넓이에 왜 ÷2가 들어갈까? ② 1 m²는 왜 10,000 cm²일까?", "placeholder": "예: 2개를 붙이거나 직사각형으로 감싼 넓이의 딱 절반이라 ÷2를 하고, 1m²는 가로 100×세로 100이라 10,000cm²예요.", "groups": [{"label": "직사각형·평행사변형의 딱 절반(÷2)", "kws": ["절반", "반", "2개", "두 개", "직사각형", "평행사변형", "감싸", "붙이", "붙여"]}, {"label": "1 m² = 가로 100 × 세로 100 = 10,000 cm²", "kws": ["100", "만", "10000", "10,000", "가로", "세로"]}], "traps": [], "reExplain": "✂️ ① 삼각형·사다리꼴은 똑같은 거 2개를 붙이면 평행사변형, 마름모는 직사각형으로 감싸면 <b>딱 절반</b>이라서 모두 <b>÷ 2</b>를 해요!<br/>🟩 ② 1 m = 100 cm이므로 1 m² 안에는 <b>가로 100칸 × 세로 100칸 = 10,000 cm²</b>가 들어가요!"}, "7": {"q": "① 이상·이하와 초과·미만의 결정적 차이는? ② 반올림은 숫자 몇부터 올릴까?", "placeholder": "예: 이상·이하는 기준 숫자를 포함하고 초과·미만은 제외해요. 반올림은 5부터 올려요.", "groups": [{"label": "이상·이하(포함) vs 초과·미만(제외)", "kws": ["포함", "제외", "들어가", "안 들어가", "넣", "빼", "자기", "기준", "같"]}, {"label": "반올림은 5(5~9)부터 올림", "kws": ["5", "오"]}], "traps": [], "reExplain": "🎢 ① <b>이상·이하</b>는 기준 숫자를 <b>포함(●)</b>, <b>초과·미만</b>은 기준 숫자를 <b>제외(○)</b>해요!<br/>🎯 ② <b>반올림</b>은 바로 아래 자리 숫자가 0~4면 버리고, <b>5(5, 6, 7, 8, 9)부터 올려요</b>!"}, "8": {"q": "왜 분수의 곱셈은 통분 없이 분모×분모, 분자×분자로 바로 계산해도 될까?", "placeholder": "예: 가로로 나누고 다시 세로로 나누면 전체 칸이 분모×분모, 겹치는 칸이 분자×분자가 되기 때문이에요.", "groups": [{"label": "가로·세로로 다시 쪼개서 겹치는 부분(초콜릿 원리)", "kws": ["가로", "세로", "칸", "등분", "나누", "나눠", "겹치", "겹쳐", "초콜릿", "중에서", "부분", "조각"]}, {"label": "전체=분모×분모, 겹친 칸=분자×분자", "kws": ["전체", "분모", "분자", "곱", "개수", "만큼"]}], "traps": [], "reExplain": "🍫 2/3 × 3/4는 초콜릿 2/3를 떼어 놓고, 그걸 <b>다시 세로로 4등분해 3칸</b> 먹는 뜻이에요! 그래서 전체는 저절로 <b>3×4=12칸(분모×분모)</b>, 겹친 칸은 <b>2×3=6칸(분자×분자)</b>이 돼요!"}, "9": {"q": "선대칭도형과 점대칭도형은 어떻게 다르고, 평행사변형은 왜 점대칭도형만 될까?", "placeholder": "예: 선대칭은 접으면 겹치고 점대칭은 180도 돌리면 겹쳐요. 평행사변형은 접으면 엇갈리고 180도 돌리면 겹쳐요.", "groups": [{"label": "선대칭 = 대칭축으로 접기", "kws": ["접", "대칭축", "거울"]}, {"label": "점대칭 = 180° 돌리기", "kws": ["180", "돌리", "돌려", "회전", "반 바퀴"]}], "traps": [{"must": ["평행사변형", "선대칭"], "unless": ["아니", "안", "못", "없", "틀", "x", "X", "❌", "만"], "msg": "잠깐! 평행사변형은 접으면 비스듬한 꼭짓점이 삐져나와서 선대칭도형이 ❌! 180° 돌렸을 때 겹치는 점대칭도형이에요!"}], "reExplain": "🦋 <b>선대칭도형</b>은 대칭축을 따라 <b>접었을 때</b> 완전히 겹쳐요!<br/>🌀 <b>점대칭도형</b>은 가운데 점을 중심으로 <b>180° 돌렸을 때</b> 겹쳐요! 평행사변형은 접으면 엇갈리고(선대칭 ❌) 180° 돌리면 딱 겹쳐요(점대칭 ✅)!"}, "10": {"q": "1.6 × 0.5 = 0.8처럼 소수를 곱했는데 왜 원래 수보다 작아질까?", "placeholder": "예: 1을 곱하면 그대로인데 0.5처럼 1보다 작은 수는 절반(일부)만 가져가는 뜻이라 원래 수보다 작아져요.", "groups": [{"label": "1보다 작은 수(절반·일부)를 곱하는 뜻", "kws": ["1보다 작", "1 보다 작", "작은 수", "절반", "반", "일부", "분수", "10분의", "100분의"]}, {"label": "원래보다 작아짐/줄어듦", "kws": ["작아", "줄어", "적어", "반으로", "절반"]}], "traps": [{"must": ["커져"], "unless": ["1보다 크", "큰 수", "안", "아니", "작아"], "msg": "잠깐! 1보다 큰 수를 곱하면 커지지만, 0.5처럼 1보다 작은 소수를 곱하면 일부(절반)만 가져가는 뜻이라 오히려 작아져요!"}], "reExplain": "🔬 어떤 수에 1을 곱하면 원래 그대로죠? 그러니 <b>0.5처럼 1보다 작은 수(딱 절반!)</b>를 곱하면 전체가 아니라 <b>일부만 가져가는 뜻</b>이라 원래 수보다 <b>작아지는 거예요</b>!"}, "11": {"q": "직육면체의 모든 모서리 길이 합이 왜 (가로 + 세로 + 높이) × 4일까?", "placeholder": "예: 직육면체에는 가로, 세로, 높이 모서리가 각각 4개씩(총 12개) 있기 때문이에요.", "groups": [{"label": "가로·세로·높이(같은 길이 모서리)", "kws": ["가로", "세로", "높이", "같은 길이", "길이가 같", "똑같은"]}, {"label": "각각 4개씩(총 12개)", "kws": ["4개", "네 개", "4줄", "4씩", "네 줄", "×4", "× 4", "4배", "12개"]}], "traps": [], "reExplain": "📦 직육면체 상자를 보면 <b>가로 모서리 4개, 세로 모서리 4개, 높이 모서리 4개</b> — 이렇게 길이가 같은 모서리가 <b>각각 4개씩(총 12개)</b> 있어서 <b>(가로 + 세로 + 높이) × 4</b>가 돼요!"}, "12": {"q": "① 평균이란 무엇이고, ② 가능성 0 · 1/2 · 1은 각각 어떤 뜻일까?", "placeholder": "예: 평균은 모두 똑같이 공평하게 평평히 고른 값이고, 가능성 0은 불가능, 1/2은 반반, 1은 확실하다는 뜻이에요.", "groups": [{"label": "평균(공평하게·평평하게 고른 대표값)", "kws": ["평평", "고르", "골라", "공평", "똑같이", "나누", "나눠", "대표", "더해"]}, {"label": "가능성 0(불가능)·1/2(반반)·1(확실)", "kws": ["불가능", "안 일어", "반반", "절반", "확실", "무조건", "항상", "일어날"]}], "traps": [], "reExplain": "🎲 ① <b>평균</b>은 들쭉날쭉한 값들을 모두 똑같이 <b>공평하게 평평히 골랐을 때의 크기</b>(총합 ÷ 개수)예요!<br/>② <b>가능성</b>은 절대 안 일어나면 <b>0(불가능)</b>, <b>1/2(반반)</b>, 무조건 일어나면 <b>1(확실)</b>로 나타내요!"}};
     const UNITS = [
-      {u:1, sem:1, label:"1. 혼합계산 🏪"},
+      {u:1, sem:1, label:"1. 혼합계산 👑"},
       {u:2, sem:1, label:"2. 약수·배수 🍪"},
       {u:3, sem:1, label:"3. 규칙·대응 🎰"},
       {u:4, sem:1, label:"4. 약분·통분 🍕"},
@@ -536,24 +1027,123 @@
     let curUnit = 1;
     let reviewFilter = 'all';
     let records = {};
+    let concepts = {};
+    let explainTexts = {};
     try { records = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch(e) { records = {}; }
+    try { concepts = JSON.parse(localStorage.getItem(CONCEPT_KEY) || '{}'); } catch(e) { concepts = {}; }
+    try { explainTexts = JSON.parse(localStorage.getItem(EXPLAIN_TEXT_KEY) || '{}'); } catch(e) { explainTexts = {}; }
 
     function save() {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(records)); } catch(e) {}
+      try { localStorage.setItem(CONCEPT_KEY, JSON.stringify(concepts)); } catch(e) {}
+      try { localStorage.setItem(EXPLAIN_TEXT_KEY, JSON.stringify(explainTexts)); } catch(e) {}
       updateTopScore();
       renderUnitTabs();
+      renderConceptCards();
     }
     function updateTopScore() {
       const okCnt = Object.values(records).filter(r => r.ok).length;
+      const cCnt = Object.values(concepts).filter(Boolean).length;
       document.getElementById('top-score').textContent = okCnt;
+      document.getElementById('top-concept').textContent = cCnt;
+    }
+
+    function checkExplain(u) {
+      const rule = EXPLAIN_RULES[u];
+      const input = document.getElementById('ex-in-' + u);
+      const fb = document.getElementById('ex-fb-' + u);
+      const raw = (input.value || '').trim();
+      const norm = raw.replace(/\s+/g, ' ').toLowerCase();
+      explainTexts[u] = raw;
+
+      if (raw.length < 6) {
+        concepts[u] = false;
+        save();
+        fb.innerHTML = `<div class="re-explain-box">
+          <b>🤔 조금만 더 길게 내 말로 써 볼까?</b> (6글자 이상 써 봐요!)<br/><br/>
+          <b>📖 다시 한번 쉽게 설명해 줄게!</b><br/>${rule.reExplain}<br/>
+          <div style="margin-top:6px; font-weight:800; color:var(--acc-dark);">👆 위 설명을 읽고 다시 내 말로 써서 확인 버튼을 눌러 봐!</div>
+        </div>`;
+        return;
+      }
+
+      // 1) 오개념(함정) 감지
+      for (const trap of (rule.traps || [])) {
+        const hitMust = trap.must.every(k => norm.includes(k.toLowerCase()));
+        const hasUnless = (trap.unless || []).some(k => norm.includes(k.toLowerCase()));
+        if (hitMust && !hasUnless) {
+          concepts[u] = false;
+          save();
+          fb.innerHTML = `<div class="re-explain-box">
+            <span class="no"><b>🚨 잠깐! 헷갈린 부분을 찾았어!</b></span><br/>${trap.msg}<br/><br/>
+            <b>📖 다시 한번 쉽게 정리해 줄게!</b><br/>${rule.reExplain}<br/>
+            <div style="margin-top:6px; font-weight:800; color:var(--acc-dark);">👆 헷갈린 부분을 고쳐서 다시 한 번 써 보자!</div>
+          </div>`;
+          return;
+        }
+      }
+
+      // 2) 핵심 원리 그룹 포함 여부 검사
+      const matched = [];
+      const missing = [];
+      for (const g of rule.groups) {
+        const ok = g.kws.some(k => norm.includes(k.toLowerCase()));
+        if (ok) matched.push(g.label);
+        else missing.push(g.label);
+      }
+
+      if (missing.length === 0) {
+        concepts[u] = true;
+        save();
+        fb.innerHTML = `<div class="pass-explain-box">
+          <b>🎉 와!! 핵심 원리를 완벽하게 내 말로 설명했어! 🧠✨</b><br/>
+          <span style="font-size:12px;">확인된 핵심 원리: ✅ ${matched.join(' · ✅ ')}</span><br/>
+          <span style="font-size:12px; color:#166534;">이제 아래 확인 3문제도 가볍게 풀어 볼까?</span>
+        </div>`;
+      } else {
+        concepts[u] = false;
+        save();
+        const praise = matched.length ? `👍 <b>${matched.join(', ')}</b> 부분은 아주 잘 썼어!<br/>` : '';
+        fb.innerHTML = `<div class="re-explain-box">
+          ${praise}
+          <span class="no"><b>🔍 한 가지만 더 들어가면 완벽해! 빠진 핵심:</b></span> <b>${missing.join(', ')}</b><br/><br/>
+          <b>📖 다시 한번 쉽게 설명해 줄게!</b><br/>${rule.reExplain}<br/>
+          <div style="margin-top:6px; font-weight:800; color:var(--acc-dark);">👆 빠진 내용을 덧붙여서 다시 도전해 봐!</div>
+        </div>`;
+      }
+    }
+
+    function clearExplain(u) {
+      document.getElementById('ex-in-' + u).value = '';
+      document.getElementById('ex-fb-' + u).innerHTML = '';
+      delete explainTexts[u];
+      concepts[u] = false;
+      save();
+    }
+
+    function renderConceptCards() {
+      for (let u = 1; u <= 12; u++) {
+        const done = !!concepts[u];
+        const card = document.getElementById('cc-' + u);
+        const badge = document.getElementById('cc-badge-' + u);
+        const inp = document.getElementById('ex-in-' + u);
+        const fb = document.getElementById('ex-fb-' + u);
+        if (!card) continue;
+        card.classList.toggle('mastered', done);
+        badge.textContent = done ? '🧠 설명 통과!' : '직접 써 보기';
+        badge.style.color = done ? '#15803d' : '#64748b';
+        if (inp && !inp.value && explainTexts[u]) inp.value = explainTexts[u];
+        if (done && fb && !fb.innerHTML) {
+          fb.innerHTML = `<div class="pass-explain-box"><b>🎉 원리 설명 통과 완료! 🧠✨</b> (언제든 고쳐서 다시 쓸 수 있어요!)</div>`;
+        }
+      }
     }
 
     function setSem(sem) {
       curSem = sem;
       document.getElementById('sem-1').classList.toggle('active', sem === 1);
       document.getElementById('sem-2').classList.toggle('active', sem === 2);
-      const firstU = sem === 1 ? 1 : 7;
-      selectUnit(firstU);
+      selectUnit(sem === 1 ? 1 : 7);
     }
 
     function renderUnitTabs() {
@@ -562,8 +1152,10 @@
       wrap.innerHTML = list.map(x => {
         const qs = QUIZZES.filter(q => q.u === x.u);
         const ok = qs.filter(q => records[q.id] && records[q.id].ok).length;
-        const star = ok === qs.length ? '⭐' : (ok > 0 ? ok + '/' + qs.length : '');
-        return `<button class="u-tab ${curUnit === x.u ? 'active' : ''}" onclick="selectUnit(${x.u})">${x.label}${star ? '<span class="u-star">'+star+'</span>' : ''}</button>`;
+        const cMark = concepts[x.u] ? '🧠' : '';
+        const qMark = ok === qs.length ? '⭐' : '';
+        const mark = cMark + qMark;
+        return `<button class="u-tab ${curUnit === x.u ? 'active' : ''}" onclick="selectUnit(${x.u})">${x.label}${mark ? '<span class="u-star">'+mark+'</span>' : ''}</button>`;
       }).join('');
     }
 
@@ -593,8 +1185,8 @@
           return `
             <div class="quiz-card" id="card-${q.id}">
               <div class="quiz-top">
-                <span class="lvl-badge">문제 ${idx+1} · ${q.lvl}</span>
-                <button class="hint-btn" onclick="toggleHint('${q.id}')">💡 힌트</button>
+                <span class="lvl-badge">확인 ${idx+1} · ${q.lvl}</span>
+                <button class="hint-btn" onclick="toggleHint('${q.id}')">💡 원리 힌트</button>
               </div>
               <div id="hint-${q.id}" class="hint-box hidden">💡 ${q.hint}</div>
               <div class="quiz-q">${q.q}</div>
@@ -607,8 +1199,8 @@
               </div>
               <div class="fb" id="fb-${q.id}">
                 ${rec ? (rec.ok
-                  ? '<span class="ok"><b>🎉 정답!</b> ' + q.exp + '</span>'
-                  : '<span class="no"><b>🤔 다시 도전!</b> 고른 답: ' + q.opts[rec.picked] + ' (힌트를 눌러봐요!)</span>') : ''}
+                  ? '<span class="ok"><b>🎉 원리 이해 성공!</b> ' + q.exp + '</span>'
+                  : '<span class="no"><b>🤔 괜찮아요! 위 원리를 한 번 더 보거나 힌트를 눌러봐요!</b></span>') : ''}
               </div>
             </div>`;
         }).join('');
@@ -645,6 +1237,9 @@
     function renderReview() {
       const done = Object.keys(records).length;
       const ok = Object.values(records).filter(r => r.ok).length;
+      const cCnt = Object.values(concepts).filter(Boolean).length;
+      document.getElementById('rev-concept').textContent = cCnt;
+      document.getElementById('rev-cbar').style.width = Math.round((cCnt / 12) * 100) + '%';
       document.getElementById('rev-done').textContent = done;
       document.getElementById('rev-ok').textContent = ok;
       document.getElementById('rev-bar').style.width = Math.round((done / QUIZZES.length) * 100) + '%';
@@ -652,8 +1247,9 @@
       document.getElementById('stamp-grid').innerHTML = UNITS.map(x => {
         const qs = QUIZZES.filter(q => q.u === x.u);
         const cnt = qs.filter(q => records[q.id] && records[q.id].ok).length;
-        const allOk = cnt === qs.length;
-        return `<div class="stamp ${allOk ? 'done' : ''}" onclick="jumpUnit(${x.u}, ${x.sem})">${x.u}단원<br/>${allOk ? '⭐완료!' : cnt + '/3'}</div>`;
+        const cDone = !!concepts[x.u];
+        const allOk = cnt === qs.length && cDone;
+        return `<div class="stamp ${allOk ? 'done' : ''}" onclick="jumpUnit(${x.u}, ${x.sem})">${x.u}단원<br/>${cDone ? '🧠' : '⬜'} ${cnt}/3</div>`;
       }).join('');
 
       const listEl = document.getElementById('review-list');
@@ -662,7 +1258,7 @@
 
       if (items.length === 0) {
         listEl.innerHTML = `<div class="card" style="text-align:center; color:#64748b;">
-          ${reviewFilter === 'wrong' ? '🎉 틀린 문제가 없어요! 최고예요!' : '아직 푼 문제가 없어요. 놀이터에서 도전해 봐요!'}
+          ${reviewFilter === 'wrong' ? '🎉 다시 볼 문제가 없어요! 원리를 잘 이해했네요!' : '원리 실험실을 만져 보고 확인 문제도 풀어 봐요!'}
         </div>`;
         return;
       }
@@ -673,8 +1269,8 @@
           </div>
           <div style="font-weight:800; margin-bottom:4px;">${q.q}</div>
           <div>${r.ok
-            ? `<span class="ok"><b>✅ 정답 (${r.pickedText})</b></span>`
-            : `<span class="no"><b>❌ 오답 (고른 답: ${r.pickedText} / 정답: ${q.opts[q.ans]})</b></span>`}</div>
+            ? `<span class="ok"><b>✅ 이해 완료 (${r.pickedText})</b></span>`
+            : `<span class="no"><b>❌ 다시 보기 (고른 답: ${r.pickedText} / 정답: ${q.opts[q.ans]})</b></span>`}</div>
           <div style="font-size:12px; color:#475569; margin-top:4px;">💡 ${q.exp}</div>
         </div>`).join('');
     }
@@ -689,16 +1285,25 @@
 
     function buildReportText() {
       const name = (document.getElementById('kid-name').value || KID_ID).trim();
+      const cCnt = Object.values(concepts).filter(Boolean).length;
       const done = Object.keys(records).length;
       const ok = Object.values(records).filter(r => r.ok).length;
       const wrongs = QUIZZES.filter(q => records[q.id] && !records[q.id].ok);
-      let txt = `[🚀 ${name} - 2022 개정 초5 수학 탐험대]\n`;
-      txt += `풀이: ${done}/36문제 | 정답: ${ok}개 ⭐\n`;
+      let txt = `[🚀 ${name} - 초5 수학 원리 탐험대]\n`;
+      txt += `🧠 내 말로 원리 설명 통과: ${cCnt}/12단원\n`;
+      txt += `⭐ 확인 퀴즈: ${ok}/${done}정답 (전체 36문제)\n`;
+      const writtenUnits = Object.keys(concepts).filter(u => concepts[u] && explainTexts[u]);
+      if (writtenUnits.length) {
+        txt += `\n✍️ ${name}가 직접 쓴 원리 설명:\n`;
+        writtenUnits.slice(0, 5).forEach(u => {
+          txt += `- ${u}단원: "${explainTexts[u].slice(0, 60)}${explainTexts[u].length > 60 ? '...' : ''}"\n`;
+        });
+      }
       if (wrongs.length) {
-        txt += `\n❌ 다시 볼 문제 (${wrongs.length}개):\n`;
+        txt += `\n🔍 원리 한 번 더 볼 단원 (${wrongs.length}개):\n`;
         wrongs.forEach(q => { txt += `- [${q.uName}] ${q.q} (정답: ${q.opts[q.ans]})\n`; });
-      } else if (done > 0) {
-        txt += `\n🎉 푼 문제 100% 전부 정답! 칭찬해 주세요!`;
+      } else if (cCnt > 0 || done > 0) {
+        txt += `\n🎉 오늘 공부한 원리 모두 멋지게 이해했어요!`;
       }
       txt += `\n🔗 https://taehwan2082-cpu.github.io/g5-math-play/m/`;
       return txt;
@@ -707,7 +1312,7 @@
     function shareReport() {
       const txt = buildReportText();
       if (navigator.share) {
-        navigator.share({ title: '🚀 M의 초5 수학 탐험대 결과', text: txt })
+        navigator.share({ title: '🚀 M의 초5 수학 원리 탐험대 결과', text: txt })
           .then(() => { document.getElementById('copy-msg').textContent = '✅ 공유 창을 열었어요! 카카오톡을 선택해 보내세요!'; })
           .catch(() => copyReport());
       } else {
@@ -725,14 +1330,22 @@
     }
 
     function resetAll() {
-      if (!confirm(KID_ID + '의 풀이 기록을 모두 초기화할까요?')) return;
+      if (!confirm(KID_ID + '의 원리 설명·풀이 기록을 모두 초기화할까요?')) return;
       records = {};
+      concepts = {};
+      explainTexts = {};
+      for (let u = 1; u <= 12; u++) {
+        const inp = document.getElementById('ex-in-' + u);
+        const fb = document.getElementById('ex-fb-' + u);
+        if (inp) inp.value = '';
+        if (fb) fb.innerHTML = '';
+      }
       save();
       renderQuizzes();
       renderReview();
     }
 
-    // ===== 1~6단원 인터랙티브 실험실 =====
+    // ===== 1단원 =====
     function u1(m) {
       const el = document.getElementById('u1-out');
       ['p','d','s'].forEach(k => {
@@ -749,16 +1362,18 @@
           예: <b>24 ÷ 6 × 2</b><br/>
           • <span class="ok"><b>✅ 앞에서부터 (÷ 먼저!):</b> 24 ÷ 6 = 4 → 4 × 2 = <b>8</b></span><br/>
           • <span class="no"><b>❌ 곱셈 먼저 하면 오답!:</b> 6 × 2 = 12 → 24 ÷ 12 = <b>2</b></span><br/>
-          <span style="font-size:12px; color:#475569;">(+ 와 - 도 힘이 똑같아서 앞에서부터 차례대로예요!)</span>`;
+          <span style="font-size:12px; color:#475569;">둘 다 같은 '묶음 계산'이라 먼저 나온 쪽부터 차례대로 풀어요!</span>`;
       } else {
-        el.innerHTML = `<b>🏪 편의점 예시:</b> 떡볶이 1개(3,000원) + 삼각김밥 2개(1,500원×2)<br/>
-          • <span class="ok"><b>✅ 2등(×·÷)을 3등(+·-)보다 먼저:</b> 3,000 + 3,000 = <b>6,000원</b></span><br/>
-          • <span class="no"><b>❌ +부터 계산하면:</b> (3,000+1,500)×2 = <b>9,000원!</b></span><br/>
-          <span style="font-size:12px; color:#475569;">×와 ÷는 '묶음'이라서 +, -보다 먼저 풀어야 해요!</span>`;
+        el.innerHTML = `<b>🚶 3등: + 와 - 도 힘이 똑같아요!</b> (덧셈이 뺄셈보다 먼저 ❌)<br/>
+          예: <b>25 - 9 + 4</b><br/>
+          • <span class="ok"><b>✅ 앞에서부터 (- 먼저!):</b> 25 - 9 = 16 → 16 + 4 = <b>20</b></span><br/>
+          • <span class="no"><b>❌ 뒤에서부터(+ 먼저) 하면 오답!:</b> 9 + 4 = 13 → 25 - 13 = <b>12</b></span><br/>
+          <span style="font-size:12px; color:#475569;">※ 3,000 + 1,500×2 = 6,000원처럼 2등(×·÷)을 3등(+·-)보다 먼저 계산해요!</span>`;
       }
     }
     u1('p');
 
+    // ===== 2단원 =====
     function u2() {
       const n = +document.getElementById('u2-sl').value;
       document.getElementById('u2-cnt').textContent = n + '명';
@@ -768,17 +1383,19 @@
       if (r) html += `<div class="plate" style="border-color:#fca5a5;color:#dc2626;">남음 ${'🍪'.repeat(r)}</div>`;
       document.getElementById('u2-plates').innerHTML = html;
       document.getElementById('u2-res').innerHTML = r === 0
-        ? `<span class="ok"><b>🎉 12 ÷ ${n} = ${q}!</b> 딱 나누어떨어져요 → <b>${n}은 12의 약수!</b></span>`
-        : `<span class="no"><b>🤔 12 ÷ ${n} = ${q} 나머지 ${r}</b> → 약수가 아니에요!</span>`;
+        ? `<span class="ok"><b>🎉 12 ÷ ${n} = ${q}!</b> 남김없이 똑같이 나눠져요 → <b>${n}은 12의 약수!</b></span>`
+        : `<span class="no"><b>🤔 12 ÷ ${n} = ${q} 나머지 ${r}</b> → 남아서 약수가 아니에요!</span>`;
     }
     document.getElementById('u2-sl').addEventListener('input', u2);
     u2();
 
+    // ===== 3단원 =====
     let u3M = 0;
     const u3Rules = [
-      { m: '→ ×2 →', f: x => x * 2, eq: '△ = □ × 2' },
-      { m: '→ +3 →', f: x => x + 3, eq: '△ = □ + 3' },
-      { m: '→ 100-□ →', f: x => 100 - x, eq: '△ = 100 - □' }
+      { m: '→ ×2 →', f: x => x * 2, eq: '△ = □ × 2 (자전거 □대 → 바퀴 △개)' },
+      { m: '→ +3 →', f: x => x + 3, eq: '△ = □ + 3 (동생 □살 → 형 △살)' },
+      { m: '→ 100-□ →', f: x => 100 - x, eq: '△ = 100 - □ (읽은 쪽수 □ → 남은 쪽수 △)' },
+      { m: '→ ×3+1 →', f: x => x * 3 + 1, eq: '△ = □ × 3 + 1 (사각형 □개 → 성냥개비 △개)' }
     ];
     function u3Mode(m) { u3M = m; u3(); }
     function u3() {
@@ -791,6 +1408,7 @@
     document.getElementById('u3-sl').addEventListener('input', u3);
     u3();
 
+    // ===== 4단원 =====
     function u4() {
       const k = +document.getElementById('u4-sl').value, den = 2 * k;
       document.getElementById('u4-f').textContent = k + ' / ' + den;
@@ -802,71 +1420,97 @@
         s += `<line x1="75" y1="75" x2="${75+68*Math.cos(a)}" y2="${75+68*Math.sin(a)}" stroke="#78350f" stroke-width="1.8"/>`;
       }
       svg.innerHTML = s;
-      document.getElementById('u4-txt').innerHTML = `<b>1/2 = ${k}/${den}</b> (분자·분모에 <b>×${k}</b>! 넓이는 똑같이 절반!)`;
+      document.getElementById('u4-txt').innerHTML = `<b>1/2 = ${k}/${den}</b> (분자·분모에 똑같이 <b>×${k}</b>! 색칠된 피자 양은 변하지 않아요!)`;
     }
     document.getElementById('u4-sl').addEventListener('input', u4);
     u4();
 
+    // ===== 5단원 =====
     function u5(m) {
       const el = document.getElementById('u5-out');
       if (!m) {
         el.innerHTML = `
-          <div><b>1/2</b> (2조각 중 1개)</div>
+          <div><b>1/2</b> (2조각 중 1개 — 큰 조각)</div>
           <div class="bar-grid" style="grid-template-columns:repeat(2,1fr);"><div class="bar-cell bar-blue"></div><div class="bar-cell"></div></div>
-          <div><b>1/3</b> (3조각 중 1개)</div>
+          <div><b>1/3</b> (3조각 중 1개 — 작은 조각)</div>
           <div class="bar-grid" style="grid-template-columns:repeat(3,1fr);"><div class="bar-cell bar-green"></div><div class="bar-cell"></div><div class="bar-cell"></div></div>
-          <div class="no" style="font-size:12.5px;">조각 크기가 달라서 바로 못 더해요!</div>`;
+          <div class="no" style="font-size:12.5px;">조각 크기가 달라서 바로 더할 수 없어요!</div>`;
       } else {
         el.innerHTML = `
-          <div><b>3/6 + 2/6 = 5/6!</b> (6조각으로 통분!)</div>
+          <div><b>3/6 + 2/6 = 5/6!</b> (6조각으로 조각 크기를 똑같이 맞춤!)</div>
           <div class="bar-grid" style="grid-template-columns:repeat(6,1fr);">
             <div class="bar-cell bar-blue"></div><div class="bar-cell bar-blue"></div><div class="bar-cell bar-blue"></div>
             <div class="bar-cell bar-green"></div><div class="bar-cell bar-green"></div><div class="bar-cell"></div>
           </div>
-          <div class="ok" style="font-size:12.5px;"><b>✅ 조각 크기가 같아져서 3 + 2 = 5조각(5/6)!</b></div>`;
+          <div class="ok" style="font-size:12.5px;"><b>✅ 조각 크기가 같아졌으니 이제 분자끼리만 3 + 2 = 5조각(5/6)!</b></div>`;
       }
     }
     u5(false);
 
-    let u6Ps = false, u6Ts = false;
-    function u6P() {
-      u6Ps = !u6Ps;
-      const svg = document.getElementById('u6-psvg');
-      svg.innerHTML = !u6Ps
-        ? `<polygon points="55,14 175,14 145,76 25,76" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><polygon points="25,76 55,14 55,76" fill="#fde047" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3"/>`
-        : `<rect x="55" y="14" width="120" height="62" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><polygon points="145,76 175,14 175,76" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>`;
-      document.getElementById('u6-pb').textContent = u6Ps ? '↩️ 원래대로' : '✂️ 잘라 붙이기';
-      document.getElementById('u6-pt').innerHTML = u6Ps ? '<b class="ok">직사각형 변신! 7 × 4 = 28 cm²</b>' : '왼쪽 노란 삼각형을 오른쪽으로 옮겨 봐요!';
+    // ===== 6단원 (4대 다각형 전부 시각 변신!) =====
+    let u6Kind = 'para', u6State = false;
+    function u6Tab(k) {
+      u6Kind = k; u6State = false;
+      const map = { para:'u6-b1', tri:'u6-b2', rhom:'u6-b3', trap:'u6-b4' };
+      Object.entries(map).forEach(([key, id]) => {
+        document.getElementById(id).className = (key === k) ? 'btn btn-primary' : 'btn';
+      });
+      u6Draw();
     }
-    function u6T() {
-      u6Ts = !u6Ts;
-      const svg = document.getElementById('u6-tsvg');
-      svg.innerHTML = !u6Ts
-        ? `<polygon points="40,76 155,76 80,14" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>`
-        : `<polygon points="40,76 155,76 80,14" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><polygon points="155,76 80,14 195,14" fill="#fef08a" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3"/>`;
-      document.getElementById('u6-tb').textContent = u6Ts ? '↩️ 하나 빼기' : '➕ 하나 더!';
-      document.getElementById('u6-tt').innerHTML = u6Ts ? '<b class="ok">평행사변형 완성! 절반이라 8 × 5 ÷ 2 = 20 cm²</b>' : '똑같은 삼각형을 뒤집어 붙여 봐요!';
+    function u6Toggle() { u6State = !u6State; u6Draw(); }
+    function u6Draw() {
+      const svg = document.getElementById('u6-svg');
+      const title = document.getElementById('u6-title');
+      const btn = document.getElementById('u6-act');
+      const desc = document.getElementById('u6-desc');
+      if (u6Kind === 'para') {
+        title.textContent = '① 평행사변형 (밑변 7 × 높이 4)';
+        btn.textContent = u6State ? '↩️ 원래대로' : '✂️ 잘라 붙이기!';
+        svg.innerHTML = !u6State
+          ? `<polygon points="65,14 185,14 155,78 35,78" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><polygon points="35,78 65,14 65,78" fill="#fde047" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3"/>`
+          : `<rect x="65" y="14" width="120" height="64" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><polygon points="155,78 185,14 185,78" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>`;
+        desc.innerHTML = u6State ? '<b class="ok">직사각형으로 딱 변신!</b> 그래서 평행사변형 넓이 = <b>밑변 × 높이</b>!' : '왼쪽 노란 삼각형을 잘라 오른쪽에 붙이면 무엇이 될까요?';
+      } else if (u6Kind === 'tri') {
+        title.textContent = '② 삼각형 (밑변 8 × 높이 5 ÷ 2)';
+        btn.textContent = u6State ? '↩️ 하나 빼기' : '➕ 똑같은 거 붙이기!';
+        svg.innerHTML = !u6State
+          ? `<polygon points="45,78 165,78 85,14" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>`
+          : `<polygon points="45,78 165,78 85,14" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><polygon points="165,78 85,14 205,14" fill="#fef08a" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3"/>`;
+        desc.innerHTML = u6State ? '<b class="ok">평행사변형의 딱 절반!</b> 그래서 삼각형 넓이는 무조건 <b>÷ 2</b>를 해요!' : '똑같은 삼각형을 거꾸로 하나 더 붙여 봐요!';
+      } else if (u6Kind === 'rhom') {
+        title.textContent = '③ 마름모 (대각선 × 대각선 ÷ 2)';
+        btn.textContent = u6State ? '↩️ 상자 없애기' : '📦 직사각형 감싸기!';
+        svg.innerHTML = !u6State
+          ? `<polygon points="120,12 190,47 120,82 50,47" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/><line x1="50" y1="47" x2="190" y2="47" stroke="#9d174d" stroke-dasharray="3 3"/><line x1="120" y1="12" x2="120" y2="82" stroke="#9d174d" stroke-dasharray="3 3"/>`
+          : `<rect x="50" y="12" width="140" height="70" fill="#fef08a" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3"/><polygon points="120,12 190,47 120,82 50,47" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/><line x1="50" y1="47" x2="190" y2="47" stroke="#9d174d"/><line x1="120" y1="12" x2="120" y2="82" stroke="#9d174d"/>`;
+        desc.innerHTML = u6State ? '<b class="ok">감싼 직사각형(대각선×대각선)의 딱 절반!</b> 안쪽 4조각 = 바깥 노란 4조각!' : '마름모를 직사각형 상자로 감싸면 넓이 관계가 한눈에 보여요!';
+      } else {
+        title.textContent = '④ 사다리꼴 ((윗변+아랫변)×높이÷2)';
+        btn.textContent = u6State ? '↩️ 하나 빼기' : '➕ 뒤집어 붙이기!';
+        svg.innerHTML = !u6State
+          ? `<polygon points="55,16 115,16 145,78 35,78" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2"/>`
+          : `<polygon points="55,16 115,16 145,78 35,78" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2"/><polygon points="115,16 225,16 205,78 145,78" fill="#fef08a" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3"/>`;
+        desc.innerHTML = u6State ? '<b class="ok">밑변이 (윗변+아랫변)인 평행사변형의 딱 절반!</b> 그래서 ÷ 2!' : '똑같은 사다리꼴을 뒤집어 옆에 붙여 봐요!';
+      }
     }
-    u6Ps = true; u6P(); u6Ts = true; u6T();
+    u6Draw();
 
-    // ===== 7~12단원 인터랙티브 실험실 (5-2) =====
+    // ===== 7단원 =====
     function u7Range(mode) {
       const svg = document.getElementById('u7-svg');
       const isRight = (mode === 'ge' || mode === 'gt');
       const inc = (mode === 'ge' || mode === 'le');
-      const cx = 150;
-      const lineX2 = isRight ? 285 : 15;
+      const cx = 150, lineX2 = isRight ? 285 : 15;
       svg.innerHTML = `
         <line x1="15" y1="36" x2="285" y2="36" stroke="#cbd5e1" stroke-width="3"/>
         <line x1="${cx}" y1="36" x2="${lineX2}" y2="36" stroke="var(--acc)" stroke-width="6"/>
         <circle cx="${cx}" cy="36" r="8" fill="${inc ? 'var(--acc)' : '#fff'}" stroke="var(--acc)" stroke-width="3"/>
         <text x="50" y="57" font-size="11" fill="#64748b" font-weight="700">120</text>
         <text x="137" y="57" font-size="12" fill="#0f172a" font-weight="900">130</text>
-        <text x="235" y="57" font-size="11" fill="#64748b" font-weight="700">140</text>
-      `;
+        <text x="235" y="57" font-size="11" fill="#64748b" font-weight="700">140</text>`;
       const desc = {
         ge: '<b class="ok">130 이상 (●→):</b> 130 <b>포함!</b> 딱 130 cm인 친구도 탑승 OK! 🎉',
-        gt: '<b class="no">130 초과 (○→):</b> 130 <b>제외!</b> 130보다 커야 타요 (130.1부터 OK)',
+        gt: '<b class="no">130 초과 (○→):</b> 130 <b>제외!</b> 130보다 커야 타요!',
         le: '<b class="ok">130 이하 (←●):</b> 130 <b>포함!</b> 130과 같거나 작은 수 모두 OK!',
         lt: '<b class="no">130 미만 (←○):</b> 130 <b>제외!</b> 130보다 작은 수만 OK!'
       };
@@ -874,10 +1518,23 @@
     }
     u7Range('ge');
 
+    function u7Round(kind) {
+      ['up','down','half'].forEach(k => {
+        const id = k === 'up' ? 'u7-ru' : (k === 'down' ? 'u7-rd' : 'u7-rh');
+        const b = document.getElementById(id);
+        if (b) b.className = (k === kind) ? 'btn btn-primary' : 'btn btn-soft';
+      });
+      const el = document.getElementById('u7-rout');
+      if (kind === 'up') el.innerHTML = '<b>⬆️ 올림 (1,654 → 1,700):</b> 아래 숫자(54)가 0이 아니니 <b>무조건 올려요!</b> (모자라면 안 될 때 사용!)';
+      else if (kind === 'down') el.innerHTML = '<b>⬇️ 버림 (1,654 → 1,600):</b> 아래 숫자(54)를 <b>무조건 0으로 버려요!</b> (남는 걸 못 쓸 때 사용!)';
+      else el.innerHTML = '<b class="ok">🎯 반올림 (1,654 → 1,700):</b> 바로 아래(십의 자리)가 <b>0~4 버림, 5~9 올림!</b> 5이므로 올려서 <b>1,700</b>!';
+    }
+    u7Round('half');
+
+    // ===== 8단원 =====
     function u8Show(a, b, c, d) {
       const svg = document.getElementById('u8-svg');
-      const W = 180, H = 96, ox = 20, oy = 12;
-      const cw = W / b, ch = H / d;
+      const W = 180, H = 94, ox = 20, oy = 11, cw = W / b, ch = H / d;
       let s = '';
       for (let r = 0; r < d; r++) {
         for (let col = 0; col < b; col++) {
@@ -899,6 +1556,7 @@
     }
     u8Show(2, 3, 3, 4);
 
+    // ===== 9단원 =====
     let u9Shape = 'tri', u9Anim = 'none';
     function u9Set(sh) { u9Shape = sh; u9Anim = 'none'; u9Draw(); }
     function u9Flip() { u9Anim = (u9Anim === 'flip' ? 'none' : 'flip'); u9Draw(); }
@@ -918,8 +1576,7 @@
         <line x1="110" y1="8" x2="110" y2="102" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
         <polygon points="${st.pts}" fill="rgba(59,130,246,0.18)" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
         <g ${tr}><polygon points="${st.pts}" fill="rgba(37,99,235,0.45)" stroke="#1d4ed8" stroke-width="2.5"/></g>
-        <circle cx="110" cy="55" r="3.5" fill="#dc2626"/>
-      `;
+        <circle cx="110" cy="55" r="3.5" fill="#dc2626"/>`;
       let msg = `<b>${st.name}</b>: 선대칭 ${st.symL ? '✅ O' : '❌ X'} · 점대칭 ${st.symP ? '✅ O' : '❌ X'}`;
       if (u9Anim === 'flip') msg += st.symL ? '<br/><span class="ok">접었더니 완벽히 겹쳐요! (선대칭도형!)</span>' : '<br/><span class="no">어라! 접었더니 삐져나와요! (선대칭 아님!)</span>';
       if (u9Anim === 'rot') msg += st.symP ? '<br/><span class="ok">180° 돌렸더니 똑같이 겹쳐요! (점대칭도형!)</span>' : '<br/><span class="no">180° 돌렸더니 거꾸로 뒤집혔어요! (점대칭 아님!)</span>';
@@ -927,9 +1584,9 @@
     }
     u9Draw();
 
+    // ===== 10단원 =====
     function u10() {
-      const a = +document.getElementById('u10-a').value;
-      const b = +document.getElementById('u10-b').value;
+      const a = +document.getElementById('u10-a').value, b = +document.getElementById('u10-b').value;
       document.getElementById('u10-av').textContent = (a / 10).toFixed(1);
       document.getElementById('u10-bv').textContent = (b / 10).toFixed(1);
       let s = '';
@@ -942,12 +1599,13 @@
       document.getElementById('u10-svg').innerHTML = s;
       const prod = (a * b / 100).toFixed(2).replace(/0$/, '');
       document.getElementById('u10-out').innerHTML =
-        `<b>0.${a} × 0.${b}</b> = 100칸 중 <b>${a*b}칸</b> = <b class="ok">${prod}</b>! (소수점 왼쪽 2칸 점프!)`;
+        `<b>0.${a} × 0.${b}</b> = ${a}/10 × ${b}/10 = 100칸 중 <b>${a*b}칸</b> = <b class="ok">${prod}</b>!`;
     }
     document.getElementById('u10-a').addEventListener('input', u10);
     document.getElementById('u10-b').addEventListener('input', u10);
     u10();
 
+    // ===== 11단원 =====
     function u11Mode(net) {
       const svg = document.getElementById('u11-svg');
       if (!net) {
@@ -957,9 +1615,8 @@
           <polygon points="155,38 188,16 188,76 155,98" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.2"/>
           <line x1="98" y1="16" x2="98" y2="76" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
           <line x1="98" y1="76" x2="188" y2="76" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
-          <line x1="65" y1="98" x2="98" y2="76" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
-        `;
-        document.getElementById('u11-out').innerHTML = '<b>📦 겨냥도:</b> 보이는 모서리(파란 실선) <b>9개</b> + 안 보이는 모서리(빨간 점선) <b>3개</b> = 총 12개!';
+          <line x1="65" y1="98" x2="98" y2="76" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>`;
+        document.getElementById('u11-out').innerHTML = '<b>📦 겨냥도:</b> 보이는 모서리(실선) <b>9개</b> + 뒤에 가려진 모서리(점선) <b>3개</b> = 총 12개!';
       } else {
         svg.innerHTML = `
           <rect x="65" y="10" width="32" height="32" fill="#fde68a" stroke="#1e293b" stroke-width="1.8"/>
@@ -968,14 +1625,14 @@
           <rect x="97" y="42" width="32" height="32" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.8"/>
           <rect x="129" y="42" width="32" height="32" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.8"/>
           <rect x="65" y="74" width="32" height="32" fill="#fde68a" stroke="#1e293b" stroke-width="1.8"/>
-          <text x="172" y="48" font-size="11" font-weight="800" fill="#475569">같은 색끼리</text>
-          <text x="172" y="66" font-size="11" font-weight="800" fill="#1d4ed8">평행한 마주보는 면!</text>
-        `;
-        document.getElementById('u11-out').innerHTML = '<b>✂️ 전개도:</b> 같은 색끼리 접었을 때 마주 보는 <b>평행한 면 3쌍</b>(총 6면)이 돼요!';
+          <text x="170" y="48" font-size="11" font-weight="800" fill="#475569">같은 색끼리</text>
+          <text x="170" y="66" font-size="11" font-weight="800" fill="#1d4ed8">평행한 마주보는 면!</text>`;
+        document.getElementById('u11-out').innerHTML = '<b>✂️ 전개도:</b> 접었을 때 같은 색끼리 마주 보는 <b>평행한 면 3쌍</b>(총 6면)이 돼요!';
       }
     }
     u11Mode(false);
 
+    // ===== 12단원 =====
     let u12Flat = false;
     function u12Avg() {
       u12Flat = !u12Flat;
@@ -983,13 +1640,13 @@
       document.getElementById('u12-bars').innerHTML = vals.map((v, i) => `
         <div class="avg-col">
           <div class="avg-val">${v}</div>
-          <div class="avg-bar" style="height:${v * 7.5}px;"></div>
+          <div class="avg-bar" style="height:${v * 7.2}px;"></div>
           <div style="font-size:11px; color:#64748b;">${i+1}일차</div>
         </div>`).join('');
       document.getElementById('u12-ab').textContent = u12Flat ? '↩️ 원래대로' : '✨ 평평하게 고르기!';
       document.getElementById('u12-aout').innerHTML = u12Flat
-        ? '<b class="ok">평균 = (6+10+8+12) ÷ 4 = 9문제!</b> 높이가 똑같이 9로 평평해졌어요!'
-        : '들쭉날쭉한 막대를 버튼 눌러 평평하게 만들어 봐요!';
+        ? '<b class="ok">평균 = (6+10+8+12) ÷ 4 = 9문제!</b> 높이가 똑같이 9로 공평해졌어요!'
+        : '들쭉날쭉한 막대를 버튼 눌러 공평하게 평평히 만들어 봐요!';
     }
     u12Flat = true; u12Avg();
 
@@ -998,12 +1655,13 @@
       let win = 0;
       for (let i = 0; i < 10; i++) if (Math.random() < p) win++;
       document.getElementById('u12-sout').innerHTML =
-        `<b>🎡 ${which} 회전판 10번 실험 결과:</b> 🎉 <b>${win}번 당첨!</b> (이론 가능성: <b>${which === 'A' ? '1/4' : '1/2'}</b>)<br/>`
-        + `<span style="font-size:12px; color:#475569;">여러 번 돌려 보면 B판(1/2)이 A판(1/4)보다 훨씬 자주 당첨돼요!</span>`;
+        `<b>🎡 ${which} 회전판 10번 실험:</b> 🎉 <b>${win}번 당첨!</b> (이론 가능성: <b>${which === 'A' ? '1/4' : '1/2'}</b>)<br/>`
+        + `<span style="font-size:12px; color:#475569;">실험 자료를 모아 보면 B판(1/2)이 A판(1/4)보다 당첨 가능성이 훨씬 높아요!</span>`;
     }
 
     // 초기 실행
     renderUnitTabs();
+    renderConceptCards();
     renderQuizzes();
     updateTopScore();
   </script>
