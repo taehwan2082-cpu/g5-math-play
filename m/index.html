@@ -3,89 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>M의 초5 수학 원리 놀이터</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🚀 M의 초5 수학 탐험대 (2022 개정 전 12단원)" />
+  <meta property="og:description" content="M 전용 우주 수학 탐험대! 1~2학기 12단원 원리 실험실 + 36문제 + 별 도장판 + EBS·교육청 무료 자료" />
+  <meta property="og:url" content="https://taehwan2082-cpu.github.io/g5-math-play/m/" />
+  <title>🚀 M의 초5 수학 탐험대 (2022 개정)</title>
   <style>
+    :root {
+      --acc: #2563eb;
+      --acc-dark: #1d4ed8;
+      --acc-soft: #eff6ff;
+      --acc-border: #bfdbfe;
+      --grad: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+    }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: #f4f6fb; color: #1e293b;
-      padding-bottom: 84px;
+      background: #f4f7fb; color: #0f172a;
+      padding-bottom: 88px;
     }
-    .wrap { max-width: 480px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 500px; margin: 0 auto; padding: 12px 14px; }
     .topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
-      border-bottom: 1px solid #e2e8f0;
-      padding: 10px 14px;
+      position: sticky; top: 0; z-index: 30;
+      background: var(--grad); color: #fff;
+      padding: 11px 14px;
+      box-shadow: 0 3px 12px rgba(15,23,42,0.12);
     }
-    .topbar-inner { max-width: 480px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .title { font-size: 16px; font-weight: 800; color: #0f172a; }
-    .badge { display: inline-block; background: #2563eb; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
-    .score-pill { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
-    .card {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
-      padding: 16px; margin-bottom: 12px;
-      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    .topbar-inner { max-width: 500px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .kid-chip {
+      background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.4);
+      padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800;
     }
+    .title { font-size: 16px; font-weight: 900; letter-spacing: -0.3px; }
+    .score-pill {
+      background: #fff; color: var(--acc-dark); border: none;
+      font-size: 12px; font-weight: 900; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .sem-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: #fff; padding: 6px; border-radius: 14px;
+      border: 1px solid #e2e8f0; margin-bottom: 10px;
+    }
+    .sem-btn {
+      min-height: 42px; border-radius: 10px; border: none;
+      background: transparent; color: #475569; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .sem-btn.active { background: var(--acc); color: #fff; box-shadow: 0 2px 8px rgba(15,23,42,0.15); }
     .unit-scroll {
-      display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px;
+      display: flex; gap: 7px; overflow-x: auto; padding: 2px 0 10px;
       scrollbar-width: none;
     }
     .unit-scroll::-webkit-scrollbar { display: none; }
     .u-tab {
-      flex: 0 0 auto; padding: 10px 14px; border-radius: 12px;
+      flex: 0 0 auto; padding: 9px 13px; border-radius: 12px;
       border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
-      font-size: 13px; font-weight: 800; cursor: pointer;
+      font-size: 13px; font-weight: 800; cursor: pointer; position: relative;
     }
-    .u-tab.active { background: #2563eb; color: #fff; border-color: #2563eb; box-shadow: 0 3px 8px rgba(37,99,235,0.25); }
-    h2 { margin: 0 0 8px; font-size: 17px; color: #0f172a; }
-    .sub { font-size: 13px; color: #64748b; margin: 0 0 12px; line-height: 1.45; }
+    .u-tab.active { background: var(--acc); color: #fff; border-color: var(--acc); }
+    .u-tab .u-star { margin-left: 4px; font-size: 11px; }
+    .card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 18px;
+      padding: 16px; margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .std-tag {
+      display: inline-block; background: var(--acc-soft); color: var(--acc-dark);
+      border: 1px solid var(--acc-border); font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
+    }
+    h2 { margin: 0 0 6px; font-size: 17px; color: #0f172a; line-height: 1.35; }
+    .sub { font-size: 13px; color: #64748b; margin: 0 0 12px; line-height: 1.48; }
     .btn {
-      width: 100%; min-height: 46px; border-radius: 12px; border: 1.5px solid #cbd5e1;
-      background: #f8fafc; color: #1e293b; font-size: 14px; font-weight: 800;
-      cursor: pointer; padding: 10px 12px; transition: transform 0.08s;
+      width: 100%; min-height: 44px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+      background: #f8fafc; color: #1e293b; font-size: 13px; font-weight: 800;
+      cursor: pointer; padding: 8px 10px; transition: transform 0.08s;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: #2563eb; color: #fff; border-color: #2563eb; }
-    .btn-green { background: #16a34a; color: #fff; border-color: #16a34a; }
-    .btn-red { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--acc); color: #fff; border-color: var(--acc); }
+    .btn-soft { background: var(--acc-soft); color: var(--acc-dark); border-color: var(--acc-border); }
     .row { display: flex; gap: 8px; }
     .row > * { flex: 1; }
     .box {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
-      padding: 12px; font-size: 14px; line-height: 1.5;
+      padding: 12px; font-size: 13.5px; line-height: 1.5;
     }
     .ok { color: #15803d; }
     .no { color: #dc2626; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; }
-    input[type="range"] { width: 100%; height: 28px; accent-color: #2563eb; }
+    input[type="range"] { width: 100%; height: 28px; accent-color: var(--acc); }
     .quiz-card {
       background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px;
-      padding: 15px; margin-bottom: 12px;
+      padding: 15px; margin-bottom: 11px;
     }
-    .quiz-q { font-size: 16px; font-weight: 800; margin-bottom: 12px; color: #0f172a; }
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .lvl-badge { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: #475569; }
+    .hint-btn {
+      border: 1px solid #fde68a; background: #fefce8; color: #a16207;
+      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; cursor: pointer;
+    }
+    .hint-box {
+      background: #fefce8; border: 1px dashed #facc15; color: #854d0e;
+      border-radius: 10px; padding: 8px 10px; font-size: 12.5px; margin-bottom: 10px;
+    }
+    .quiz-q { font-size: 15.5px; font-weight: 800; margin-bottom: 12px; color: #0f172a; line-height: 1.45; }
     .opt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .opt-btn {
       min-height: 48px; border-radius: 12px; border: 2px solid #cbd5e1;
-      background: #f8fafc; color: #0f172a; font-size: 15px; font-weight: 800; cursor: pointer;
+      background: #f8fafc; color: #0f172a; font-size: 14px; font-weight: 800; cursor: pointer;
+      padding: 6px 4px; word-break: keep-all;
     }
     .opt-btn.picked-ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
     .opt-btn.picked-no { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
-    .fb { margin-top: 10px; font-size: 13px; line-height: 1.45; min-height: 18px; }
+    .fb { margin-top: 10px; font-size: 13px; line-height: 1.45; min-height: 16px; }
     .hidden { display: none !important; }
     .cookie-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-    .plate { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 5px 8px; font-size: 13px; }
-    .bar-grid { display: grid; gap: 4px; height: 34px; margin: 6px 0; }
+    .plate { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 5px 8px; font-size: 12.5px; }
+    .bar-grid { display: grid; gap: 4px; height: 32px; margin: 6px 0; }
     .bar-cell { border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; }
     .bar-blue { background: #3b82f6; border-color: #2563eb; }
     .bar-green { background: #22c55e; border-color: #16a34a; }
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: #fff; border-top: 1px solid #e2e8f0;
-      padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-top: 1px solid #e2e8f0;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
     }
-    .bottom-inner { max-width: 480px; margin: 0 auto; display: flex; gap: 8px; }
+    .bottom-inner { max-width: 500px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .nav-btn {
+      min-height: 42px; border-radius: 11px; border: 1.5px solid #e2e8f0;
+      background: #f8fafc; color: #334155; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .nav-btn.active { background: var(--acc); color: #fff; border-color: var(--acc); }
     .hist-item {
       border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px;
       margin-bottom: 8px; background: #fff; font-size: 13px;
@@ -94,51 +147,72 @@
     .hist-item.right { border-left: 4px solid #16a34a; background: #f0fdf4; }
     .name-input {
       width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1;
-      font-size: 14px; font-weight: 700; margin-bottom: 8px;
+      font-size: 14px; font-weight: 800; margin-bottom: 8px;
     }
     .progress-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0; }
-    .progress-fill { height: 100%; background: #2563eb; transition: width 0.25s; }
+    .progress-fill { height: 100%; background: var(--acc); transition: width 0.25s; }
+    .stamp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .stamp {
+      border: 1px solid #e2e8f0; border-radius: 10px; padding: 7px 4px; text-align: center;
+      font-size: 11px; font-weight: 800; background: #f8fafc; color: #64748b;
+    }
+    .stamp.done { background: var(--acc-soft); border-color: var(--acc-border); color: var(--acc-dark); }
+    .link-card {
+      display: block; text-decoration: none; color: inherit;
+      border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px 14px;
+      margin-bottom: 9px; background: #fff;
+    }
+    .link-card:active { background: var(--acc-soft); }
+    .link-title { font-size: 14.5px; font-weight: 900; color: var(--acc-dark); margin-bottom: 3px; }
+    .link-desc { font-size: 12.5px; color: #475569; line-height: 1.45; }
+    .pill-mini {
+      display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px;
+      border-radius: 999px; background: #dcfce7; color: #166534; margin-right: 5px;
+    }
+    .pill-reg { background: #fef3c7; color: #92400e; }
+    .avg-bars { display: flex; align-items: flex-end; justify-content: space-around; height: 120px; padding: 10px 8px 0; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; margin: 8px 0; }
+    .avg-col { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 48px; }
+    .avg-bar { width: 32px; background: var(--acc); border-radius: 8px 8px 0 0; transition: height 0.35s; }
+    .avg-val { font-size: 12px; font-weight: 900; }
   </style>
 </head>
 <body>
-  <!-- 상단 고정 바 -->
   <div class="topbar">
     <div class="topbar-inner">
-      <div>
-        <span class="badge">M · 초5 수학</span>
-        <span class="title">원리 놀이터 🎮</span>
+      <div class="brand">
+        <span class="kid-chip">🚀 M 전용</span>
+        <span class="title">초5 수학 탐험대</span>
       </div>
-      <button class="score-pill" onclick="openReview()">📊 <span id="top-score">0</span>/12 기록</button>
+      <button class="score-pill" onclick="switchView('review')">⭐ <span id="top-score">0</span>/36</button>
     </div>
   </div>
 
   <div class="wrap">
-    <!-- ================= 학습 화면 ================= -->
+    <!-- ================= 1. 탐험(학습) 화면 ================= -->
     <div id="view-play">
-      <!-- 단원 가로 스크롤 탭 -->
-      <div class="unit-scroll" id="unit-tabs">
-        <button class="u-tab active" data-u="1">1. 혼합계산 🏪</button>
-        <button class="u-tab" data-u="2">2. 약수·배수 🍪</button>
-        <button class="u-tab" data-u="3">3. 규칙·대응 🎰</button>
-        <button class="u-tab" data-u="4">4. 약분·통분 🍕</button>
-        <button class="u-tab" data-u="5">5. 분수덧뺄 🍰</button>
-        <button class="u-tab" data-u="6">6. 다각형넓이 ✂️</button>
+      <div class="sem-bar">
+        <button id="sem-1" class="sem-btn active" onclick="setSem(1)">📘 1학기 (1~6단원)</button>
+        <button id="sem-2" class="sem-btn" onclick="setSem(2)">📗 2학기 (7~12단원)</button>
       </div>
+
+      <div class="unit-scroll" id="unit-tabs"></div>
 
       <!-- 1단원 -->
       <div id="u-1" class="u-panel">
         <div class="card">
-          <h2>🏪 왜 곱셈을 먼저 할까?</h2>
+          <span class="std-tag">5-1 · [6수01-01] 자연수의 혼합 계산</span>
+          <h2>🏪 편의점 영수증 & 괄호 마법</h2>
           <p class="sub">떡볶이 1개(3,000원) + 삼각김밥 2개(1,500원×2)</p>
-          <div class="row" style="margin-bottom:10px;">
+          <div class="row" style="margin-bottom:8px;">
             <button class="btn" onclick="u1('w')">❌ 앞에서부터</button>
             <button class="btn btn-primary" onclick="u1('r')">✅ 곱셈 먼저!</button>
+            <button class="btn btn-soft" onclick="u1('p')">👑 괄호 마법</button>
           </div>
           <div id="u1-out" class="box"></div>
-          <div class="row" style="margin-top:10px; text-align:center; font-size:12px;">
-            <div class="box"><b>👑 1등</b><br/>( ) 괄호</div>
-            <div class="box"><b>⚔️ 2등</b><br/>× ÷ 앞에서</div>
-            <div class="box"><b>🚶 3등</b><br/>+ - 앞에서</div>
+          <div class="row" style="margin-top:8px; text-align:center; font-size:12px;">
+            <div class="box"><b>👑 1등</b><br/>( ) 소괄호</div>
+            <div class="box"><b>⚔️ 2등</b><br/>× ÷ 앞부터</div>
+            <div class="box"><b>🚶 3등</b><br/>+ - 앞부터</div>
           </div>
         </div>
         <div id="q-1"></div>
@@ -147,9 +221,10 @@
       <!-- 2단원 -->
       <div id="u-2" class="u-panel hidden">
         <div class="card">
-          <h2>🍪 쿠키 12개 나눠 주기 (약수)</h2>
+          <span class="std-tag">5-1 · [6수01-04~05] 약수와 배수</span>
+          <h2>🍪 쿠키 12개 나눠 주기 (약수 체험)</h2>
           <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:800;">
-            <span>친구 몇 명?</span><span id="u2-cnt" style="color:#2563eb;">4명</span>
+            <span>친구 몇 명?</span><span id="u2-cnt" style="color:var(--acc);">4명</span>
           </div>
           <input id="u2-sl" type="range" min="1" max="12" value="4" />
           <div id="u2-plates" class="cookie-wrap"></div>
@@ -161,7 +236,8 @@
       <!-- 3단원 -->
       <div id="u-3" class="u-panel hidden">
         <div class="card">
-          <h2>🎰 마법 자판기 (규칙과 대응)</h2>
+          <span class="std-tag">5-1 · [6수02-01] 규칙과 대응</span>
+          <h2>🎰 마법 자판기 (□와 △ 대응식)</h2>
           <div class="row" style="margin-bottom:10px;">
             <button class="btn" style="font-size:12px;" onclick="u3Mode(0)">🚲 바퀴(×2)</button>
             <button class="btn" style="font-size:12px;" onclick="u3Mode(1)">👦 형(+3)</button>
@@ -170,7 +246,7 @@
           <input id="u3-sl" type="range" min="1" max="20" value="3" />
           <div class="row" style="text-align:center; align-items:center; margin-top:6px;">
             <div class="box">넣는 수 □<div id="u3-a" class="mono" style="font-size:22px;">3</div></div>
-            <div id="u3-mid" style="font-size:13px; font-weight:800; color:#2563eb;">→ ×2 →</div>
+            <div id="u3-mid" style="font-size:13px; font-weight:900; color:var(--acc);">→ ×2 →</div>
             <div class="box">결과 △<div id="u3-b" class="mono ok" style="font-size:22px;">6</div></div>
           </div>
           <div id="u3-eq" style="text-align:center; margin-top:8px; font-size:13px;" class="mono"></div>
@@ -181,13 +257,14 @@
       <!-- 4단원 -->
       <div id="u-4" class="u-panel hidden">
         <div class="card">
+          <span class="std-tag">5-1 · [6수01-06~07] 약분과 통분</span>
           <h2>🍕 피자를 쪼개도 양은 똑같아요!</h2>
           <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800;">
-            <span>조각 쪼개기</span><span id="u4-f" class="mono" style="color:#2563eb;">1 / 2</span>
+            <span>조각 쪼개기</span><span id="u4-f" class="mono" style="color:var(--acc);">1 / 2</span>
           </div>
           <input id="u4-sl" type="range" min="1" max="4" value="1" />
           <div style="text-align:center; margin:8px 0;">
-            <svg id="u4-svg" width="150" height="150" viewBox="0 0 150 150"></svg>
+            <svg id="u4-svg" width="146" height="146" viewBox="0 0 150 150"></svg>
           </div>
           <div id="u4-txt" class="box"></div>
         </div>
@@ -197,6 +274,7 @@
       <!-- 5단원 -->
       <div id="u-5" class="u-panel hidden">
         <div class="card">
+          <span class="std-tag">5-1 · [6수01-08] 분수의 덧셈과 뺄셈</span>
           <h2>🍰 1/2 + 1/3 통분 합체기</h2>
           <div class="row" style="margin-bottom:10px;">
             <button class="btn" onclick="u5(false)">통분 전</button>
@@ -210,342 +288,706 @@
       <!-- 6단원 -->
       <div id="u-6" class="u-panel hidden">
         <div class="card">
+          <span class="std-tag">5-1 · [6수03-11~14] 다각형의 둘레와 넓이</span>
           <h2>✂️ 잘라 붙이면 다 직사각형!</h2>
           <div class="box" style="margin-bottom:10px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <b>① 평행사변형 (7×4)</b>
-              <button id="u6-pb" class="score-pill" onclick="u6P()">✂️ 잘라 붙이기</button>
+              <button id="u6-pb" class="hint-btn" onclick="u6P()">✂️ 잘라 붙이기</button>
             </div>
-            <svg id="u6-psvg" viewBox="0 0 220 90" style="width:100%; height:90px;"></svg>
+            <svg id="u6-psvg" viewBox="0 0 220 88" style="width:100%; height:88px;"></svg>
             <div id="u6-pt" style="font-size:13px; color:#475569;"></div>
           </div>
           <div class="box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <b>② 삼각형 (8×5÷2)</b>
-              <button id="u6-tb" class="score-pill" onclick="u6T()">➕ 하나 더!</button>
+              <button id="u6-tb" class="hint-btn" onclick="u6T()">➕ 하나 더!</button>
             </div>
-            <svg id="u6-tsvg" viewBox="0 0 220 90" style="width:100%; height:90px;"></svg>
+            <svg id="u6-tsvg" viewBox="0 0 220 88" style="width:100%; height:88px;"></svg>
             <div id="u6-tt" style="font-size:13px; color:#475569;"></div>
           </div>
         </div>
         <div id="q-6"></div>
       </div>
+
+      <!-- 7단원 (5-2 1단원) -->
+      <div id="u-7" class="u-panel hidden">
+        <div class="card">
+          <span class="std-tag">5-2 · [6수01-02~03] 수의 범위와 어림하기</span>
+          <h2>🎢 롤러코스터 키 130 cm 수직선 실험</h2>
+          <p class="sub">버튼을 눌러 <b>130 cm인 친구</b>가 탈 수 있는지 확인해 봐요!</p>
+          <div class="row" style="margin-bottom:8px;">
+            <button class="btn btn-primary" style="font-size:12px;" onclick="u7Range('ge')">이상 ●→</button>
+            <button class="btn" style="font-size:12px;" onclick="u7Range('gt')">초과 ○→</button>
+            <button class="btn" style="font-size:12px;" onclick="u7Range('le')">←● 이하</button>
+            <button class="btn" style="font-size:12px;" onclick="u7Range('lt')">←○ 미만</button>
+          </div>
+          <svg id="u7-svg" viewBox="0 0 300 66" style="width:100%; height:66px; background:#fff; border-radius:10px; border:1px solid #e2e8f0;"></svg>
+          <div id="u7-out" class="box" style="margin-top:8px;"></div>
+        </div>
+        <div id="q-7"></div>
+      </div>
+
+      <!-- 8단원 (5-2 2단원) -->
+      <div id="u-8" class="u-panel hidden">
+        <div class="card">
+          <span class="std-tag">5-2 · [6수01-09] 분수의 곱셈</span>
+          <h2>🍫 초콜릿 격자 곱셈 실험실</h2>
+          <p class="sub">가로 분수와 세로 분수가 <b>겹치는 진한 칸</b>이 바로 정답!</p>
+          <div class="row" style="margin-bottom:8px;">
+            <button class="btn btn-primary" onclick="u8Show(2,3,3,4)">2/3 × 3/4</button>
+            <button class="btn" onclick="u8Show(1,2,2,3)">1/2 × 2/3</button>
+            <button class="btn" onclick="u8Show(2,3,3,5)">2/3 × 3/5</button>
+          </div>
+          <div style="text-align:center;">
+            <svg id="u8-svg" viewBox="0 0 220 120" style="width:100%; max-width:260px; height:120px;"></svg>
+          </div>
+          <div id="u8-out" class="box"></div>
+        </div>
+        <div id="q-8"></div>
+      </div>
+
+      <!-- 9단원 (5-2 3단원) -->
+      <div id="u-9" class="u-panel hidden">
+        <div class="card">
+          <span class="std-tag">5-2 · [6수03-01~02] 합동과 대칭</span>
+          <h2>🦋 선대칭(접기) vs 점대칭(180° 회전)</h2>
+          <div class="row" style="margin-bottom:8px;">
+            <button class="btn btn-primary" style="font-size:12px;" onclick="u9Set('tri')">▲ 정삼각형</button>
+            <button class="btn" style="font-size:12px;" onclick="u9Set('para')">▱ 평행사변형</button>
+            <button class="btn" style="font-size:12px;" onclick="u9Set('sq')">■ 정사각형</button>
+          </div>
+          <div style="text-align:center; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:6px;">
+            <svg id="u9-svg" viewBox="0 0 220 110" style="width:100%; max-width:240px; height:110px;"></svg>
+          </div>
+          <div class="row" style="margin:8px 0;">
+            <button class="btn btn-soft" onclick="u9Flip()">📄 접어 보기 (선대칭)</button>
+            <button class="btn btn-soft" onclick="u9Rot()">🌀 180° 돌리기 (점대칭)</button>
+          </div>
+          <div id="u9-out" class="box"></div>
+        </div>
+        <div id="q-9"></div>
+      </div>
+
+      <!-- 10단원 (5-2 4단원) -->
+      <div id="u-10" class="u-panel hidden">
+        <div class="card">
+          <span class="std-tag">5-2 · [6수01-13] 소수의 곱셈</span>
+          <h2>🔬 100칸 모눈종이 소수점 점프!</h2>
+          <div class="row" style="font-size:13px; font-weight:800;">
+            <div>가로: <span id="u10-av" style="color:var(--acc);">0.4</span><input id="u10-a" type="range" min="1" max="9" value="4" /></div>
+            <div>세로: <span id="u10-bv" style="color:#16a34a;">0.3</span><input id="u10-b" type="range" min="1" max="9" value="3" /></div>
+          </div>
+          <div style="text-align:center; margin:4px 0;">
+            <svg id="u10-svg" width="160" height="160" viewBox="0 0 100 100" style="border:1.5px solid #94a3b8; border-radius:6px;"></svg>
+          </div>
+          <div id="u10-out" class="box"></div>
+        </div>
+        <div id="q-10"></div>
+      </div>
+
+      <!-- 11단원 (5-2 5단원) -->
+      <div id="u-11" class="u-panel hidden">
+        <div class="card">
+          <span class="std-tag">5-2 · [6수03-03~04] 직육면체</span>
+          <h2>📦 택배 상자 겨냥도 ↔ 전개도 변신!</h2>
+          <div class="row" style="margin-bottom:8px;">
+            <button class="btn btn-primary" onclick="u11Mode(false)">📦 겨냥도 (실선9·점선3)</button>
+            <button class="btn" onclick="u11Mode(true)">✂️ 전개도 펼치기 (6면)</button>
+          </div>
+          <div style="text-align:center; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:6px;">
+            <svg id="u11-svg" viewBox="0 0 240 120" style="width:100%; max-width:260px; height:120px;"></svg>
+          </div>
+          <div id="u11-out" class="box" style="margin-top:8px;"></div>
+        </div>
+        <div id="q-11"></div>
+      </div>
+
+      <!-- 12단원 (5-2 6단원) -->
+      <div id="u-12" class="u-panel hidden">
+        <div class="card">
+          <span class="std-tag">5-2 · [6수04-01, 04~06] 평균과 가능성</span>
+          <h2>🎲 평균 평평하게 고르기 & 회전판 실험!</h2>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <b style="font-size:13.5px;">① 4일 풀이 수 [6, 10, 8, 12]</b>
+            <button id="u12-ab" class="hint-btn" onclick="u12Avg()">✨ 평평하게 고르기!</button>
+          </div>
+          <div id="u12-bars" class="avg-bars"></div>
+          <div id="u12-aout" class="box" style="margin-bottom:10px;"></div>
+
+          <b style="font-size:13.5px;">② 2022 개정 가능성 실험 (10번 돌리기!)</b>
+          <div class="row" style="margin:8px 0;">
+            <button class="btn" onclick="u12Spin('A')">🎡 A판 (당첨 1/4)</button>
+            <button class="btn btn-primary" onclick="u12Spin('B')">🎡 B판 (당첨 1/2)</button>
+          </div>
+          <div id="u12-sout" class="box">어느 회전판이 더 잘 당첨될까? 직접 10번 돌려 확인해 봐요!</div>
+        </div>
+        <div id="q-12"></div>
+      </div>
     </div>
 
-    <!-- ================= 풀이 기록 & 결과 화면 ================= -->
+    <!-- ================= 2. 내 기록 & 도장판 화면 ================= -->
     <div id="view-review" class="hidden">
       <div class="card">
-        <h2>📊 M의 수학 풀이 기록표</h2>
-        <input id="kid-name" class="name-input" value="M" placeholder="이름" />
+        <h2>🚀 M의 초5 수학 기록표</h2>
+        <input id="kid-name" class="name-input" value="M" placeholder="이름 입력" />
         <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:800;">
-          <span>진행률: <span id="rev-done">0</span>/12문제</span>
-          <span style="color:#2563eb;">맞힌 문제: <span id="rev-ok">0</span>개</span>
+          <span>도전: <span id="rev-done">0</span>/36문제</span>
+          <span style="color:var(--acc);">정답: <span id="rev-ok">0</span>개 ⭐</span>
         </div>
         <div class="progress-bar"><div id="rev-bar" class="progress-fill" style="width:0%"></div></div>
-        <div class="row" style="margin-top:10px;">
-          <button class="btn btn-primary" onclick="copyReport()">📋 결과 복사(카톡용)</button>
-          <button class="btn" onclick="resetAll()">🔄 처음부터 다시</button>
+        <div id="stamp-grid" class="stamp-grid"></div>
+        <div class="row" style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="shareReport()">💬 카톡으로 결과 보내기</button>
+          <button class="btn btn-soft" onclick="copyReport()">📋 글 복사</button>
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn" onclick="resetAll()">🔄 기록 초기화</button>
         </div>
         <div id="copy-msg" style="font-size:12px; color:#15803d; margin-top:6px; text-align:center;"></div>
       </div>
 
       <div class="row" style="margin-bottom:10px;">
-        <button id="f-all" class="btn btn-primary" style="min-height:40px; font-size:13px;" onclick="setFilter('all')">전체 기록</button>
-        <button id="f-wrong" class="btn" style="min-height:40px; font-size:13px;" onclick="setFilter('wrong')">❌ 틀린 것만</button>
+        <button id="f-all" class="btn btn-primary" style="min-height:40px;" onclick="setFilter('all')">전체 기록</button>
+        <button id="f-wrong" class="btn" style="min-height:40px;" onclick="setFilter('wrong')">❌ 틀린 문제만</button>
       </div>
-
       <div id="review-list"></div>
+    </div>
+
+    <!-- ================= 3. 검증된 무료 공공 자료 화면 ================= -->
+    <div id="view-links" class="hidden">
+      <div class="card">
+        <span class="std-tag">2026년 12월 팩트체크 완료</span>
+        <h2>🌐 EBS · 전국 국공립 초5 무료 수학</h2>
+        <p class="sub">돈 안 내고 바로 공부할 수 있는 국가·시도교육청 공식 사이트만 엄선했어요!</p>
+
+        <a class="link-card" href="https://www.ebsmath.co.kr" target="_blank" rel="noopener">
+          <div class="link-title"><span class="pill-mini">바로체험</span> EBSMath (초5 수학 개념 영상·웹툰·게임)</div>
+          <div class="link-desc">초5 1·2학기 전 단원 원리를 애니메이션·게임으로 쉽고 재밌게!</div>
+        </a>
+        <a class="link-card" href="https://primary.ebs.co.kr" target="_blank" rel="noopener">
+          <div class="link-title"><span class="pill-mini">무료강의</span> EBS 초등 (2022 개정 만점왕 · 단원평가)</div>
+          <div class="link-desc">무료 가입만으로 초5 수학 개념·교과서·단원평가 강의 100% 무료!</div>
+        </a>
+        <a class="link-card" href="https://www.toctocmath.kr" target="_blank" rel="noopener">
+          <div class="link-title"><span class="pill-mini">AI무료</span> 똑똑! 수학탐험대 (교육부 · KERIS)</div>
+          <div class="link-desc">2026년 2022 개정 5~6학년 학습지·정답지 PDF & AI 맞춤 게임!</div>
+        </a>
+        <a class="link-card" href="https://www.basics.go.kr" target="_blank" rel="noopener">
+          <div class="link-title"><span class="pill-mini">진단·PDF</span> 국가기초학력지원포털 (구 배이스캠프 통합)</div>
+          <div class="link-desc">부족한 단원 진단검사 + 보정 학습지(PDF·eBook·동영상) 무료!</div>
+        </a>
+        <a class="link-card" href="https://www.algeomath.kr" target="_blank" rel="noopener">
+          <div class="link-title"><span class="pill-mini">디지털교구</span> 알지오매스 키즈 (한국과학창의재단)</div>
+          <div class="link-desc">다각형 넓이·선대칭·점대칭·직육면체 3D 전개도를 손으로 직접 조작!</div>
+        </a>
+        <a class="link-card" href="https://cls.edunet.net" target="_blank" rel="noopener">
+          <div class="link-title"><span class="pill-mini">17개시도</span> e학습터 (교육부 · KERIS)</div>
+          <div class="link-desc">전국 시도교육청 공동 초5 단원별 강의·평가 문항·학습 자료!</div>
+        </a>
+        <a class="link-card" href="https://s-iam.sen.go.kr" target="_blank" rel="noopener">
+          <div class="link-title"><span class="pill-mini">PDF공개</span> 서울시교육청 학습진단성장센터</div>
+          <div class="link-desc">기초학습 자료실 ‘기초수학 5+’ 워크북 PDF 누구나 무료 다운로드!</div>
+        </a>
+        <a class="link-card" href="https://www.youtube.com/results?search_query=%EA%B2%BD%EB%B6%81+%EC%98%A8%ED%95%99%EA%B5%90+%EC%B4%885+%EC%88%98%ED%95%99" target="_blank" rel="noopener">
+          <div class="link-title"><span class="pill-mini">비로그인</span> 경북교육청 온학교 (초5 수학 무료 수업)</div>
+          <div class="link-desc">현직 초등 선생님들의 실시간·다시보기 강의를 로그인 없이 바로!</div>
+        </a>
+        <div class="box" style="margin-top:8px; font-size:12px;">
+          <b>🗺️ 우리 지역 교육청 플랫폼</b><br/>
+          경기 <b>하이러닝</b>(hi.goe.go.kr) · 부산 <b>BASS</b>(bass.pen.go.kr) · 대구 <b>에듀나비</b>(edunavi.kr) · 충북 <b>다채움</b>(dachaum.or.kr) · 충남 <b>온채움</b> · 경남 <b>아이톡톡</b> · 제주 <b>바당</b>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <a class="btn btn-soft" style="text-align:center; text-decoration:none; line-height:26px;" href="../index.html">👯 쌍둥이 허브</a>
+          <a class="btn" style="text-align:center; text-decoration:none; line-height:26px;" href="./science.html">🔬 M 과학실</a>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- 하단 고정 네비게이션 -->
   <div class="bottom-nav">
     <div class="bottom-inner">
-      <button id="nav-play" class="btn btn-primary" onclick="openPlay()">🎮 놀이터 풀기</button>
-      <button id="nav-rev" class="btn" onclick="openReview()">📊 내가 푼 기록 보기</button>
+      <button id="nav-play" class="nav-btn active" onclick="switchView('play')">🎮 놀이터</button>
+      <button id="nav-review" class="nav-btn" onclick="switchView('review')">📊 기록·도장</button>
+      <button id="nav-links" class="nav-btn" onclick="switchView('links')">🌐 무료자료</button>
     </div>
   </div>
 
   <script>
-    // ===== 12문제 (파이썬 100% 검산 완료) =====
-    const QUIZZES = [
-      { id:'1-1', u:1, uName:'1단원 혼합계산', q:'32 - 14 + 7 = ?', opts:['11','25','21'], ans:1, exp:'덧셈·뺄셈은 앞에서부터! 32 - 14 = 18 → 18 + 7 = 25' },
-      { id:'1-2', u:1, uName:'1단원 혼합계산', q:'36 ÷ 9 × 3 = ?', opts:['12','4','9'], ans:0, exp:'곱셈·나눗셈도 앞에서부터! 36 ÷ 9 = 4 → 4 × 3 = 12' },
-      { id:'2-1', u:2, uName:'2단원 약수·배수', q:'24와 36의 최대공약수는?', opts:['6','12','18'], ans:1, exp:'둘 다 나누어떨어지는 가장 큰 수는 12!' },
-      { id:'2-2', u:2, uName:'2단원 약수·배수', q:'8분 A버스, 12분 B버스! 첫 동시 출발은?', opts:['16분','24분','36분'], ans:1, exp:'8과 12의 최소공배수 = 24분!' },
-      { id:'3-1', u:3, uName:'3단원 규칙·대응', q:'문어 1마리 다리 8개! 7마리 다리는?', opts:['48개','56개','64개'], ans:1, exp:'△ = □ × 8 → 7 × 8 = 56개' },
-      { id:'3-2', u:3, uName:'3단원 규칙·대응', q:'100쪽 책에서 37쪽 읽으면 남은 쪽수는?', opts:['63쪽','73쪽','53쪽'], ans:0, exp:'100 - 37 = 63쪽' },
-      { id:'4-1', u:4, uName:'4단원 약분·통분', q:'18/24을 기약분수로 약분하면?', opts:['2/3','3/4','4/5'], ans:1, exp:'최대공약수 6으로 나누면 3/4!' },
-      { id:'4-2', u:4, uName:'4단원 약분·통분', q:'5/8과 7/12 중 더 큰 분수는?', opts:['5/8','7/12','같다'], ans:0, exp:'24로 통분하면 15/24 > 14/24 → 5/8이 더 커요!' },
-      { id:'5-1', u:5, uName:'5단원 분수덧뺄', q:'1/4 + 2/5 = ?', opts:['3/9','13/20','11/20'], ans:1, exp:'20으로 통분: 5/20 + 8/20 = 13/20' },
-      { id:'5-2', u:5, uName:'5단원 분수덧뺄', q:'5/6 - 1/4 = ?', opts:['4/2','7/12','5/12'], ans:1, exp:'12로 통분: 10/12 - 3/12 = 7/12' },
-      { id:'6-1', u:6, uName:'6단원 다각형넓이', q:'밑변 10cm, 높이 7cm 삼각형 넓이는?', opts:['70cm²','35cm²','17cm²'], ans:1, exp:'10 × 7 ÷ 2 = 35 cm²' },
-      { id:'6-2', u:6, uName:'6단원 다각형넓이', q:'3 m²는 몇 cm²일까요?', opts:['300','3,000','30,000'], ans:2, exp:'1 m² = 10,000 cm² → 30,000 cm²!' }
+    const KID_ID = "M";
+    const STORE_KEY = "g5_math_2026_M";
+    const QUIZZES = [{"id": "1-1", "sem": 1, "u": 1, "uName": "1. 혼합계산", "lvl": "기본", "q": "32 - 14 + 7 = ?", "opts": ["11", "25", "21"], "ans": 1, "hint": "덧셈과 뺄셈은 힘이 같아요! 무조건 앞에서부터 차례대로!", "exp": "32 - 14 = 18 → 18 + 7 = 25"}, {"id": "1-2", "sem": 1, "u": 1, "uName": "1. 혼합계산", "lvl": "기본", "q": "36 ÷ 9 × 3 = ?", "opts": ["4", "12", "9"], "ans": 1, "hint": "곱셈과 나눗셈도 힘이 같아요! 앞에서부터 계산해요.", "exp": "36 ÷ 9 = 4 → 4 × 3 = 12"}, {"id": "1-3", "sem": 1, "u": 1, "uName": "1. 혼합계산", "lvl": "응용", "q": "50 - (4 + 5) × 4 + 12 ÷ 3 = ?", "opts": ["18", "26", "10"], "ans": 0, "hint": "1등 소괄호(4+5) → 2등 곱셈·나눗셈 → 3등 덧셈·뺄셈!", "exp": "① 4+5=9 ② 9×4=36, 12÷3=4 ③ 50-36+4 = 18"}, {"id": "2-1", "sem": 1, "u": 2, "uName": "2. 약수·배수", "lvl": "기본", "q": "16의 약수는 모두 몇 개일까요?", "opts": ["5개", "4개", "6개"], "ans": 0, "hint": "16을 나누어떨어지게 하는 수를 짝지어 찾아봐요! (1×16, 2×8, 4×4)", "exp": "16의 약수는 1, 2, 4, 8, 16으로 모두 5개!"}, {"id": "2-2", "sem": 1, "u": 2, "uName": "2. 약수·배수", "lvl": "핵심", "q": "24와 36의 최대공약수는?", "opts": ["12", "18", "6"], "ans": 0, "hint": "24와 36을 둘 다 나누어떨어지게 하는 가장 큰 수를 찾아요!", "exp": "공약수는 1, 2, 3, 4, 6, 12 → 최대공약수는 12!"}, {"id": "2-3", "sem": 1, "u": 2, "uName": "2. 약수·배수", "lvl": "실생활", "q": "8분마다 A버스, 12분마다 B버스! 동시 출발 후 첫 재만남은?", "opts": ["24분 뒤", "16분 뒤", "36분 뒤"], "ans": 0, "hint": "8의 배수(8, 16, 24...)와 12의 배수(12, 24...) 중 처음 겹치는 수!", "exp": "8과 12의 최소공배수 = 24분 뒤!"}, {"id": "3-1", "sem": 1, "u": 3, "uName": "3. 규칙·대응", "lvl": "기본", "q": "문어 1마리 다리 8개! 문어 7마리의 다리는 모두 몇 개?", "opts": ["64개", "48개", "56개"], "ans": 2, "hint": "대응식: △(다리 수) = □(문어 수) × 8", "exp": "7 × 8 = 56개!"}, {"id": "3-2", "sem": 1, "u": 3, "uName": "3. 규칙·대응", "lvl": "실생활", "q": "100쪽 책에서 37쪽 읽으면 남은 쪽수는? (△ = 100 - □)", "opts": ["63쪽", "73쪽", "53쪽"], "ans": 0, "hint": "읽은 쪽수 + 남은 쪽수 = 100쪽이에요!", "exp": "100 - 37 = 63쪽!"}, {"id": "3-3", "sem": 1, "u": 3, "uName": "3. 규칙·대응", "lvl": "사고력", "q": "사각형 1개(성냥 4개), 2개(7개), 3개(10개)... 6개면 성냥은?", "opts": ["24개", "18개", "19개"], "ans": 2, "hint": "사각형이 1개 늘 때마다 3개씩 늘어나요! △ = □ × 3 + 1", "exp": "6 × 3 + 1 = 19개!"}, {"id": "4-1", "sem": 1, "u": 4, "uName": "4. 약분·통분", "lvl": "기본", "q": "18/24을 기약분수로 약분하면?", "opts": ["4/5", "2/3", "3/4"], "ans": 2, "hint": "분자 18과 분모 24의 최대공약수 6으로 나눠 보세요!", "exp": "18÷6 = 3, 24÷6 = 4 → 기약분수는 3/4!"}, {"id": "4-2", "sem": 1, "u": 4, "uName": "4. 약분·통분", "lvl": "핵심", "q": "3/5와 크기가 같고 분모가 20인 분수는?", "opts": ["15/20", "9/20", "12/20"], "ans": 2, "hint": "분모 5가 20이 되려면 ×4! 분자 3에도 똑같이 ×4!", "exp": "(3×4)/(5×4) = 12/20!"}, {"id": "4-3", "sem": 1, "u": 4, "uName": "4. 약분·통분", "lvl": "실생활", "q": "민수는 피자 5/8, 지수는 7/12을 먹었어요. 더 많이 먹은 사람은?", "opts": ["지수 (7/12)", "똑같다", "민수 (5/8)"], "ans": 2, "hint": "분모 8과 12의 최소공배수 24로 통분해서 비교해요!", "exp": "5/8 = 15/24, 7/12 = 14/24 → 15/24가 크므로 민수!"}, {"id": "5-1", "sem": 1, "u": 5, "uName": "5. 분수 덧·뺄", "lvl": "기본", "q": "1/4 + 2/5 = ?", "opts": ["13/20", "11/20", "3/9"], "ans": 0, "hint": "분모끼리 더하면 안 돼요! 먼저 20으로 통분!", "exp": "5/20 + 8/20 = 13/20!"}, {"id": "5-2", "sem": 1, "u": 5, "uName": "5. 분수 덧·뺄", "lvl": "기본", "q": "5/6 - 1/4 = ?", "opts": ["4/2", "7/12", "5/12"], "ans": 1, "hint": "6과 4의 최소공배수 12로 통분해 보세요!", "exp": "10/12 - 3/12 = 7/12!"}, {"id": "5-3", "sem": 1, "u": 5, "uName": "5. 분수 덧·뺄", "lvl": "실생활", "q": "우유 1과 1/2 L 중 아침에 2/3 L를 마셨어요. 남은 우유는?", "opts": ["5/6 L", "2/3 L", "1과 1/6 L"], "ans": 0, "hint": "1과 1/2 = 3/2 = 9/6, 2/3 = 4/6로 통분해 빼 보세요!", "exp": "9/6 - 4/6 = 5/6 L!"}, {"id": "6-1", "sem": 1, "u": 6, "uName": "6. 다각형 넓이", "lvl": "기본", "q": "밑변 10 cm, 높이 7 cm인 삼각형의 넓이는?", "opts": ["17 cm²", "70 cm²", "35 cm²"], "ans": 2, "hint": "삼각형은 평행사변형의 딱 절반! (밑변 × 높이 ÷ 2)", "exp": "10 × 7 ÷ 2 = 35 cm²!"}, {"id": "6-2", "sem": 1, "u": 6, "uName": "6. 다각형 넓이", "lvl": "핵심", "q": "윗변 5 cm, 아랫변 9 cm, 높이 6 cm 사다리꼴 넓이는?", "opts": ["42 cm²", "28 cm²", "84 cm²"], "ans": 0, "hint": "사다리꼴 넓이 = (윗변 + 아랫변) × 높이 ÷ 2", "exp": "(5 + 9) × 6 ÷ 2 = 14 × 6 ÷ 2 = 42 cm²!"}, {"id": "6-3", "sem": 1, "u": 6, "uName": "6. 다각형 넓이", "lvl": "단위", "q": "3 m²는 몇 cm²일까요?", "opts": ["300 cm²", "3,000 cm²", "30,000 cm²"], "ans": 2, "hint": "1 m = 100 cm이므로 1 m² = 100 × 100 = 10,000 cm²!", "exp": "3 × 10,000 = 30,000 cm²!"}, {"id": "7-1", "sem": 2, "u": 7, "uName": "7. 수의 범위·어림", "lvl": "기본", "q": "25 이상 30 미만인 자연수는 모두 몇 개일까요?", "opts": ["5개", "6개", "4개"], "ans": 0, "hint": "이상은 포함(●), 미만은 제외(○)예요! 25부터 세어 봐요.", "exp": "25, 26, 27, 28, 29로 모두 5개!"}, {"id": "7-2", "sem": 2, "u": 7, "uName": "7. 수의 범위·어림", "lvl": "핵심", "q": "1,654를 반올림하여 백의 자리까지 나타내면?", "opts": ["1,650", "1,600", "1,700"], "ans": 2, "hint": "백의 자리 바로 아래(십의 자리) 숫자가 5이면 올릴까, 버릴까?", "exp": "십의 자리가 5(5 이상)이므로 올려서 1,700!"}, {"id": "7-3", "sem": 2, "u": 7, "uName": "7. 수의 범위·어림", "lvl": "실생활", "q": "사탕 1봉지에 10개! 친구 34명에게 1개씩 주려면 최소 몇 봉지?", "opts": ["5봉지 (50개)", "3봉지 (30개)", "4봉지 (40개)"], "ans": 2, "hint": "3봉지만 사면 4명이 못 먹어요! 올림을 써야 해요!", "exp": "34를 십의 자리까지 올림하면 40개 → 최소 4봉지!"}, {"id": "8-1", "sem": 2, "u": 8, "uName": "8. 분수의 곱셈", "lvl": "기본", "q": "2/3 × 3/5 = ?", "opts": ["2/5", "1/3", "5/8"], "ans": 0, "hint": "곱하기 전에 분자의 3과 분모의 3을 대각선 약분 쓱싹!", "exp": "3끼리 약분하면 바로 2/5!"}, {"id": "8-2", "sem": 2, "u": 8, "uName": "8. 분수의 곱셈", "lvl": "핵심", "q": "1과 1/2 × 2와 2/3 = ?", "opts": ["4", "3", "2와 1/3"], "ans": 0, "hint": "대분수는 먼저 가분수로 변신! (3/2 × 8/3)", "exp": "3/2 × 8/3 → 3끼리 약분, 8÷2 = 4!"}, {"id": "8-3", "sem": 2, "u": 8, "uName": "8. 분수의 곱셈", "lvl": "실생활", "q": "주스 2와 1/4 L 중 2/3를 마셨어요. 마신 주스는 몇 L?", "opts": ["1과 1/2 L", "3/4 L", "1과 1/4 L"], "ans": 0, "hint": "2와 1/4 = 9/4로 고치고 2/3를 곱해 보세요!", "exp": "9/4 × 2/3 = 3/2 = 1과 1/2 L!"}, {"id": "9-1", "sem": 2, "u": 9, "uName": "9. 합동과 대칭", "lvl": "기본", "q": "정사각형의 대칭축은 모두 몇 개일까요?", "opts": ["2개", "8개", "4개"], "ans": 2, "hint": "가로, 세로, 그리고 대각선 두 줄까지 접어 보세요!", "exp": "가로 1 + 세로 1 + 대각선 2 = 총 4개!"}, {"id": "9-2", "sem": 2, "u": 9, "uName": "9. 합동과 대칭", "lvl": "핵심", "q": "선대칭도형에서 한 대응점~대칭축이 6 cm이면 두 대응점 사이는?", "opts": ["18 cm", "12 cm", "6 cm"], "ans": 1, "hint": "대칭축을 중심으로 양쪽 거리가 똑같아요!", "exp": "6 cm + 6 cm = 12 cm!"}, {"id": "9-3", "sem": 2, "u": 9, "uName": "9. 합동과 대칭", "lvl": "함정", "q": "점대칭도형이지만 선대칭도형은 아닌 도형은?", "opts": ["정사각형", "평행사변형", "정삼각형"], "ans": 1, "hint": "접으면 엇갈리지만, 180° 빙글 돌리면 딱 겹치는 도형!", "exp": "평행사변형은 점대칭 O, 선대칭 X! (정삼각형은 반대!)"}, {"id": "10-1", "sem": 2, "u": 10, "uName": "10. 소수의 곱셈", "lvl": "기본", "q": "0.4 × 0.8 = ?", "opts": ["0.032", "3.2", "0.32"], "ans": 2, "hint": "4×8=32에서 소수점 아래 자릿수(1+1=2칸) 왼쪽 점프!", "exp": "32에서 왼쪽 2칸 → 0.32!"}, {"id": "10-2", "sem": 2, "u": 10, "uName": "10. 소수의 곱셈", "lvl": "핵심", "q": "1.25 × 0.4 = ?", "opts": ["0.5", "0.05", "5"], "ans": 0, "hint": "125×4=500, 소수점 3칸 점프 후 끝의 0은 생략!", "exp": "0.500에서 끝 0을 지우면 0.5!"}, {"id": "10-3", "sem": 2, "u": 10, "uName": "10. 소수의 곱셈", "lvl": "실생활", "q": "1 m 무게가 1.6 kg인 쇠막대 0.5 m의 무게는?", "opts": ["3.2 kg", "0.8 kg", "0.08 kg"], "ans": 1, "hint": "0.5는 딱 절반이에요! 1.6 × 0.5 = ?", "exp": "1.6 × 0.5 = 0.80 → 0.8 kg!"}, {"id": "11-1", "sem": 2, "u": 11, "uName": "11. 직육면체", "lvl": "기본", "q": "직육면체의 면 + 모서리 + 꼭짓점 개수의 합은?", "opts": ["28", "24", "26"], "ans": 2, "hint": "면 6개, 모서리 12개, 꼭짓점 8개를 모두 더해 봐요!", "exp": "6 + 12 + 8 = 26!"}, {"id": "11-2", "sem": 2, "u": 11, "uName": "11. 직육면체", "lvl": "핵심", "q": "정육면체 모든 모서리 길이 합이 72 cm! 한 모서리는?", "opts": ["8 cm", "6 cm", "12 cm"], "ans": 1, "hint": "정육면체는 길이가 같은 모서리가 12개 있어요!", "exp": "72 ÷ 12 = 6 cm!"}, {"id": "11-3", "sem": 2, "u": 11, "uName": "11. 직육면체", "lvl": "응용", "q": "가로 8 cm, 세로 5 cm, 높이 4 cm 직육면체의 모든 모서리 합은?", "opts": ["160 cm", "34 cm", "68 cm"], "ans": 2, "hint": "가로·세로·높이가 각각 4개씩! (8 + 5 + 4) × 4", "exp": "17 × 4 = 68 cm!"}, {"id": "12-1", "sem": 2, "u": 12, "uName": "12. 평균·가능성", "lvl": "기본", "q": "국어 85, 수학 95, 과학 90, 사회 90점의 평균은?", "opts": ["92점", "90점", "88점"], "ans": 1, "hint": "4과목 점수를 모두 더해서 4로 나누어 보세요!", "exp": "(85+95+90+90) ÷ 4 = 360 ÷ 4 = 90점!"}, {"id": "12-2", "sem": 2, "u": 12, "uName": "12. 평균·가능성", "lvl": "핵심", "q": "4명 평균 키 145 cm! 3명이 142, 148, 144 cm면 나머지 1명은?", "opts": ["144 cm", "146 cm", "145 cm"], "ans": 1, "hint": "4명 키의 총합 = 145 × 4 = 580 cm에서 3명 합을 빼요!", "exp": "580 - (142+148+144) = 580 - 434 = 146 cm!"}, {"id": "12-3", "sem": 2, "u": 12, "uName": "12. 평균·가능성", "lvl": "판단", "q": "빨간 공 3개, 파란 공 3개 주머니에서 빨간 공이 나올 가능성은?", "opts": ["0", "1", "1/2"], "ans": 2, "hint": "빨강과 파랑 개수가 똑같으면 '반반이다' → 수로 얼마?", "exp": "반반이므로 수로 1/2!"}];
+    const UNITS = [
+      {u:1, sem:1, label:"1. 혼합계산 🏪"},
+      {u:2, sem:1, label:"2. 약수·배수 🍪"},
+      {u:3, sem:1, label:"3. 규칙·대응 🎰"},
+      {u:4, sem:1, label:"4. 약분·통분 🍕"},
+      {u:5, sem:1, label:"5. 분수 덧·뺄 🍰"},
+      {u:6, sem:1, label:"6. 다각형 넓이 ✂️"},
+      {u:7, sem:2, label:"7. 수범위·어림 🎢"},
+      {u:8, sem:2, label:"8. 분수 곱셈 🍫"},
+      {u:9, sem:2, label:"9. 합동·대칭 🦋"},
+      {u:10, sem:2, label:"10. 소수 곱셈 🔬"},
+      {u:11, sem:2, label:"11. 직육면체 📦"},
+      {u:12, sem:2, label:"12. 평균·가능성 🎲"}
     ];
 
-    const STORE_KEY = 'edu_g5_math_records_M_v1';
+    let curSem = 1;
+    let curUnit = 1;
+    let reviewFilter = 'all';
     let records = {};
     try { records = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch(e) { records = {}; }
-    let reviewFilter = 'all';
 
     function save() {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(records)); } catch(e) {}
-      updateHeaderScore();
+      updateTopScore();
+      renderUnitTabs();
     }
-    function updateHeaderScore() {
+    function updateTopScore() {
       const okCnt = Object.values(records).filter(r => r.ok).length;
       document.getElementById('top-score').textContent = okCnt;
     }
 
-    // 단원 탭 전환
-    document.querySelectorAll('.u-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const u = btn.dataset.u;
-        document.querySelectorAll('.u-tab').forEach(b => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.u-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'u-' + u));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    function setSem(sem) {
+      curSem = sem;
+      document.getElementById('sem-1').classList.toggle('active', sem === 1);
+      document.getElementById('sem-2').classList.toggle('active', sem === 2);
+      const firstU = sem === 1 ? 1 : 7;
+      selectUnit(firstU);
+    }
+
+    function renderUnitTabs() {
+      const wrap = document.getElementById('unit-tabs');
+      const list = UNITS.filter(x => x.sem === curSem);
+      wrap.innerHTML = list.map(x => {
+        const qs = QUIZZES.filter(q => q.u === x.u);
+        const ok = qs.filter(q => records[q.id] && records[q.id].ok).length;
+        const star = ok === qs.length ? '⭐' : (ok > 0 ? ok + '/' + qs.length : '');
+        return `<button class="u-tab ${curUnit === x.u ? 'active' : ''}" onclick="selectUnit(${x.u})">${x.label}${star ? '<span class="u-star">'+star+'</span>' : ''}</button>`;
+      }).join('');
+    }
+
+    function selectUnit(u) {
+      curUnit = u;
+      document.querySelectorAll('.u-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'u-' + u));
+      renderUnitTabs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchView(v) {
+      ['play','review','links'].forEach(k => {
+        document.getElementById('view-' + k).classList.toggle('hidden', k !== v);
+        document.getElementById('nav-' + k).classList.toggle('active', k === v);
       });
-    });
-
-    // 화면 전환 (놀이터 vs 기록표)
-    function openPlay() {
-      document.getElementById('view-play').classList.remove('hidden');
-      document.getElementById('view-review').classList.add('hidden');
-      document.getElementById('nav-play').className = 'btn btn-primary';
-      document.getElementById('nav-rev').className = 'btn';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function openReview() {
-      document.getElementById('view-play').classList.add('hidden');
-      document.getElementById('view-review').classList.remove('hidden');
-      document.getElementById('nav-play').className = 'btn';
-      document.getElementById('nav-rev').className = 'btn btn-primary';
-      renderReview();
+      if (v === 'review') renderReview();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 1단원
-    function u1(m) {
-      document.getElementById('u1-out').innerHTML = m === 'w'
-        ? '<div class="mono no">(3,000 + 1,500) × 2 = 9,000원?! 😱</div><div>떡볶이까지 2개 산 셈이 돼 버려요!</div>'
-        : '<div class="mono ok">3,000 + (1,500 × 2) = 6,000원! 🎉</div><div><b>곱셈(묶음)</b>을 먼저 풀어야 진짜 가격이 나와요!</div>';
-    }
-    u1('r');
-
-    // 2단원
-    function u2(n) {
-      document.getElementById('u2-cnt').textContent = n + '명';
-      const q = Math.floor(12 / n), r = 12 % n;
-      let html = '';
-      for (let i = 0; i < n; i++) html += `<span class="plate">${i+1}번: ${'🍪'.repeat(q)}</span>`;
-      if (r > 0) html += `<span class="plate no">남음 ${'🍪'.repeat(r)}</span>`;
-      document.getElementById('u2-plates').innerHTML = html;
-      document.getElementById('u2-res').innerHTML = r === 0
-        ? `<b class="ok">⭕ 12 ÷ ${n} = ${q} (남는 거 0!) → ${n}은 12의 약수!</b>`
-        : `<b class="no">❌ ${r}개 남았어요 → ${n}은 12의 약수 아님!</b>`;
-    }
-    document.getElementById('u2-sl').addEventListener('input', e => u2(+e.target.value));
-    u2(4);
-
-    // 3단원
-    const U3 = [
-      { mid:'→ ×2 →', fn:x=>x*2, eq:'△ = □ × 2', max:20 },
-      { mid:'→ +3 →', fn:x=>x+3, eq:'△ = □ + 3', max:20 },
-      { mid:'→ 100-□ →', fn:x=>100-x, eq:'△ = 100 - □', max:90 }
-    ];
-    let u3i = 0;
-    function u3Mode(i) {
-      u3i = i;
-      const sl = document.getElementById('u3-sl');
-      sl.max = U3[i].max;
-      if (+sl.value > U3[i].max) sl.value = 5;
-      u3Draw();
-    }
-    function u3Draw() {
-      const r = U3[u3i], x = +document.getElementById('u3-sl').value;
-      document.getElementById('u3-a').textContent = x;
-      document.getElementById('u3-b').textContent = r.fn(x);
-      document.getElementById('u3-mid').textContent = r.mid;
-      document.getElementById('u3-eq').textContent = '식: ' + r.eq;
-    }
-    document.getElementById('u3-sl').addEventListener('input', u3Draw);
-    u3Mode(0);
-
-    // 4단원
-    function u4(k) {
-      const den = 2 * k;
-      document.getElementById('u4-f').textContent = `${k} / ${den}`;
-      let svg = `<circle cx="75" cy="75" r="64" fill="#fff" stroke="#94a3b8" stroke-width="2"/>`;
-      svg += `<path d="M 75 11 A 64 64 0 0 0 75 139 Z" fill="#3b82f6" opacity="0.8"/>`;
-      for (let i = 0; i < den; i++) {
-        const a = (Math.PI * 2 * i) / den - Math.PI / 2;
-        svg += `<line x1="75" y1="75" x2="${75+64*Math.cos(a)}" y2="${75+64*Math.sin(a)}" stroke="#1e293b" stroke-width="1.5"/>`;
-      }
-      document.getElementById('u4-svg').innerHTML = svg;
-      document.getElementById('u4-txt').innerHTML = `<b>${den}조각 중 ${k}조각!</b> 조각을 더 잘게 잘라도 색칠된 양은 <b>똑같이 절반(1/2)</b>이에요!`;
-    }
-    document.getElementById('u4-sl').addEventListener('input', e => u4(+e.target.value));
-    u4(1);
-
-    // 5단원
-    function u5(on) {
-      document.getElementById('u5-out').innerHTML = !on
-        ? `<div><b>1/2</b></div><div class="bar-grid" style="grid-template-columns:repeat(2,1fr)"><div class="bar-cell bar-blue"></div><div class="bar-cell"></div></div>
-           <div><b>1/3</b></div><div class="bar-grid" style="grid-template-columns:repeat(3,1fr)"><div class="bar-cell bar-green"></div><div class="bar-cell"></div><div class="bar-cell"></div></div>
-           <div class="no"><b>❌ 조각 크기가 달라서 못 더해요!</b></div>`
-        : `<div><b>3/6 + 2/6 = 5/6</b></div>
-           <div class="bar-grid" style="grid-template-columns:repeat(6,1fr)">
-             <div class="bar-cell bar-blue"></div><div class="bar-cell bar-blue"></div><div class="bar-cell bar-blue"></div>
-             <div class="bar-cell bar-green"></div><div class="bar-cell bar-green"></div><div class="bar-cell"></div>
-           </div>
-           <div class="ok"><b>🎉 6조각으로 통분하니까 딱 5/6!</b></div>`;
-    }
-    u5(false);
-
-    // 6단원
-    let pOn = false, tOn = false;
-    function draw6P() {
-      document.getElementById('u6-psvg').innerHTML = !pOn
-        ? `<polygon points="55,10 185,10 155,75 25,75" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
-           <polygon points="55,10 55,75 25,75" fill="#fca5a5"/>
-           <line x1="55" y1="10" x2="55" y2="75" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>`
-        : `<rect x="55" y="10" width="130" height="65" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
-           <polygon points="185,10 185,75 155,75" fill="#86efac"/>`;
-      document.getElementById('u6-pt').textContent = !pOn ? '빨간 부분을 잘라 오른쪽에 붙이면?' : '🎉 직사각형 변신! 7 × 4 = 28';
-      document.getElementById('u6-pb').textContent = !pOn ? '✂️ 잘라 붙이기' : '↩️ 원래대로';
-    }
-    function u6P() { pOn = !pOn; draw6P(); }
-    function draw6T() {
-      document.getElementById('u6-tsvg').innerHTML = !tOn
-        ? `<polygon points="75,10 170,75 35,75" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>`
-        : `<polygon points="75,10 170,75 35,75" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
-           <polygon points="75,10 210,10 170,75" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3"/>`;
-      document.getElementById('u6-tt').textContent = !tOn ? '똑같은 삼각형을 하나 더 붙이면?' : '🎉 평행사변형(40)의 절반 = 20!';
-      document.getElementById('u6-tb').textContent = !tOn ? '➕ 하나 더!' : '↩️ 원래대로';
-    }
-    function u6T() { tOn = !tOn; draw6T(); }
-    draw6P(); draw6T();
-
-    // 퀴즈 렌더링 + 자동 기록 저장
+    // ===== 퀴즈 렌더링 =====
     function renderQuizzes() {
-      for (let u = 1; u <= 6; u++) document.getElementById('q-' + u).innerHTML = '';
-      QUIZZES.forEach(item => {
-        const rec = records[item.id];
-        const card = document.createElement('div');
-        card.className = 'quiz-card';
-        card.innerHTML = `<div class="quiz-q">🎯 ${item.q}</div><div class="opt-grid"></div><div class="fb"></div>`;
-        const grid = card.querySelector('.opt-grid');
-        const fb = card.querySelector('.fb');
-
-        item.opts.forEach((op, oi) => {
-          const b = document.createElement('button');
-          b.className = 'opt-btn';
-          b.textContent = op;
-          if (rec && rec.picked === oi) b.classList.add(rec.ok ? 'picked-ok' : 'picked-no');
-          b.addEventListener('click', () => {
-            const ok = oi === item.ans;
-            const prev = records[item.id];
-            records[item.id] = {
-              picked: oi,
-              pickedText: op,
-              firstPicked: prev ? prev.firstPicked : op,
-              firstOk: prev ? prev.firstOk : ok,
-              tries: prev ? prev.tries + 1 : 1,
-              ok,
-              time: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
-            };
-            save();
-            grid.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('picked-ok', 'picked-no'));
-            b.classList.add(ok ? 'picked-ok' : 'picked-no');
-            fb.innerHTML = ok
-              ? `<span class="ok"><b>🎉 정답!</b> ${item.exp}</span>`
-              : `<span class="no"><b>아쉬워요!</b> 힌트: ${item.exp}</span>`;
-          });
-          grid.appendChild(b);
-        });
-
-        if (rec) {
-          fb.innerHTML = rec.ok
-            ? `<span class="ok"><b>🎉 정답!</b> (내가 고른 답: ${rec.pickedText}) ${item.exp}</span>`
-            : `<span class="no"><b>❌ 틀림</b> (내가 고른 답: ${rec.pickedText}) ${item.exp}</span>`;
-        }
-        document.getElementById('q-' + item.u).appendChild(card);
-      });
+      for (let u = 1; u <= 12; u++) {
+        const box = document.getElementById('q-' + u);
+        const list = QUIZZES.filter(q => q.u === u);
+        box.innerHTML = list.map((q, idx) => {
+          const rec = records[q.id];
+          return `
+            <div class="quiz-card" id="card-${q.id}">
+              <div class="quiz-top">
+                <span class="lvl-badge">문제 ${idx+1} · ${q.lvl}</span>
+                <button class="hint-btn" onclick="toggleHint('${q.id}')">💡 힌트</button>
+              </div>
+              <div id="hint-${q.id}" class="hint-box hidden">💡 ${q.hint}</div>
+              <div class="quiz-q">${q.q}</div>
+              <div class="opt-grid">
+                ${q.opts.map((o, i) => {
+                  let cls = 'opt-btn';
+                  if (rec && rec.picked === i) cls += rec.ok ? ' picked-ok' : ' picked-no';
+                  return `<button class="${cls}" onclick="pick('${q.id}', ${i})">${o}</button>`;
+                }).join('')}
+              </div>
+              <div class="fb" id="fb-${q.id}">
+                ${rec ? (rec.ok
+                  ? '<span class="ok"><b>🎉 정답!</b> ' + q.exp + '</span>'
+                  : '<span class="no"><b>🤔 다시 도전!</b> 고른 답: ' + q.opts[rec.picked] + ' (힌트를 눌러봐요!)</span>') : ''}
+              </div>
+            </div>`;
+        }).join('');
+      }
     }
 
-    // 결과 기록 화면 렌더링
+    function toggleHint(id) {
+      document.getElementById('hint-' + id).classList.toggle('hidden');
+    }
+
+    function pick(id, idx) {
+      const q = QUIZZES.find(x => x.id === id);
+      const ok = (idx === q.ans);
+      const prev = records[id] || { tries: 0 };
+      records[id] = {
+        picked: idx,
+        pickedText: q.opts[idx],
+        ok: ok,
+        tries: (prev.tries || 0) + 1,
+        time: new Date().toLocaleTimeString('ko-KR', { hour:'2-digit', minute:'2-digit' })
+      };
+      save();
+      renderQuizzes();
+    }
+
+    // ===== 기록표 & 도장판 =====
     function setFilter(f) {
       reviewFilter = f;
-      document.getElementById('f-all').className = 'btn ' + (f === 'all' ? 'btn-primary' : '');
-      document.getElementById('f-wrong').className = 'btn ' + (f === 'wrong' ? 'btn-red' : '');
+      document.getElementById('f-all').className = f === 'all' ? 'btn btn-primary' : 'btn';
+      document.getElementById('f-wrong').className = f === 'wrong' ? 'btn btn-primary' : 'btn';
       renderReview();
     }
+
     function renderReview() {
       const done = Object.keys(records).length;
-      const okCnt = Object.values(records).filter(r => r.ok).length;
+      const ok = Object.values(records).filter(r => r.ok).length;
       document.getElementById('rev-done').textContent = done;
-      document.getElementById('rev-ok').textContent = okCnt;
+      document.getElementById('rev-ok').textContent = ok;
       document.getElementById('rev-bar').style.width = Math.round((done / QUIZZES.length) * 100) + '%';
 
-      const list = document.getElementById('review-list');
-      list.innerHTML = '';
-      let shown = 0;
-      QUIZZES.forEach(item => {
-        const rec = records[item.id];
-        if (!rec) return;
-        if (reviewFilter === 'wrong' && rec.ok && rec.firstOk) return;
-        shown++;
-        const div = document.createElement('div');
-        div.className = 'hist-item ' + (rec.ok ? 'right' : 'wrong');
-        const retryNote = (!rec.firstOk && rec.ok) ? ` <span class="no">(처음엔 '${rec.firstPicked}' 선택 → ${rec.tries}번 만에 정답!)</span>` : '';
-        div.innerHTML = `
-          <div style="display:flex; justify-content:space-between; color:#64748b; font-size:12px; margin-bottom:4px;">
-            <span><b>${item.uName}</b></span><span>${rec.time}</span>
+      document.getElementById('stamp-grid').innerHTML = UNITS.map(x => {
+        const qs = QUIZZES.filter(q => q.u === x.u);
+        const cnt = qs.filter(q => records[q.id] && records[q.id].ok).length;
+        const allOk = cnt === qs.length;
+        return `<div class="stamp ${allOk ? 'done' : ''}" onclick="jumpUnit(${x.u}, ${x.sem})">${x.u}단원<br/>${allOk ? '⭐완료!' : cnt + '/3'}</div>`;
+      }).join('');
+
+      const listEl = document.getElementById('review-list');
+      let items = QUIZZES.map(q => ({ q, r: records[q.id] })).filter(x => x.r);
+      if (reviewFilter === 'wrong') items = items.filter(x => !x.r.ok);
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="card" style="text-align:center; color:#64748b;">
+          ${reviewFilter === 'wrong' ? '🎉 틀린 문제가 없어요! 최고예요!' : '아직 푼 문제가 없어요. 놀이터에서 도전해 봐요!'}
+        </div>`;
+        return;
+      }
+      listEl.innerHTML = items.map(({ q, r }) => `
+        <div class="hist-item ${r.ok ? 'right' : 'wrong'}">
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:#64748b; margin-bottom:4px;">
+            <b>[${q.uName}]</b><span>${r.time} · ${r.tries}회 시도</span>
           </div>
-          <div style="font-weight:800; font-size:14px; margin-bottom:4px;">${rec.ok ? '⭕' : '❌'} ${item.q}</div>
-          <div>내가 고른 답: <b>${rec.pickedText}</b> / 정답: <b class="ok">${item.opts[item.ans]}</b>${retryNote}</div>
-          <div style="color:#475569; margin-top:4px; font-size:12px;">💡 ${item.exp}</div>`;
-        list.appendChild(div);
-      });
-      if (shown === 0) {
-        list.innerHTML = `<div class="card" style="text-align:center; color:#64748b;">${done === 0 ? '아직 푼 문제가 없어요! 놀이터에서 문제를 풀어 보세요 🎮' : '🎉 틀린 문제가 하나도 없어요! 최고예요!'}</div>`;
+          <div style="font-weight:800; margin-bottom:4px;">${q.q}</div>
+          <div>${r.ok
+            ? `<span class="ok"><b>✅ 정답 (${r.pickedText})</b></span>`
+            : `<span class="no"><b>❌ 오답 (고른 답: ${r.pickedText} / 정답: ${q.opts[q.ans]})</b></span>`}</div>
+          <div style="font-size:12px; color:#475569; margin-top:4px;">💡 ${q.exp}</div>
+        </div>`).join('');
+    }
+
+    function jumpUnit(u, sem) {
+      curSem = sem;
+      document.getElementById('sem-1').classList.toggle('active', sem === 1);
+      document.getElementById('sem-2').classList.toggle('active', sem === 2);
+      switchView('play');
+      selectUnit(u);
+    }
+
+    function buildReportText() {
+      const name = (document.getElementById('kid-name').value || KID_ID).trim();
+      const done = Object.keys(records).length;
+      const ok = Object.values(records).filter(r => r.ok).length;
+      const wrongs = QUIZZES.filter(q => records[q.id] && !records[q.id].ok);
+      let txt = `[🚀 ${name} - 2022 개정 초5 수학 탐험대]\n`;
+      txt += `풀이: ${done}/36문제 | 정답: ${ok}개 ⭐\n`;
+      if (wrongs.length) {
+        txt += `\n❌ 다시 볼 문제 (${wrongs.length}개):\n`;
+        wrongs.forEach(q => { txt += `- [${q.uName}] ${q.q} (정답: ${q.opts[q.ans]})\n`; });
+      } else if (done > 0) {
+        txt += `\n🎉 푼 문제 100% 전부 정답! 칭찬해 주세요!`;
+      }
+      txt += `\n🔗 https://taehwan2082-cpu.github.io/g5-math-play/m/`;
+      return txt;
+    }
+
+    function shareReport() {
+      const txt = buildReportText();
+      if (navigator.share) {
+        navigator.share({ title: '🚀 M의 초5 수학 탐험대 결과', text: txt })
+          .then(() => { document.getElementById('copy-msg').textContent = '✅ 공유 창을 열었어요! 카카오톡을 선택해 보내세요!'; })
+          .catch(() => copyReport());
+      } else {
+        copyReport();
       }
     }
 
     function copyReport() {
-      const kidLabel = 'M';
-      const name = document.getElementById('kid-name').value.trim() || kidLabel;
-      const today = new Date().toLocaleDateString('ko-KR');
-      const done = Object.keys(records).length;
-      const okCnt = Object.values(records).filter(r => r.ok).length;
-      let txt = `[${name} 초5 수학 놀이터 결과 - ${today}]\n총 ${done}/12문제 풀이 · 정답 ${okCnt}개\n`;
-      const wrongs = QUIZZES.filter(q => records[q.id] && (!records[q.id].ok || !records[q.id].firstOk));
-      if (wrongs.length) {
-        txt += '\n📌 다시 볼 문제:\n';
-        wrongs.forEach(q => {
-          const r = records[q.id];
-          txt += `- [${q.uName}] ${q.q} (처음 선택: ${r.firstPicked} / 정답: ${q.opts[q.ans]})\n`;
-        });
-      } else if (done > 0) {
-        txt += '\n🎉 푼 문제 전부 한 번에 정답!';
-      }
-      navigator.clipboard?.writeText(txt).then(() => {
-        document.getElementById('copy-msg').textContent = '✅ 복사 완료! 카톡에 바로 붙여넣기 하세요!';
-      }).catch(() => {
-        prompt('아래 결과를 복사하세요:', txt);
-      });
+      const txt = buildReportText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          document.getElementById('copy-msg').textContent = '✅ 복사 완료! 카톡 대화창에 바로 붙여넣기 하세요!';
+        }).catch(() => alert(txt));
+      } else { alert(txt); }
     }
 
     function resetAll() {
-      if (!confirm('지금까지 푼 기록을 모두 지우고 처음부터 다시 풀까요?')) return;
+      if (!confirm(KID_ID + '의 풀이 기록을 모두 초기화할까요?')) return;
       records = {};
       save();
       renderQuizzes();
       renderReview();
     }
 
+    // ===== 1~6단원 인터랙티브 실험실 =====
+    function u1(m) {
+      const el = document.getElementById('u1-out');
+      if (m === 'w') el.innerHTML = `<span class="no"><b>❌ 앞에서부터:</b> (3,000+1,500)×2 = <b>9,000원!</b><br/>떡볶이까지 2배로 계산됐어요!</span>`;
+      else if (m === 'r') el.innerHTML = `<span class="ok"><b>✅ 곱셈 먼저:</b> 3,000 + (1,500×2) = <b>6,000원!</b><br/>곱셈은 묶음이라 먼저 풀어야 해요!</span>`;
+      else el.innerHTML = `<span style="color:var(--acc-dark);"><b>👑 괄호 마법:</b><br/>• 36 - 12 ÷ 4 + 2 = <b>35</b><br/>• <b>(36 - 12)</b> ÷ 4 + 2 = 24 ÷ 4 + 2 = <b>8</b>!</span>`;
+    }
+    u1('r');
+
+    function u2() {
+      const n = +document.getElementById('u2-sl').value;
+      document.getElementById('u2-cnt').textContent = n + '명';
+      const q = Math.floor(12 / n), r = 12 % n;
+      let html = '';
+      for (let i = 1; i <= n; i++) html += `<div class="plate">접시${i} ${'🍪'.repeat(q)}</div>`;
+      if (r) html += `<div class="plate" style="border-color:#fca5a5;color:#dc2626;">남음 ${'🍪'.repeat(r)}</div>`;
+      document.getElementById('u2-plates').innerHTML = html;
+      document.getElementById('u2-res').innerHTML = r === 0
+        ? `<span class="ok"><b>🎉 12 ÷ ${n} = ${q}!</b> 딱 나누어떨어져요 → <b>${n}은 12의 약수!</b></span>`
+        : `<span class="no"><b>🤔 12 ÷ ${n} = ${q} 나머지 ${r}</b> → 약수가 아니에요!</span>`;
+    }
+    document.getElementById('u2-sl').addEventListener('input', u2);
+    u2();
+
+    let u3M = 0;
+    const u3Rules = [
+      { m: '→ ×2 →', f: x => x * 2, eq: '△ = □ × 2' },
+      { m: '→ +3 →', f: x => x + 3, eq: '△ = □ + 3' },
+      { m: '→ 100-□ →', f: x => 100 - x, eq: '△ = 100 - □' }
+    ];
+    function u3Mode(m) { u3M = m; u3(); }
+    function u3() {
+      const x = +document.getElementById('u3-sl').value, r = u3Rules[u3M];
+      document.getElementById('u3-a').textContent = x;
+      document.getElementById('u3-mid').textContent = r.m;
+      document.getElementById('u3-b').textContent = r.f(x);
+      document.getElementById('u3-eq').textContent = '대응식: ' + r.eq;
+    }
+    document.getElementById('u3-sl').addEventListener('input', u3);
+    u3();
+
+    function u4() {
+      const k = +document.getElementById('u4-sl').value, den = 2 * k;
+      document.getElementById('u4-f').textContent = k + ' / ' + den;
+      const svg = document.getElementById('u4-svg');
+      let s = `<circle cx="75" cy="75" r="68" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>`;
+      s += `<path d="M 75 75 L 75 7 A 68 68 0 0 1 75 143 Z" fill="#fb923c"/>`;
+      for (let i = 0; i < den; i++) {
+        const a = (i * 2 * Math.PI) / den - Math.PI / 2;
+        s += `<line x1="75" y1="75" x2="${75+68*Math.cos(a)}" y2="${75+68*Math.sin(a)}" stroke="#78350f" stroke-width="1.8"/>`;
+      }
+      svg.innerHTML = s;
+      document.getElementById('u4-txt').innerHTML = `<b>1/2 = ${k}/${den}</b> (분자·분모에 <b>×${k}</b>! 넓이는 똑같이 절반!)`;
+    }
+    document.getElementById('u4-sl').addEventListener('input', u4);
+    u4();
+
+    function u5(m) {
+      const el = document.getElementById('u5-out');
+      if (!m) {
+        el.innerHTML = `
+          <div><b>1/2</b> (2조각 중 1개)</div>
+          <div class="bar-grid" style="grid-template-columns:repeat(2,1fr);"><div class="bar-cell bar-blue"></div><div class="bar-cell"></div></div>
+          <div><b>1/3</b> (3조각 중 1개)</div>
+          <div class="bar-grid" style="grid-template-columns:repeat(3,1fr);"><div class="bar-cell bar-green"></div><div class="bar-cell"></div><div class="bar-cell"></div></div>
+          <div class="no" style="font-size:12.5px;">조각 크기가 달라서 바로 못 더해요!</div>`;
+      } else {
+        el.innerHTML = `
+          <div><b>3/6 + 2/6 = 5/6!</b> (6조각으로 통분!)</div>
+          <div class="bar-grid" style="grid-template-columns:repeat(6,1fr);">
+            <div class="bar-cell bar-blue"></div><div class="bar-cell bar-blue"></div><div class="bar-cell bar-blue"></div>
+            <div class="bar-cell bar-green"></div><div class="bar-cell bar-green"></div><div class="bar-cell"></div>
+          </div>
+          <div class="ok" style="font-size:12.5px;"><b>✅ 조각 크기가 같아져서 3 + 2 = 5조각(5/6)!</b></div>`;
+      }
+    }
+    u5(false);
+
+    let u6Ps = false, u6Ts = false;
+    function u6P() {
+      u6Ps = !u6Ps;
+      const svg = document.getElementById('u6-psvg');
+      svg.innerHTML = !u6Ps
+        ? `<polygon points="55,14 175,14 145,76 25,76" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><polygon points="25,76 55,14 55,76" fill="#fde047" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3"/>`
+        : `<rect x="55" y="14" width="120" height="62" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><polygon points="145,76 175,14 175,76" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>`;
+      document.getElementById('u6-pb').textContent = u6Ps ? '↩️ 원래대로' : '✂️ 잘라 붙이기';
+      document.getElementById('u6-pt').innerHTML = u6Ps ? '<b class="ok">직사각형 변신! 7 × 4 = 28 cm²</b>' : '왼쪽 노란 삼각형을 오른쪽으로 옮겨 봐요!';
+    }
+    function u6T() {
+      u6Ts = !u6Ts;
+      const svg = document.getElementById('u6-tsvg');
+      svg.innerHTML = !u6Ts
+        ? `<polygon points="40,76 155,76 80,14" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>`
+        : `<polygon points="40,76 155,76 80,14" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><polygon points="155,76 80,14 195,14" fill="#fef08a" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3"/>`;
+      document.getElementById('u6-tb').textContent = u6Ts ? '↩️ 하나 빼기' : '➕ 하나 더!';
+      document.getElementById('u6-tt').innerHTML = u6Ts ? '<b class="ok">평행사변형 완성! 절반이라 8 × 5 ÷ 2 = 20 cm²</b>' : '똑같은 삼각형을 뒤집어 붙여 봐요!';
+    }
+    u6Ps = true; u6P(); u6Ts = true; u6T();
+
+    // ===== 7~12단원 인터랙티브 실험실 (5-2) =====
+    function u7Range(mode) {
+      const svg = document.getElementById('u7-svg');
+      const isRight = (mode === 'ge' || mode === 'gt');
+      const inc = (mode === 'ge' || mode === 'le');
+      const cx = 150;
+      const lineX2 = isRight ? 285 : 15;
+      svg.innerHTML = `
+        <line x1="15" y1="36" x2="285" y2="36" stroke="#cbd5e1" stroke-width="3"/>
+        <line x1="${cx}" y1="36" x2="${lineX2}" y2="36" stroke="var(--acc)" stroke-width="6"/>
+        <circle cx="${cx}" cy="36" r="8" fill="${inc ? 'var(--acc)' : '#fff'}" stroke="var(--acc)" stroke-width="3"/>
+        <text x="50" y="57" font-size="11" fill="#64748b" font-weight="700">120</text>
+        <text x="137" y="57" font-size="12" fill="#0f172a" font-weight="900">130</text>
+        <text x="235" y="57" font-size="11" fill="#64748b" font-weight="700">140</text>
+      `;
+      const desc = {
+        ge: '<b class="ok">130 이상 (●→):</b> 130 <b>포함!</b> 딱 130 cm인 친구도 탑승 OK! 🎉',
+        gt: '<b class="no">130 초과 (○→):</b> 130 <b>제외!</b> 130보다 커야 타요 (130.1부터 OK)',
+        le: '<b class="ok">130 이하 (←●):</b> 130 <b>포함!</b> 130과 같거나 작은 수 모두 OK!',
+        lt: '<b class="no">130 미만 (←○):</b> 130 <b>제외!</b> 130보다 작은 수만 OK!'
+      };
+      document.getElementById('u7-out').innerHTML = desc[mode];
+    }
+    u7Range('ge');
+
+    function u8Show(a, b, c, d) {
+      const svg = document.getElementById('u8-svg');
+      const W = 180, H = 96, ox = 20, oy = 12;
+      const cw = W / b, ch = H / d;
+      let s = '';
+      for (let r = 0; r < d; r++) {
+        for (let col = 0; col < b; col++) {
+          const inA = col < a, inC = r < c;
+          let fill = '#f8fafc';
+          if (inA && inC) fill = '#7c2d12';
+          else if (inA) fill = '#fed7aa';
+          else if (inC) fill = '#bfdbfe';
+          s += `<rect x="${ox + col*cw}" y="${oy + r*ch}" width="${cw}" height="${ch}" fill="${fill}" stroke="#94a3b8" stroke-width="1.2"/>`;
+        }
+      }
+      svg.innerHTML = s;
+      const num = a * c, den = b * d;
+      const gcd = (x, y) => y ? gcd(y, x % y) : x;
+      const g = gcd(num, den);
+      document.getElementById('u8-out').innerHTML =
+        `<b>${a}/${b} × ${c}/${d}</b> = 전체 ${den}칸 중 겹친 진한 초콜릿 <b>${num}칸</b> = <b>${num}/${den}</b>`
+        + (g > 1 ? ` → 약분하면 <b class="ok">${num/g}/${den/g}</b>!` : '!');
+    }
+    u8Show(2, 3, 3, 4);
+
+    let u9Shape = 'tri', u9Anim = 'none';
+    function u9Set(sh) { u9Shape = sh; u9Anim = 'none'; u9Draw(); }
+    function u9Flip() { u9Anim = (u9Anim === 'flip' ? 'none' : 'flip'); u9Draw(); }
+    function u9Rot() { u9Anim = (u9Anim === 'rot' ? 'none' : 'rot'); u9Draw(); }
+    function u9Draw() {
+      const svg = document.getElementById('u9-svg');
+      const shapes = {
+        tri: { pts: '110,16 62,92 158,92', symL: true, symP: false, name: '정삼각형' },
+        para: { pts: '75,24 165,24 145,86 55,86', symL: false, symP: true, name: '평행사변형' },
+        sq: { pts: '75,20 145,20 145,90 75,90', symL: true, symP: true, name: '정사각형' }
+      };
+      const st = shapes[u9Shape];
+      let tr = '';
+      if (u9Anim === 'flip') tr = 'transform="translate(220,0) scale(-1,1)"';
+      if (u9Anim === 'rot') tr = 'transform="rotate(180 110 55)"';
+      svg.innerHTML = `
+        <line x1="110" y1="8" x2="110" y2="102" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <polygon points="${st.pts}" fill="rgba(59,130,246,0.18)" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+        <g ${tr}><polygon points="${st.pts}" fill="rgba(37,99,235,0.45)" stroke="#1d4ed8" stroke-width="2.5"/></g>
+        <circle cx="110" cy="55" r="3.5" fill="#dc2626"/>
+      `;
+      let msg = `<b>${st.name}</b>: 선대칭 ${st.symL ? '✅ O' : '❌ X'} · 점대칭 ${st.symP ? '✅ O' : '❌ X'}`;
+      if (u9Anim === 'flip') msg += st.symL ? '<br/><span class="ok">접었더니 완벽히 겹쳐요! (선대칭도형!)</span>' : '<br/><span class="no">어라! 접었더니 삐져나와요! (선대칭 아님!)</span>';
+      if (u9Anim === 'rot') msg += st.symP ? '<br/><span class="ok">180° 돌렸더니 똑같이 겹쳐요! (점대칭도형!)</span>' : '<br/><span class="no">180° 돌렸더니 거꾸로 뒤집혔어요! (점대칭 아님!)</span>';
+      document.getElementById('u9-out').innerHTML = msg;
+    }
+    u9Draw();
+
+    function u10() {
+      const a = +document.getElementById('u10-a').value;
+      const b = +document.getElementById('u10-b').value;
+      document.getElementById('u10-av').textContent = (a / 10).toFixed(1);
+      document.getElementById('u10-bv').textContent = (b / 10).toFixed(1);
+      let s = '';
+      for (let r = 0; r < 10; r++) {
+        for (let c = 0; c < 10; c++) {
+          const hit = (c < a && r < b);
+          s += `<rect x="${c*10}" y="${r*10}" width="10" height="10" fill="${hit ? 'var(--acc)' : '#fff'}" stroke="#e2e8f0" stroke-width="0.6"/>`;
+        }
+      }
+      document.getElementById('u10-svg').innerHTML = s;
+      const prod = (a * b / 100).toFixed(2).replace(/0$/, '');
+      document.getElementById('u10-out').innerHTML =
+        `<b>0.${a} × 0.${b}</b> = 100칸 중 <b>${a*b}칸</b> = <b class="ok">${prod}</b>! (소수점 왼쪽 2칸 점프!)`;
+    }
+    document.getElementById('u10-a').addEventListener('input', u10);
+    document.getElementById('u10-b').addEventListener('input', u10);
+    u10();
+
+    function u11Mode(net) {
+      const svg = document.getElementById('u11-svg');
+      if (!net) {
+        svg.innerHTML = `
+          <polygon points="65,38 155,38 155,98 65,98" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+          <polygon points="65,38 98,16 188,16 155,38" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.2"/>
+          <polygon points="155,38 188,16 188,76 155,98" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.2"/>
+          <line x1="98" y1="16" x2="98" y2="76" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="98" y1="76" x2="188" y2="76" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="65" y1="98" x2="98" y2="76" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+        `;
+        document.getElementById('u11-out').innerHTML = '<b>📦 겨냥도:</b> 보이는 모서리(파란 실선) <b>9개</b> + 안 보이는 모서리(빨간 점선) <b>3개</b> = 총 12개!';
+      } else {
+        svg.innerHTML = `
+          <rect x="65" y="10" width="32" height="32" fill="#fde68a" stroke="#1e293b" stroke-width="1.8"/>
+          <rect x="33" y="42" width="32" height="32" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.8"/>
+          <rect x="65" y="42" width="32" height="32" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.8"/>
+          <rect x="97" y="42" width="32" height="32" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.8"/>
+          <rect x="129" y="42" width="32" height="32" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.8"/>
+          <rect x="65" y="74" width="32" height="32" fill="#fde68a" stroke="#1e293b" stroke-width="1.8"/>
+          <text x="172" y="48" font-size="11" font-weight="800" fill="#475569">같은 색끼리</text>
+          <text x="172" y="66" font-size="11" font-weight="800" fill="#1d4ed8">평행한 마주보는 면!</text>
+        `;
+        document.getElementById('u11-out').innerHTML = '<b>✂️ 전개도:</b> 같은 색끼리 접었을 때 마주 보는 <b>평행한 면 3쌍</b>(총 6면)이 돼요!';
+      }
+    }
+    u11Mode(false);
+
+    let u12Flat = false;
+    function u12Avg() {
+      u12Flat = !u12Flat;
+      const vals = u12Flat ? [9, 9, 9, 9] : [6, 10, 8, 12];
+      document.getElementById('u12-bars').innerHTML = vals.map((v, i) => `
+        <div class="avg-col">
+          <div class="avg-val">${v}</div>
+          <div class="avg-bar" style="height:${v * 7.5}px;"></div>
+          <div style="font-size:11px; color:#64748b;">${i+1}일차</div>
+        </div>`).join('');
+      document.getElementById('u12-ab').textContent = u12Flat ? '↩️ 원래대로' : '✨ 평평하게 고르기!';
+      document.getElementById('u12-aout').innerHTML = u12Flat
+        ? '<b class="ok">평균 = (6+10+8+12) ÷ 4 = 9문제!</b> 높이가 똑같이 9로 평평해졌어요!'
+        : '들쭉날쭉한 막대를 버튼 눌러 평평하게 만들어 봐요!';
+    }
+    u12Flat = true; u12Avg();
+
+    function u12Spin(which) {
+      const p = which === 'A' ? 0.25 : 0.5;
+      let win = 0;
+      for (let i = 0; i < 10; i++) if (Math.random() < p) win++;
+      document.getElementById('u12-sout').innerHTML =
+        `<b>🎡 ${which} 회전판 10번 실험 결과:</b> 🎉 <b>${win}번 당첨!</b> (이론 가능성: <b>${which === 'A' ? '1/4' : '1/2'}</b>)<br/>`
+        + `<span style="font-size:12px; color:#475569;">여러 번 돌려 보면 B판(1/2)이 A판(1/4)보다 훨씬 자주 당첨돼요!</span>`;
+    }
+
+    // 초기 실행
+    renderUnitTabs();
     renderQuizzes();
-    updateHeaderScore();
+    updateTopScore();
   </script>
 </body>
 </html>
